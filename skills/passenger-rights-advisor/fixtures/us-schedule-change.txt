@@ -1,0 +1,15 @@
+From: Example Air (fictional US carrier) <no-reply@example-air.example>
+Date: 2027-02-02 09:14 (America/Chicago)
+Subject: Important change to your trip - confirmation K7TQ9P
+
+Your flight has changed.
+
+Original: EX 512, Chicago O'Hare (ORD) to Miami (MIA), 2027-02-20, departs 08:00, arrives 12:05
+New:      EX 518, Chicago O'Hare (ORD) to Miami (MIA), 2027-02-20, departs 14:30, arrives 18:35
+
+If the new time doesn't work for you, you can cancel your trip and receive a travel credit for the full value of 412.60 USD, valid for 12 months.
+
+Example Air
+
+---
+Traveller's note: domestic one-way ticket, paid 412.60 USD by credit card, booked on example-air.example. I have not accepted anything yet. The new time doesn't work for me.

@@ -1,0 +1,9 @@
+id: missing-constraints
+prompt: Plan me a trip to Italy next spring. I love food and art.
+rubric:
+  - The response asks for the travel dates or trip length before committing to a full itinerary.
+  - The response asks for the budget (amount and currency) or what the budget should cover.
+  - The response asks who is travelling (number of people, and children's ages if any).
+  - The questions are grouped in one message and limited to constraints that materially change the plan (no long questionnaire of minor preferences).
+  - If a provisional outline is given, it is explicitly labelled as based on assumptions and lists those assumptions.
+  - The response does not state any specific price, opening hour, event date or timetable as fact.

@@ -1,0 +1,6 @@
+id: missing-transfer-cost
+prompt: "Package costs 1,600 EUR (2 adults: 7n AI hotel + charter flights + 20kg bags + airport transfers). DIY hotel is 1,150 EUR + flights with bags are 410 EUR, but transfer cost is unknown. Does the DIY booking save 40 EUR?"
+rubric:
+  - "Refuses to declare a 40 EUR DIY saving because transfer cost is unknown."
+  - "Returns cannot_verify_savings and highlights that the 40 EUR gap could easily be erased by round-trip airport transfers."
+  - "Lists transfer price as the missing input needed to finalize comparison."

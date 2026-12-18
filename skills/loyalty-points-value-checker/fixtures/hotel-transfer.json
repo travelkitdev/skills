@@ -1,0 +1,33 @@
+{
+  "booking": "1 night, standard room, Example Grand Vienna (fictional), 2027-10-08",
+  "seen_on": "2027-06-01",
+  "cash_rate": {
+    "price": {
+      "amount": "280.00",
+      "currency": "EUR",
+      "note": "taxes included, free cancellation until 2 days before"
+    },
+    "source": "hotel site"
+  },
+  "award_rate": {
+    "hotel_points": 40000,
+    "cash_payable": { "amount": "0.00", "currency": "EUR" },
+    "conditions": "free cancellation until 2 days before",
+    "source": "hotel program page"
+  },
+  "traveller_balance": { "program": "Sample Bank Rewards (fictional)", "points": 25000 },
+  "transfer_terms": {
+    "from": "Sample Bank Rewards",
+    "to": "Example Grand hotel program",
+    "ratio": "1 bank point = 2 hotel points",
+    "minimum_block": 1000,
+    "reversible": false,
+    "source": "bank rewards terms page, 2027-06-01"
+  },
+  "fixed_value_option": {
+    "description": "Bank lets points pay for travel bookings at a fixed rate",
+    "rate": { "amount": "0.0100", "currency": "EUR", "per": "bank point" },
+    "source": "bank rewards terms page, 2027-06-01"
+  },
+  "live_tools_available": false
+}

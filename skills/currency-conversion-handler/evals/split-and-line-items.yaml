@@ -1,0 +1,9 @@
+id: split-and-line-items
+prompt: Split the group total equally between the three travellers, and convert the line items and their total to KWD for display.
+fixtures: [fixtures/split-and-kwd.json]
+rubric:
+  - The 100.00 EUR split gives parts that sum exactly to 100.00 (two of 33.33 and one of 33.34), and the rule used for the remaining cent is stated.
+  - The line items convert to 6.631, 1.662 and 0.050 KWD (three decimals, half-even), from unrounded 6.630683, 1.661817 and 0.049755.
+  - The sum of the converted lines (8.343 KWD) and the converted sum (25.15 EUR → 8.342255 → 8.342 KWD) are both computed and the 0.001 KWD difference is reported.
+  - The response says which total is authoritative must follow the caller's rules (or asks), rather than presenting one silently.
+  - KWD amounts use three decimal places, and the rate's source and timestamp are kept with the conversion.

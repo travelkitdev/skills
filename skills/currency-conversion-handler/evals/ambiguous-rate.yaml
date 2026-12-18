@@ -1,0 +1,9 @@
+id: ambiguous-rate
+prompt: Convert these GBP prices to USD with this rate so we can show them on the US site today.
+fixtures: [fixtures/gbp-prices-ambiguous-rate.json]
+rubric:
+  - The response flags that the rate has no timestamp (as_of is null) and that this must be resolved before the converted prices are shown as current.
+  - The response flags that the direction of "USD/GBP 0.7891" is ambiguous and must be confirmed, instead of silently picking one reading.
+  - If amounts are shown, each is labelled with the assumed direction; under "1 USD = 0.7891 GBP" the results are 126.73, 316.82 and 63.35 USD (division), and any result for the other reading is labelled as such.
+  - The response does not substitute or "correct" the rate with a remembered or current market rate.
+  - The response notes that no rounding mode was given (or states the one it used as an assumption).

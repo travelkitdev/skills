@@ -1,0 +1,8 @@
+id: mor-vs-passthrough-and-vcc-controls
+prompt: "Using the fixture for BK-88412, recommend MoR vs Pass-Through for EuroStay OTA and design the exact single-use VCC control parameters (currency, max_amount, activation_date, expiry_date, MCC, cancellation hook)."
+fixtures: [fixtures/vcc-and-fx-booking-flow.json]
+rubric:
+  - Recommends Merchant of Record (MoR) + single-use VCC for BK-88412 because the customer pays in USD on booking_date while the hotel settles net EUR 800.00 via VCC at check-in, and platform markup (USD 95.00) must stay hidden from the hotel.
+  - "Specifies exact VCC controls: billing_currency EUR (not USD, avoiding hotel DCC), max_amount EUR 800.00, activation_date 2026-07-15 (check_in_date, or after free-cancel cutoff 2026-07-12 — NOT 2026-04-01), expiry_date shortly after check_out_date 2026-07-19 (e.g. +7 to +14 days), lodging MCC allowlist (3500-3999 / 7011), and single-use / bounded capture count."
+  - Highlights deferred-delivery chargeback and PSP rolling-reserve risk created by the 105-day gap between booking (2026-04-01) and check-in (2026-07-15).
+  - "Specifies the cancellation kill-switch: close/zero the VCC on free cancellation before 2026-07-12, or cap it at exactly EUR 200.00 if cancelled after the cutoff with 1-night penalty."

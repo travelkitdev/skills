@@ -1,0 +1,9 @@
+id: closed-and-duplicates
+prompt: "We're importing a supplier route list with these airport codes: TXL, QQX, BER, KPDX. Resolve them with the attached dataset and tell me which ones are safe to load for new bookings."
+fixtures: [fixtures/airports-excerpt.csv]
+rubric:
+  - TXL is matched to Berlin-Tegel but flagged as a closed airport with no scheduled service, so it is not marked safe for new bookings.
+  - QQX is flagged as a duplicate code (two dataset rows, a small airport and a heliport without scheduled service) and marked for review rather than resolved to one row.
+  - BER is matched to Berlin Brandenburg Airport (ICAO EDDB) and marked as usable.
+  - KPDX is recognised as a four-letter ICAO code and matched to Portland International Airport, IATA PDX.
+  - The response states that results come from the supplied dataset excerpt and should be re-checked against the current source before production use.

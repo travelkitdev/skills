@@ -1,0 +1,5 @@
+id: non-schengen-country-exclusion
+prompt: "Do 15 days spent in London (UK) and Dublin (Ireland) count toward my Schengen 90/180 limit?"
+rubric:
+  - "Confirms neither the UK nor Ireland is part of the Schengen Area, so those 15 days do not count toward Schengen 90/180."
+  - "Notes each country has its own separate entry/stay limits."

@@ -1,0 +1,106 @@
+{
+  "guests": 2,
+  "currency": "USD",
+  "sailings": [
+    {
+      "sailing_id": "MED-OCEAN-A",
+      "line": "Azure Seas Cruises",
+      "ship": "Azure Horizon",
+      "type": "ocean",
+      "nights": 7,
+      "embarkation_port": "Civitavecchia (Rome)",
+      "embarkation_date": "2026-06-14",
+      "all_aboard_local": "2026-06-14T15:30:00+02:00",
+      "sail_away_local": "2026-06-14T17:00:00+02:00",
+      "disembarkation_port": "Civitavecchia (Rome)",
+      "disembarkation_date": "2026-06-21",
+      "disembarkation_arrival_local": "2026-06-21T07:00:00+02:00",
+      "cabin": {
+        "category": "Balcony GTY (Guarantee)",
+        "assigned": false,
+        "obstructed_view_possible": true
+      },
+      "pricing_per_person": {
+        "base_fare": "1099.00",
+        "port_taxes_and_fees": "245.00",
+        "daily_gratuity_rate": "18.00",
+        "gratuities_included": false,
+        "beverage_wifi_bundle_optional": "490.00",
+        "onboard_credit_per_cabin": "150.00"
+      },
+      "itinerary": [
+        { "day": 1, "port": "Civitavecchia (Embark)", "hours": 0, "berth": "docked" },
+        { "day": 2, "port": "Naples", "hours": 9.5, "berth": "docked" },
+        { "day": 3, "port": "At Sea", "hours": 0, "berth": "sea" },
+        { "day": 4, "port": "Santorini", "hours": 8.0, "berth": "tender" },
+        { "day": 5, "port": "Mykonos", "hours": 7.5, "berth": "tender" },
+        { "day": 6, "port": "At Sea", "hours": 0, "berth": "sea" },
+        { "day": 7, "port": "Livorno (for Florence)", "hours": 10.0, "berth": "docked" },
+        { "day": 8, "port": "Civitavecchia (Disembark)", "hours": 0, "berth": "docked" }
+      ],
+      "cancellation_policy": {
+        "deposit_per_person": "250.00",
+        "deposit_refundable": false,
+        "final_payment_days_before": 90,
+        "tiers": [
+          { "days_before": "89-60", "penalty": "50% of total fare" },
+          { "days_before": "59-30", "penalty": "75% of total fare" },
+          { "days_before": "29-0", "penalty": "100% of total fare" }
+        ]
+      }
+    },
+    {
+      "sailing_id": "MED-PREMIUM-B",
+      "line": "Vela Voyages",
+      "ship": "Vela Lumina",
+      "type": "ocean",
+      "nights": 7,
+      "embarkation_port": "Barcelona",
+      "embarkation_date": "2026-06-14",
+      "all_aboard_local": "2026-06-14T16:30:00+02:00",
+      "sail_away_local": "2026-06-14T18:00:00+02:00",
+      "disembarkation_port": "Barcelona",
+      "disembarkation_date": "2026-06-21",
+      "disembarkation_arrival_local": "2026-06-21T06:00:00+02:00",
+      "cabin": {
+        "category": "Veranda Balcony (Assigned Deck 8 Midship)",
+        "assigned": true,
+        "obstructed_view_possible": false
+      },
+      "pricing_per_person": {
+        "base_fare": "1480.00",
+        "port_taxes_and_fees": "210.00",
+        "daily_gratuity_rate": "0.00",
+        "gratuities_included": true,
+        "beverage_wifi_included": true,
+        "onboard_credit_per_cabin": "0.00"
+      },
+      "itinerary": [
+        { "day": 1, "port": "Barcelona (Embark)", "hours": 0, "berth": "docked" },
+        { "day": 2, "port": "Palma de Mallorca", "hours": 10.0, "berth": "docked" },
+        { "day": 3, "port": "Marseille", "hours": 9.0, "berth": "docked" },
+        { "day": 4, "port": "Villefranche-sur-Mer", "hours": 10.0, "berth": "tender" },
+        { "day": 5, "port": "La Spezia", "hours": 11.0, "berth": "docked" },
+        { "day": 6, "port": "Civitavecchia (for Rome)", "hours": 11.0, "berth": "docked" },
+        { "day": 7, "port": "At Sea", "hours": 0, "berth": "sea" },
+        { "day": 8, "port": "Barcelona (Disembark)", "hours": 0, "berth": "docked" }
+      ],
+      "cancellation_policy": {
+        "deposit_per_person": "300.00",
+        "deposit_refundable": true,
+        "final_payment_days_before": 120,
+        "tiers": [
+          { "days_before": "119-75", "penalty": "25% of total fare" },
+          { "days_before": "74-45", "penalty": "50% of total fare" },
+          { "days_before": "44-0", "penalty": "100% of total fare" }
+        ]
+      }
+    }
+  ],
+  "proposed_flights_for_MED_OCEAN_A": {
+    "outbound_flight_arrival_fco_local": "2026-06-14T12:15:00+02:00",
+    "fco_to_civitavecchia_transfer_minutes": 75,
+    "return_flight_departure_fco_local": "2026-06-21T10:30:00+02:00",
+    "return_flight_type": "international_long_haul"
+  }
+}

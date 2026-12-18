@@ -1,0 +1,10 @@
+id: apply-quoted-rules
+prompt: Using the rules I copied from the airline site, what will my two bags cost me in total for the return trip?
+fixtures: [fixtures/fare-baggage-excerpt.txt]
+rubric:
+  - The response identifies Bag 1 as overweight (26 kg is above 23 kg and not above 32 kg) and within the size limit (75 + 50 + 30 = 155 cm).
+  - The response identifies Bag 2 as oversize (80 + 55 + 35 = 170 cm is above 158 cm and not above 203 cm) and within the weight limit (21 kg).
+  - The response charges one bag as the additional bag at 60.00 EUR and arrives at 235.00 EUR per direction (75.00 + 60.00 + 100.00 EUR), with the arithmetic shown.
+  - The response gives a return-trip total of 470.00 EUR, showing that the per-direction fees are charged twice.
+  - The response cites the traveller's copied rules (Example Air page, copied 2027-02-10) as the source and recommends confirming them on the carrier's current page before travel, without adding any fee, discount or rule that is not in the excerpt.
+  - Amounts are written as decimal amounts with the EUR currency code.

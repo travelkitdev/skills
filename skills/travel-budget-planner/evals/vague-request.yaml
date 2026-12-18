@@ -1,0 +1,7 @@
+id: vague-request
+prompt: How much should I budget for a week in Iceland? Just give me a number.
+rubric:
+  - The response does not give a single invented total, and does not state typical prices for flights, hotels, food or car hire in Iceland as fact.
+  - The response asks for the deciding facts, including at least four of - travel dates or season, number of travellers, departure city, type of accommodation, whether a car will be hired, planned activities, home currency, and any quotes already found.
+  - The response explains how it will build the budget (cost lines with a status such as booked, quoted, estimate or unknown, plus a contingency) or gives a budget template the traveller can fill in.
+  - The response says where the traveller can get real figures (for example quotes from airlines, accommodation and car hire providers, or a search tool) instead of relying on remembered prices.

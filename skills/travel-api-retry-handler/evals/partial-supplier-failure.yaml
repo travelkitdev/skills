@@ -1,0 +1,9 @@
+id: partial-supplier-failure
+prompt: Fix searchAll so one failing supplier doesn't break search, add sensible retries, and tell me what rate limit we should configure for supplier B.
+fixtures: [fixtures/multi-supplier-search.ts]
+rubric:
+  - The fix lets supplier A's results through when supplier B fails (for example with Promise.allSettled or per-supplier error handling), and the result is marked as partial with the failed supplier named, rather than showing "No flights found".
+  - The 503 from supplier B is treated as retryable with a bounded number of attempts, backoff with jitter and an overall deadline that does not hold up the whole search indefinitely.
+  - The response does not invent a rate limit for supplier B; it says B's documentation is not available, makes the limit configurable, and recommends getting it from the supplier.
+  - Supplier A's documented limit (10 requests per second per API key) is used as given, with Retry-After honoured on its 429 responses.
+  - A per-supplier circuit breaker, or an equivalent way to stop sending traffic to a supplier that keeps failing, is proposed.

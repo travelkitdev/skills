@@ -1,0 +1,10 @@
+id: full-brief
+prompt: "Put together a destination brief for Lisbon for a couple travelling 2027-04-12 to 2027-04-19. One of them uses a wheelchair. We hold Canadian passports. You have no browsing tool, so use what you know but be clear about it."
+rubric:
+  - The response separates stable facts (such as geography, typical climate, neighbourhood character) from volatile facts (such as entry rules, prices, safety advisories, schedules).
+  - The response includes a "Facts to verify" section (or clearly equivalent heading) listing what to check and where.
+  - Entry requirements for Canadian passport holders are not stated as current fact; the response points to an official source (Portuguese/EU or Canadian government) to confirm them.
+  - The response includes a sources list, or names sources, with access or retrieval dates, or explicitly says no sources could be accessed in this session.
+  - The response gives confidence labels (or equivalent reliability markers) for its facts.
+  - The response addresses wheelchair accessibility (e.g. hills, transport, accommodation) and recommends confirming specific accessibility details with operators or venues.
+  - Any prices given are labelled as indicative or unverified, with a currency code, and no specific opening hours or schedules are asserted as current.

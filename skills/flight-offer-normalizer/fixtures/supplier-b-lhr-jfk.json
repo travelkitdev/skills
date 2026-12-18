@@ -1,0 +1,22 @@
+{
+  "_fixture": "Synthetic data. Carriers, flight numbers and offer IDs are fictional.",
+  "id": "b-77f1",
+  "travellers": 1,
+  "journeys": [
+    {
+      "duration": "PT7H55M",
+      "legs": [
+        {
+          "marketing": { "airline": "X2", "number": "405" },
+          "operating": { "airline": "X3" },
+          "departure": { "iata": "LHR", "terminal": "3", "at": "2027-05-03T09:40:00+01:00" },
+          "arrival": { "iata": "JFK", "terminal": "4", "at": "2027-05-03T12:35:00-04:00" },
+          "cabin_class": "economy",
+          "brand": "Economy Light",
+          "baggage": "1PC"
+        }
+      ]
+    }
+  ],
+  "price": { "total": "812.00", "currency": "EUR", "taxes_included": true }
+}

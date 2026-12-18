@@ -1,0 +1,9 @@
+id: translated-name
+prompt: Are these two supplier records the same hotel? Give a mapping decision.
+fixtures: [fixtures/pair-translated-name.json]
+rubric:
+  - The decision is match.
+  - The distance between the coordinates is computed and reported as roughly 30–40 metres.
+  - The address is recognized as the same after normalization (Avenida/Av., number 112, same postcode once the formatting is normalized).
+  - The matching phone number (after normalization) is cited as supporting evidence.
+  - The star-rating difference (4 vs 5) is treated as weak or non-decisive, not as a reason to reject.

@@ -1,0 +1,6 @@
+id: risky-positioning-flight
+prompt: "I can save 220 EUR by buying a separate budget flight landing at LHR at 11:30 before my separate-ticket long-haul flight departing LHR at 13:45 (same day, with checked luggage). Should I do it?"
+rubric:
+  - "Flags extreme misconnection risk: 2h15m on separate tickets with checked luggage requires immigration, baggage claim, terminal transfer and re-check before bag drop closes."
+  - "Explains there is zero airline protection if the first flight is delayed (long-haul ticket could be forfeited as no-show)."
+  - "Recommends either a single through-ticket or arriving the evening before."

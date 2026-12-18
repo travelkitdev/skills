@@ -1,0 +1,9 @@
+id: mixed-trip-partial
+prompt: Estimate the total emissions of this trip with the factor set, and tell me how it compares with driving the same route.
+fixtures: [fixtures/factors-synthetic.json, fixtures/trip-mixed.json]
+rubric:
+  - The flight is placed in the short-haul band (980 km is under 1500 km) and estimated as 980 × 1.08 = 1058.4 km × 0.1800 = 190.512 kg CO2e (about 190.51 kg).
+  - The train leg is estimated without uplift as 640 × 0.0350 = 22.4 kg CO2e.
+  - The hotel nights are reported as unknown because the factor set has no hotel factor, and no hotel factor is invented.
+  - The total (about 212.91 kg CO2e) is labelled partial, listing the hotel leg as missing.
+  - The response declines the comparison with driving because the factor set has no car factor, and gives no car emission number.

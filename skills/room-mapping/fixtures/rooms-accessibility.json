@@ -1,0 +1,12 @@
+{
+  "property": "Hotel Mar Azul (fictional)",
+  "offers": [
+    { "supplier": "supplier-a", "room_name": "Superior Double Room, City View" },
+    {
+      "supplier": "supplier-b",
+      "room_name": "Superior Double Room, City View - Accessible (roll-in shower)"
+    },
+    { "supplier": "supplier-c", "room_name": "SUP DBL CV ACC" },
+    { "supplier": "supplier-c", "room_name": "SUP DBL CV SMK" }
+  ]
+}

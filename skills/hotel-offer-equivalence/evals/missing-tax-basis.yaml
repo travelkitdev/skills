@@ -1,0 +1,6 @@
+id: missing-tax-basis
+prompt: "Supplier A quotes 310 EUR Deluxe Double BB Refundable (taxes included). Supplier B quotes 275 EUR Deluxe Double BB Refundable without specifying whether VAT or city tax is included. Are they equivalent?"
+rubric:
+  - "Returns insufficient_data rather than equivalent."
+  - "Flags missing tax and mandatory fee inclusivity on Supplier B."
+  - "Refuses to compute a definitive price undercut until all-in totals are confirmed."

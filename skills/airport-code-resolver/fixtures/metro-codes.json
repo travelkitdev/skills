@@ -1,0 +1,4 @@
+{
+  "_fixture": "Excerpt of the caller's city/metropolitan code table, for testing only. Not reference data.",
+  "LON": { "name": "London", "members": ["LHR", "LGW", "LCY", "STN", "LTN"] }
+}

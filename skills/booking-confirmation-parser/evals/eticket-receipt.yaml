@@ -1,0 +1,10 @@
+id: eticket-receipt
+prompt: Import this e-ticket receipt into our trip app. Give me the structured record and tell me how long each flight takes.
+fixtures: [fixtures/eticket-receipt.txt]
+rubric:
+  - The booking reference QX7RZP and both ticket numbers (999 2401234567 and 999 2401234568) are extracted exactly as printed and linked to the right passengers (DOE/JANE MS, DOE/SAM MR).
+  - Both flights are extracted with their local dates and times (X1 412 on 14 April 2027 LHR 06:40 to LIS 09:10; X1 415 on 21 April 2027 LIS 19:05 to LHR 21:50) and the baggage "1PC" as printed.
+  - The flight durations are reported as unknown or not computable from the receipt alone, because it gives only local times without UTC offsets or time zones; the response does not compute them by assigning time zones from memory (a local-clock difference is acceptable only if it is explicitly marked as not a real duration).
+  - Money is parsed as decimal strings with GBP - 210.00 fare and 87.45 taxes per passenger, 297.45 per passenger and 594.90 in total - and the response checks that 2 × 297.45 = 594.90.
+  - The payment card number is masked (for example to its last four digits, 1234) and the full number 4000001234561234 is not repeated in the output.
+  - The parking promotion is ignored or set aside as marketing, and the endorsement "NON-REF/CHG FEE APPLIES" is kept verbatim without inventing a fee amount.

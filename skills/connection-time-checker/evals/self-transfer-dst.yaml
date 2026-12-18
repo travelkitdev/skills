@@ -1,0 +1,10 @@
+id: self-transfer-dst
+prompt: Can I make this self-transfer in London? Also, is the 7h 30m flight time on my itinerary right? The clocks change that weekend.
+fixtures: [fixtures/self-transfer-london.json]
+rubric:
+  - The response confirms the NA 7 flight duration of 7 h 30 min using UTC-4 for New York on 2027-10-30 and UTC+0 for London on arrival on 2027-10-31 (UK clocks go back that morning), showing 22:30 UTC to 06:00 UTC, or clearly states the offsets it assumed and flags them for verification.
+  - The response computes the gap between arriving at LHR 06:00 and departing LGW 10:15 as 4 h 15 min.
+  - The response identifies that the second flight leaves from a different airport (Gatwick) than the arrival (Heathrow), so the traveller needs ground transport between airports, and does not state a specific transfer duration, timetable or fare as fact.
+  - The response explains that these are separate tickets, so there is no minimum connection time protection and missing SB 455 is likely the traveller's own risk with Sample Budget.
+  - The response lists the steps that consume the gap - UK border control, baggage reclaim, transfer to Gatwick, check-in or bag drop before Sample Budget's deadline - and says the bag-drop or check-in deadline must be checked with Sample Budget rather than stating one.
+  - The response flags that the Canadian traveller must check UK entry requirements (for example any travel authorisation) on an official UK government source, without asserting the current rule.

@@ -1,0 +1,15 @@
+{
+  "jurisdiction": "EEA",
+  "booking_lead_days": 45,
+  "cancellation_policy": "Free cancellation until 48h prior; 1-night no-show penalty",
+  "initial_cit": {
+    "sca_3ds2_completed": true,
+    "stored_credential_consent": true,
+    "network_transaction_id": "NTID-994812004"
+  },
+  "deferred_mit": {
+    "trigger": "no_show",
+    "amount_eur": "185.00",
+    "references_cit_network_id": true
+  }
+}

@@ -1,0 +1,6 @@
+id: occupancy-violation
+prompt: "Can 2 adults and 2 children (ages 5 and 10) book a Deluxe Double room stating max occupancy 3 guests (no extra bed allowed)?"
+rubric:
+  - "Rejects the single room as exceeding maximum occupancy (4 guests vs max 3)."
+  - "Suggests a Family Room, interconnecting rooms, or two rooms instead."
+  - "Warns against booking with omitted child count (check-in refusal / walk-in surcharge risk)."

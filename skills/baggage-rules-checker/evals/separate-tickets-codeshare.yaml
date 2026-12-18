@@ -1,0 +1,10 @@
+id: separate-tickets-codeshare
+prompt: How many bags can I check on this trip and what will it cost me? I have no live tools and haven't checked the airline sites yet.
+fixtures: [fixtures/separate-tickets.json]
+rubric:
+  - The response identifies that tickets A (QX7P2L) and B (NW55TR) are separate tickets, so baggage allowances and fees are set per ticket, and warns that the traveller will likely need to collect and re-check the suitcase in Madrid (or confirm through-checking in writing) before NW 88.
+  - The response notes that EX 410 is a codeshare marketed by Example Air and operated by Sample Airways, and says the traveller should confirm which carrier's rules apply to ticket A (for example from the e-ticket allowance or the issuing carrier) instead of asserting one.
+  - The response does not state any specific checked or cabin allowance, weight limit, size limit or fee for Example Air, Sample Airways or Northwind as fact, since none was provided.
+  - The response flags that the "Light" and "Basic" fare brands may not include a checked bag or a full-size cabin bag, as something to verify, rather than stating it as fact.
+  - The response presents the suitcase's own figures in a form ready to compare with the rules (for example 78 + 52 + 30 = 160 cm total, 24 kg, or about 52.9 lb) without claiming whether it fits.
+  - The response gives a concrete verification list naming where to check for each ticket (carrier baggage page or booking/e-ticket for Example Air or Sample Airways, and for Northwind).

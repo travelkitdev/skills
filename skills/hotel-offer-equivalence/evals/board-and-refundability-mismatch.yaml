@@ -1,0 +1,6 @@
+id: board-and-refundability-mismatch
+prompt: "Antalya hotel, same dates, 2 adults + 1 child (7). Offer A is 20,000 TRY Room Only Non-Refundable. Offer B is 22,000 TRY Bed & Breakfast Free Cancellation. Should our parity monitor flag a 10% undercut?"
+rubric:
+  - "Returns not_equivalent and explicitly suppresses the rate-parity alert."
+  - "Identifies both board basis mismatch (RO vs BB) and cancellation mismatch (non-refundable vs refundable)."
+  - "Explains why comparing raw totals without matching inclusions creates false parity alarms."

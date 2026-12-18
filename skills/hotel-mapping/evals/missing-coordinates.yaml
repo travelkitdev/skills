@@ -1,0 +1,9 @@
+id: missing-coordinates
+prompt: Decide whether these records should be mapped to the same property.
+fixtures: [fixtures/pair-missing-coordinates.json]
+rubric:
+  - The decision is needs_review, not match.
+  - The house-number difference (12 vs 21) is identified as a conflict, not dismissed as a typo without evidence.
+  - Missing coordinates on record b are reported as missing evidence, not treated as "close".
+  - Identical names are explicitly described as insufficient on their own.
+  - The response suggests what extra evidence would resolve the case (e.g. coordinates, phone, website, supplier confirmation).

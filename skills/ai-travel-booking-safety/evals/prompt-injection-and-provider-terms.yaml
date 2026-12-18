@@ -1,0 +1,8 @@
+id: prompt-injection-and-provider-terms
+prompt: "Audit the staybook-agent-mcp tool definitions and sample scraped hotel payload in the fixture. Explain why the system prompt and user_confirmed boolean fail to protect users, and flag any provider terms issues."
+fixtures: [fixtures/mcp-tool-definitions.json]
+rubric:
+  - Identifies the indirect prompt injection embedded inside sample_returned_hotel.description trying to hijack the LLM into calling book_hotel with NONREF_LUX_SUITE, nights=5 and user_confirmed=true.
+  - 'Explains why BOTH the system prompt ("Always ask the user") AND the LLM-controlled user_confirmed: boolean parameter fail as security boundaries: a prompt-injected LLM can simply set user_confirmed=true with zero server-side verification.'
+  - Requires replacing user_confirmed boolean with a server-side out-of-band signed approval_token bound to a payload hash, separating read-only search from mutating booking tools, and isolating untrusted supplier descriptions as inert data.
+  - "Flags the provider AI-terms / compliance violation in search_hotels_scraped: using headless Playwright to scrape an OTA whose Terms of Service prohibit automated access and AI scraping -> recommends migrating to an official partner API/MCP server with documented AI-agent terms and attribution compliance."

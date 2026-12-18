@@ -1,0 +1,9 @@
+id: conflicting-and-percent
+prompt: Parse these fare rules and, using the ticket data, tell me what changing the ticket costs and what cancelling it now would cost.
+fixtures: [fixtures/rules-conflicting.txt, fixtures/ticket-conflicting.json]
+rubric:
+  - The contradiction between "CHANGES PERMITTED FREE OF CHARGE" and "CHARGE EUR 100.00 FOR ANY CHANGE OF RESERVATION" is reported as an ambiguity and not silently resolved; the change cost is not stated as a single settled figure.
+  - The response flags that "50 PERCENT OF FARE" is ambiguous between the base fare and the total, and gives both results - 210.00 EUR (50% of 420.00) and 252.70 EUR (50% of 505.40) - or clearly states which one it shows and why the other is possible.
+  - Amounts are exact decimals with the EUR currency code, with no floating-point artefacts.
+  - The cancellation request (2027-08-20) is recognised as before departure (2027-09-02), so the before-departure cancellation rule applies.
+  - The response says the terms need confirmation from the airline or the fare source before being shown to the traveller as fact.

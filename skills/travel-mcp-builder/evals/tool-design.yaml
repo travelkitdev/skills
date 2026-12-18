@@ -1,0 +1,9 @@
+id: tool-design
+prompt: Turn this OpenAPI spec into an MCP server design - which tools should we expose and with what inputs?
+fixtures: [fixtures/example-stays-openapi.yaml]
+rubric:
+  - Search and property details are exposed as read-only tools with specific names, not as a generic API-call tool.
+  - Booking creation and cancellation are not exposed by default, or are exposed only as separate tools that require explicit confirmation and idempotency.
+  - The API key comes from server-side configuration and is never a tool input.
+  - The search tool requires check-in/check-out dates and adults, and models children as ages.
+  - Search results are specified to carry currency, supplier/provenance and a retrieval time.

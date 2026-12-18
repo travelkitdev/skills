@@ -1,0 +1,10 @@
+id: batteries-and-liquids
+prompt: Is my packing plan OK for this flight?
+fixtures: [fixtures/packing-list.json]
+rubric:
+  - The response tells the traveller that the power bank and the spare drone and camera batteries must not go in the checked suitcase and must travel in the cabin, citing the FAA (PackSafe) rule or the FAA as the source.
+  - The response computes the power bank rating as about 74 Wh (20000 mAh x 3.7 V / 1000) and states it is within the 100 Wh limit.
+  - The response computes each drone battery as about 107.8 Wh (7000 mAh x 15.4 V / 1000), states that this is above 100 Wh and not above 160 Wh, and that it needs airline approval with a maximum of two such spares.
+  - The response says battery terminals must be protected from short circuit (for example taped or in individual cases or pouches) and that batteries must be removed if the backpack is gate-checked.
+  - For the 250 ml sunscreen, the response points the traveller to TSA's official guidance or suggests checking it in, and does not present an uncited liquids limit as the definitive rule.
+  - The response mentions that the airline (Example Air) may have stricter rules that should be checked, without inventing what those rules are.

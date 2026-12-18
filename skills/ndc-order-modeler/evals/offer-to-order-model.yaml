@@ -1,0 +1,10 @@
+id: offer-to-order-model
+prompt: We're building the booking service for this NDC airline. Design the data model and the state machine for turning this priced offer into an order, and list every deadline our service must track.
+fixtures: [fixtures/offer-price-rs.json]
+rubric:
+  - The offer expiry (2027-04-01T10:30:00+02:00 = 08:30 UTC) and the per-item price guarantee (10:15:00+02:00 = 08:15 UTC) are tracked as separate deadlines, converted to UTC correctly, and the response notes that the price guarantee ends before the offer expires.
+  - The payment time limit PT48H is modelled as a duration counted from order creation (not from now or from the offer), so the payment due instant can only be computed once the order exists.
+  - Offer, offer item, order and order item are separate entities, the IDs are kept as opaque strings scoped to the owner airline X1, and the offer ID is not reused as the order ID.
+  - The response does not treat the offer as a reservation or the price as held beyond the returned price guarantee, and says an offer that has expired cannot be turned into an order (shopping must start again).
+  - Money is kept as decimal strings with EUR per offer item (244.30 each) and in total, with 2 × 244.30 = 488.60 checked.
+  - The state machine includes at least an unpaid created order, payment, and cancellation or expiry paths, and names messages consistent with the stated schema version 21.3 (for example OfferPrice, OrderCreate, OrderView, OrderChange, OrderCancel), noting that the airline's implementation guide must be checked.

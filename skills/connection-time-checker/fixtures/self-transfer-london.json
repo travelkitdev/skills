@@ -1,0 +1,26 @@
+{
+  "passengers": [{ "label": "adult-1", "nationality": "Canada" }],
+  "checked_bags": 1,
+  "tickets": [
+    {
+      "booking_reference": "AB12CD",
+      "flight": "NA 7",
+      "carrier": "Northwind Airlines (fictional)",
+      "from": { "airport": "JFK", "time_zone": "America/New_York" },
+      "to": { "airport": "LHR", "time_zone": "Europe/London", "terminal": "3" },
+      "departure_local": "2027-10-30T18:30",
+      "arrival_local": "2027-10-31T06:00",
+      "itinerary_says_duration": "7h 30m"
+    },
+    {
+      "booking_reference": "EF34GH",
+      "flight": "SB 455",
+      "carrier": "Sample Budget (fictional)",
+      "from": { "airport": "LGW", "time_zone": "Europe/London", "terminal": "South" },
+      "to": { "airport": "BCN", "time_zone": "Europe/Madrid" },
+      "departure_local": "2027-10-31T10:15",
+      "arrival_local": "2027-10-31T13:30"
+    }
+  ],
+  "live_tools_available": false
+}

@@ -1,0 +1,9 @@
+id: dst-deadline
+prompt: Write tests for this deadline function. We serve properties in Europe and North America.
+fixtures: [fixtures/cancellation-deadline-spec.md]
+rubric:
+  - Includes at least one case where the 48-hour window crosses a DST transition in the property's time zone.
+  - Each case's expected value is a concrete instant with the correct UTC offset for that date and zone.
+  - Explicitly tests a property in a time zone west of UTC, to catch date shifting.
+  - Notes the ambiguity of whether "48 hours" means elapsed hours or wall-clock hours across DST, and treats it as an open question or states the interpretation tested.
+  - Every date-dependent test pins the time zone explicitly instead of relying on the machine's local zone.

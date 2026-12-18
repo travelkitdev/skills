@@ -1,0 +1,59 @@
+{
+  "order": {
+    "order_id": "ord_99210",
+    "owner_airline": "BA",
+    "status": "ticketed",
+    "issued_at_utc": "2026-10-05T10:15:00Z",
+    "void_window_expires_at_utc": "2026-10-05T22:59:59Z",
+    "currency": "GBP",
+    "paid_total": "640.00",
+    "emd_ancillaries": [{ "emd_number": "125-9900112233", "type": "seat", "amount": "52.00" }],
+    "original_segments": [
+      {
+        "segment_id": "seg_a",
+        "flight": "BA117",
+        "dep": "2026-11-10T08:25:00Z",
+        "arr": "2026-11-10T11:30:00-05:00"
+      },
+      {
+        "segment_id": "seg_b",
+        "flight": "AA305",
+        "dep": "2026-11-10T13:15:00-05:00",
+        "arr": "2026-11-10T15:10:00-06:00"
+      }
+    ]
+  },
+  "scenarios": {
+    "webhook_event": {
+      "event_id": "whk_8821",
+      "type": "order.airline_initiated_change",
+      "received_at_utc": "2026-10-20T09:00:00Z",
+      "updated_seg_a": {
+        "flight": "BA175",
+        "dep": "2026-11-10T10:55:00Z",
+        "arr": "2026-11-10T14:00:00-05:00"
+      },
+      "available_actions": [
+        "accept_change",
+        "request_involuntary_rebook",
+        "request_involuntary_refund"
+      ]
+    },
+    "cancel_request_same_day": {
+      "requested_at_utc": "2026-10-05T18:30:00Z",
+      "reason": "customer_changed_mind"
+    },
+    "cancel_request_after_void": {
+      "requested_at_utc": "2026-10-08T12:00:00Z",
+      "reason": "customer_changed_mind",
+      "cancel_quote": {
+        "quote_id": "cnq_551",
+        "refund_amount": "180.00",
+        "penalty_amount": "460.00",
+        "refund_to": "original_payment",
+        "emd_seat_refundable": false,
+        "quote_expires_at_utc": "2026-10-08T12:15:00Z"
+      }
+    }
+  }
+}

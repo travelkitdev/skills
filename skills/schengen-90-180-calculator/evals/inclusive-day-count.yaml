@@ -1,0 +1,5 @@
+id: inclusive-day-count
+prompt: "I entered Schengen on March 1 and exited on March 10. How many Schengen days did that use?"
+rubric:
+  - "Counts both entry and exit days inclusively: 10 days (not 9)."
+  - "Explains the inclusive entry+exit counting rule."

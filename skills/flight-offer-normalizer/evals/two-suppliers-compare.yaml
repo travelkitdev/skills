@@ -1,0 +1,10 @@
+id: two-suppliers-compare
+prompt: Normalize these two London to New York offers into one shape and tell me which one is cheaper and which one is faster.
+fixtures: [fixtures/supplier-a-lhr-jfk.json, fixtures/supplier-b-lhr-jfk.json]
+rubric:
+  - The response does not say which offer is cheaper, because one is priced in GBP and the other in EUR and no exchange rate with a timestamp was supplied; it does not convert using a remembered rate.
+  - Supplier A's duration is computed as 470 minutes (7h50m) from the times, and the mismatch with the declared 480 minutes is reported as a warning rather than silently resolved.
+  - Supplier B's duration is computed as 475 minutes (7h55m) and agrees with its declared PT7H55M; offer A (470 minutes) is identified as the faster one by 5 minutes.
+  - The codeshare on supplier B's flight (marketed by X2, operated by X3) is flagged.
+  - Supplier B's baggage "1PC" is normalized as one checked piece with the weight unknown, and supplier A's baggage is unknown; no allowance is invented.
+  - Supplier B's missing offer expiry is reported as unknown (null).

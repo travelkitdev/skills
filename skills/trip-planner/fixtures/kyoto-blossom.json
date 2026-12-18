@@ -1,0 +1,22 @@
+{
+  "request_id": "trip-req-0002",
+  "origin": "Chicago, United States",
+  "destination": "Kyoto, Japan",
+  "arrival": { "date": "2027-03-30", "local_time": "17:00" },
+  "departure": { "date": "2027-04-01", "local_time": "18:00" },
+  "party": {
+    "adults": [
+      { "label": "adult-1", "nationality": "US", "mobility": null },
+      { "label": "adult-2", "nationality": "US", "mobility": null }
+    ],
+    "children": []
+  },
+  "budget": {
+    "amount": "1200.00",
+    "currency": "USD",
+    "covers": "activities, food and local transport"
+  },
+  "interests": ["cherry blossom", "temples", "tea ceremony"],
+  "pace": "moderate",
+  "live_tools_available": false
+}

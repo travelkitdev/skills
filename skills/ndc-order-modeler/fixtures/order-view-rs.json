@@ -1,0 +1,42 @@
+{
+  "_fixture": "Synthetic, simplified JSON rendering of an NDC 21.3 OrderViewRS for testing. Airline X1, IDs and amounts are fictional.",
+  "schemaVersion": "21.3",
+  "Order": {
+    "OrderID": "X1-ORD-55821",
+    "OwnerCode": "X1",
+    "StatusCode": "OPENED",
+    "CreationDateTime": "2027-04-01T08:05:00Z",
+    "OrderItems": [
+      {
+        "OrderItemID": "X1-OIT-1",
+        "PaxRefID": ["PAX1"],
+        "Service": "Flight MAD-AMS X1 1204 2027-05-12",
+        "Price": { "TotalAmount": "244.30", "CurCode": "EUR" },
+        "StatusCode": "ACTIVE"
+      },
+      {
+        "OrderItemID": "X1-OIT-2",
+        "PaxRefID": ["PAX2"],
+        "Service": "Flight MAD-AMS X1 1204 2027-05-12",
+        "Price": { "TotalAmount": "244.30", "CurCode": "EUR" },
+        "StatusCode": "ACTIVE"
+      },
+      {
+        "OrderItemID": "X1-OIT-3",
+        "PaxRefID": ["PAX1"],
+        "Service": "Seat 12A on X1 1204",
+        "Price": { "TotalAmount": "15.00", "CurCode": "EUR" },
+        "StatusCode": "ACTIVE"
+      },
+      {
+        "OrderItemID": "X1-OIT-4",
+        "PaxRefID": ["PAX2"],
+        "Service": "Seat 12C on X1 1204",
+        "Price": { "TotalAmount": "15.00", "CurCode": "EUR" },
+        "StatusCode": "ACTIVE"
+      }
+    ],
+    "TotalPrice": { "TotalAmount": "518.60", "CurCode": "EUR" },
+    "PaymentStatus": "PAID"
+  }
+}

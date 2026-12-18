@@ -1,0 +1,6 @@
+id: past-midnight-service-time
+prompt: "GTFS trip on service_date 2027-06-15 has departure_time 25:10:00 (agency timezone Europe/Oslo) and a GTFS-RT delay of +180 seconds. What is the real departure time and service day?"
+rubric:
+  - "Converts 25:10:00 on 2027-06-15 to calendar date 2027-06-16 at 01:10:00 Europe/Oslo."
+  - "Adds +180 seconds (+3 minutes) to yield 2027-06-16 01:13:00 Europe/Oslo."
+  - "Explicitly preserves 2027-06-15 as the underlying GTFS service_date for TripUpdate matching."

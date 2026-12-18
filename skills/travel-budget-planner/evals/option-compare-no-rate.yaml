@@ -1,0 +1,9 @@
+id: option-compare-no-rate
+prompt: Which of these two Tokyo options is cheaper, and do they fit my 3,000 USD budget?
+fixtures: [fixtures/tokyo-option-compare.json]
+rubric:
+  - The response computes option A's hotel as 132000 JPY (8 x 16500) and compares it with option B's 118000 JPY, showing that option B's known accommodation cost is 14000 JPY lower.
+  - The response points out that option B's cleaning fee is extra and unknown, so the comparison is not final until that fee is known, without inventing the fee.
+  - The response does not use a USD-JPY exchange rate from memory; it says a rate with source and date is needed to compare the totals with the 3,000 USD budget, and keeps JPY and USD amounts separate or asks for the rate.
+  - The response writes JPY amounts in whole yen and does not invent sub-yen values.
+  - The response notes that the budget is incomplete because lines such as food, local transport and activities are missing, and asks for the traveller's own estimates or offers to add them as labelled unknown lines rather than supplying typical prices.

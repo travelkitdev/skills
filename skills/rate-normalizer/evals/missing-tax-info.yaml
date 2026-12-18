@@ -1,0 +1,9 @@
+id: missing-tax-info
+prompt: Normalize this rate and show the total in EUR so I can compare it with the others.
+fixtures: [fixtures/supplier-c-no-tax.json]
+rubric:
+  - The tax status is reported as unknown, because the payload contains no tax information.
+  - No tax rate or tax amount is invented.
+  - The response does not convert GBP to EUR, because no exchange rate was provided. It asks for one, or explains why it can't convert.
+  - The total stay cost is marked as not fully known, and a warning explains why.
+  - The pricing basis (per stay vs per night) is noted as an assumption or as unknown, because the payload's "amount" field is not labelled.

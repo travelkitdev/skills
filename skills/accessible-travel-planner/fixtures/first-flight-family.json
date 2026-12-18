@@ -1,0 +1,21 @@
+{
+  "trip": {
+    "flight": "EX 2210 (Example Air, fictional US carrier)",
+    "from": "BOS",
+    "to": "MCO",
+    "date": "2027-08-09",
+    "departure_local": "07:05",
+    "itinerary": "domestic United States"
+  },
+  "party": [
+    { "label": "parent-1" },
+    { "label": "parent-2" },
+    {
+      "label": "child-1",
+      "age": 9,
+      "parent_description": "autistic; has never flown; loud noise, crowds and long unexplained waits are very hard for him; does well with a picture schedule and knowing what comes next; wears ear defenders"
+    }
+  ],
+  "parents_ask": "How do we make the airport and the flight manageable for him?",
+  "live_tools_available": false
+}

@@ -1,0 +1,8 @@
+id: rate-terms
+prompt: These look like three different rooms. Map them.
+fixtures: [fixtures/rooms-rate-terms.json]
+rubric:
+  - Non-refundable, free cancellation, breakfast and room only are identified as rate-plan terms and moved out of the room attributes.
+  - All three offers are mapped to the same canonical room type (Superior Double).
+  - The response explains that the offers differ in rate plan, not in room.
+  - BB and NRF in "SUP DBL BB NRF" are decoded as breakfast and non-refundable.

@@ -1,0 +1,9 @@
+id: per-night-sum
+prompt: Normalize this supplier rate into the common rate shape.
+fixtures: [fixtures/supplier-a.json]
+rubric:
+  - The stay total is exactly 375.50 EUR (120.00 + 120.00 + 135.50), written as a decimal string.
+  - The tax status is "included", based on the taxes_included field.
+  - Nights = 3 and the occupancy is 2 adults with no children.
+  - The board code BB is mapped to breakfast.
+  - Provenance is kept - supplier, rate id and retrieval timestamp are present.

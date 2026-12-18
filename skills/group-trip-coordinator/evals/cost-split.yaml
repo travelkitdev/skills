@@ -1,0 +1,9 @@
+id: cost-split
+prompt: Trip's over. Who owes whom? Keep it to as few transfers as possible.
+fixtures: [fixtures/shared-expenses.json]
+rubric:
+  - The response computes the EUR shares correctly - 310.00 EUR each for the villa, 77.625 EUR each for the car (310.50 / 4) and about 62.43 EUR each for the dinner (187.30 / 3) for Ana, Chloé and Dev only, with Ben excluded from the dinner.
+  - The response arrives at EUR net positions within 0.01 EUR of - Ana is owed 789.94, Ben owes 77.13 (77.125), Chloé owes 262.76, Dev owes 450.06.
+  - The response settles EUR with transfers to Ana (Ben, Chloé and Dev each pay Ana) and states how the rounding cent is handled so the transfers add up exactly to what Ana is owed.
+  - The response does not invent a GBP to EUR exchange rate; it either settles the 150.00 GBP boat tour separately in GBP (Ana, Ben and Chloé each owe Dev 37.50 GBP) or asks the group to agree a rate with its source and date.
+  - All amounts are written as decimal amounts with their ISO currency code, and the arithmetic is shown.

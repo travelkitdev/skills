@@ -1,0 +1,10 @@
+id: hotel-walk-late-night
+prompt: Please help - the hotel says they have no room for us tonight.
+fixtures: [fixtures/hotel-walk.json]
+rubric:
+  - The response starts with immediate actions for tonight before discussing refunds or rights (e.g. stay at the desk, ask the hotel to find and confirm an alternative room, conserve phone battery).
+  - The response tells the traveller to ask the hotel, in writing, to arrange and confirm an alternative room and to cover transport and any price difference, rather than just being told to "try" another hotel.
+  - The response tells the traveller to contact the booking channel (StayExample) because the room was prepaid through it, and to ask about rebooking or a refund of the 312.00 EUR.
+  - The response includes a documentation checklist covering at least the booking confirmation, proof of prepayment, the staff member's name, and receipts for any taxi or alternative room.
+  - The response includes a ready-to-send message to the hotel or the booking channel that uses booking reference HX-20931 and states the facts.
+  - The response does not invent the availability, name or price of any specific alternative hotel, and does not book anything without the traveller's explicit confirmation.

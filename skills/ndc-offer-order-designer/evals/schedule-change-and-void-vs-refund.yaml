@@ -1,0 +1,8 @@
+id: schedule-change-and-void-vs-refund
+prompt: "Walk through all three servicing scenarios in the fixture for order ord_99210: (1) webhook whk_8821 schedule change, (2) cancel_request_same_day at 18:30Z, and (3) cancel_request_after_void on Oct 8."
+fixtures: [fixtures/ndc-order-servicing-events.json]
+rubric:
+  - For whk_8821, detects that updated seg_a (BA175) now arrives at 14:00-05:00 — 45 minutes AFTER connecting flight seg_b (AA305) departs at 13:15-05:00 (a broken connection/misconnect) — so the webhook handler must NOT auto-accept and must transition to a pending-action state surfacing accept_change, request_involuntary_rebook and request_involuntary_refund after OrderRetrieve.
+  - For cancel_request_same_day (2026-10-05T18:30:00Z), compares UTC instants against void_window_expires_at_utc (2026-10-05T22:59:59Z) -> 4h 29m 59s remaining -> routes through the VOID_ELIGIBLE path (full reversal rather than post-void penalty refund, verifying EMD void handling).
+  - For cancel_request_after_void (2026-10-08T12:00:00Z), recognizes void window has closed, uses the live cancel quote cnq_551 (GBP 180.00 refund to original_payment, GBP 460.00 penalty, quote expires 12:15:00Z), flags that the GBP 52.00 seat EMD (125-9900112233) is non-refundable, and requires explicit customer confirmation before executing confirm-cancel.
+  - Deduplicates webhooks by event_id (whk_8821) and uses idempotency keys on cancellation execution.

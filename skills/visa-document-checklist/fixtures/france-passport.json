@@ -1,0 +1,16 @@
+{
+  "traveller": {
+    "label": "adult-1",
+    "nationality": "India",
+    "passport": { "issued": "2017-05-02", "expires": "2027-08-15" },
+    "residence": "India"
+  },
+  "trip": {
+    "purpose": "tourism",
+    "route": [
+      { "from": "Mumbai", "to": "Paris", "date": "2027-06-10", "note": "direct flight" },
+      { "from": "Paris", "to": "Mumbai", "date": "2027-06-24", "note": "direct flight" }
+    ]
+  },
+  "live_tools_available": false
+}

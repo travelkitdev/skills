@@ -1,0 +1,8 @@
+id: cancellation-refund-and-chargeback-risks
+prompt: "Audit the buggy cancellation code behavior in the fixture for BK-90155 (where EUR 950.00 has already settled on vcc_live_7721). What goes wrong if we destroy the VCC immediately, and what is the safe state machine?"
+fixtures: [fixtures/split-payout-and-refund-race.json]
+rubric:
+  - "Identifies the critical defect in step 1: because EUR 950.00 has ALREADY settled on vcc_live_7721, permanently destroying/deleting the VCC can block or orphan the supplier's EUR 950.00 refund credit back to the card!"
+  - "Specifies the correct VCC action for an already-settled card awaiting a supplier refund: set purchase/spend limit to EUR 0.00 (blocking any new debits/no-show charges) while keeping the card open in refund/credit-receiving state until the EUR 950.00 credit settles."
+  - Requires recording a supplier_refund_receivable ledger entry (EUR 950.00) with reconciliation tracking and alerting if the credit does not settle within the 5-7 business-day SLA (enabling a commercial VCC dispute/chargeback if the supplier fails to refund).
+  - Highlights the timing/liquidity risk of refunding USD 1,200.00 to the customer before supplier settlement clears, plus idempotency keys on the customer refund and FX drift between original capture and supplier credit settlement.

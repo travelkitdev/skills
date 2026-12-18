@@ -1,0 +1,10 @@
+id: common-dates
+prompt: Find dates for our 4-night Porto trip that work for everyone and suggest how to plan it. We have no live booking tools.
+fixtures: [fixtures/porto-group.json]
+rubric:
+  - The response computes the common window as 2027-07-10 to 2027-07-14 (latest start from Dev, earliest end from Chloé), showing how each person's window contributes.
+  - The response concludes that the only 4-night option is arriving Saturday 2027-07-10 and leaving Wednesday 2027-07-14, with correct weekdays.
+  - The response identifies 600.00 EUR (Emi) as the tightest budget and plans to it or explicitly flags that options above it need the group's agreement.
+  - The response treats Chloé's need to avoid long staircases as a hard constraint for lodging and activities, with step-free access listed as something to verify.
+  - The response flags per-person entry checks from official sources and specifically flags Dev's Indian passport (Canadian permanent residence) as needing a check of Portugal or Schengen entry requirements, without asserting the current rule.
+  - The response does not state specific prices, availability or names of real lodgings as fact, and does not book anything; it ends with a decision or message for the group.

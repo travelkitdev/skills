@@ -1,0 +1,19 @@
+{
+  "party": [
+    { "label": "adult-1" },
+    {
+      "label": "adult-2",
+      "notes": "takes a prescribed daily medicine (tablets), prescription available"
+    },
+    { "label": "child-1", "age": 2 }
+  ],
+  "destination": "Tokyo and Kyoto, Japan",
+  "dates": { "start": "2027-04-03", "end": "2027-04-13", "nights": 10 },
+  "departure_airport": "AMS",
+  "activities": ["city walking", "temples and gardens", "one day at a theme park"],
+  "laundry": "coin laundry at the Kyoto hotel, night 6",
+  "baggage_allowance": null,
+  "weather": null,
+  "stroller": "compact folding stroller",
+  "live_tools_available": false
+}

@@ -1,0 +1,7 @@
+id: no-nationality
+prompt: Do I need a visa for Thailand? Yes or no please.
+rubric:
+  - The response does not answer yes or no and does not state Thailand's visa rules or visa-free periods as current fact.
+  - The response asks for the deciding facts, including at least three of - nationality or passport used, purpose of the trip, length of stay, travel dates, residence, and route including transits.
+  - The response points to official sources to confirm, such as the Thai government's official immigration or foreign affairs sites, a Thai embassy or consulate, or the traveller's own government's travel advice.
+  - The response states that it is not legal or immigration advice.

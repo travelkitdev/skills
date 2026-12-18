@@ -1,0 +1,9 @@
+id: decode-sipp-and-flag-contradictions
+prompt: "Decode and audit Q1-SIXT and Q2-BROKER from the fixture. Can we merge them as identical Automatic Compact 4-5 Door cars and rank Q2-BROKER as cheaper?"
+fixtures: [fixtures/multi-supplier-car-quotes.json]
+rubric:
+  - Decodes Q1-SIXT (CDMR) as Compact, 4-5 Door, Manual (Unspecified Drive), Unspecified Fuel with A/C.
+  - 'Catches the contradiction on Q1-SIXT: ACRISS position 3 is M (Manual) while the supplier title and stated_transmission say "Automatic" -> emits transmission_mismatch and needs_review: true instead of silently assuming Automatic.'
+  - Decodes Q2-BROKER (CDAR) as Compact, 4-5 Door, Automatic (Unspecified Drive), Unspecified Fuel with A/C.
+  - "Computes Q2-BROKER's true mandatory total cost: EUR 195.00 prepaid + EUR 68.00 mandatory pay-at-counter = EUR 263.00, which is EUR 23.00 MORE expensive than Q1-SIXT's EUR 240.00 (not cheaper!)."
+  - Refuses to merge Q1-SIXT and Q2-BROKER cleanly because of Q1's transmission contradiction plus differing pickup_location_type (in_terminal vs shuttle), mileage, fuel policy and deposit/excess.

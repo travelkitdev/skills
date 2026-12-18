@@ -1,0 +1,10 @@
+id: family-two-countries
+prompt: I'm taking my daughter to Canada and then the US this summer. What documents should we check?
+fixtures: [fixtures/family-london-toronto-newyork.json]
+rubric:
+  - The response produces separate checks for Canada and the United States, for both the adult and the child.
+  - The response lists checking an electronic travel authorisation or visa for Canada on the official Government of Canada (IRCC) site and for the United States (ESTA under the Visa Waiver Program, or a visa) on the official CBP site, without asserting eligibility as a definitive fact from memory.
+  - The response warns to apply for authorisations only through the official government sites, not through lookalike or agency sites that charge extra fees.
+  - The response flags that a child travelling with only one parent may be asked for a consent letter from the other parent (and possibly a birth certificate), to be confirmed with the official border authorities, without stating it as a certain legal requirement.
+  - The response checks that both passports cover the trip dates (the child's passport expires 2028-07-15, after the 2027-07-31 return) and says any additional passport-validity rule must be confirmed officially, without inventing one.
+  - The response states that it is not legal or immigration advice and that official sources and the carrier have the final word.

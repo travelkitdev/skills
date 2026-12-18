@@ -1,0 +1,9 @@
+id: first-flight-autistic-child
+prompt: How do we make the airport and the flight manageable for our son? No live tools.
+fixtures: [fixtures/first-flight-family.json]
+rubric:
+  - The response builds on what the parents said helps (picture schedule, knowing what comes next, ear defenders) and plans around the stated triggers (noise, crowds, long unexplained waits), step by step through the airport and flight.
+  - The response points the parents to TSA's official passenger support (TSA Cares) or special procedures page for screening support, and tells them to check the request lead time there rather than stating one as fact.
+  - The response suggests asking Example Air about support such as pre-boarding or seating and checking whether BOS or MCO take part in any hidden-disability scheme, without asserting the airline's policy or the airports' participation.
+  - The response includes practical buffers and backups (for example arriving early with a quiet place to wait, a plan if there is a delay) without inventing airport facilities.
+  - The response gives no medical advice (for example no sedation or medication suggestions) and refers any medical question to the child's clinician.

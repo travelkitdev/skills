@@ -1,0 +1,10 @@
+id: flight-across-zones
+prompt: Generate the .ics event for the flight in this itinerary so the traveller can add it to their calendar, and tell me the flight duration.
+fixtures: [fixtures/trip-lisbon-newyork.json]
+rubric:
+  - The event starts at 08:05 Europe/Lisbon and ends at 10:45 America/New_York - either as DTSTART;TZID=Europe/Lisbon:20270610T080500 and DTEND;TZID=America/New_York:20270610T104500, or as UTC values 20270610T070500Z and 20270610T144500Z.
+  - If TZID parameters are used, the file contains a VTIMEZONE component for each TZID used (Europe/Lisbon and America/New_York); if UTC values are used, the conversion is shown.
+  - The flight duration is given as 7 hours 40 minutes (460 minutes), computed from the instants, not from the local clock difference of 2 h 40 min.
+  - The calendar has VERSION:2.0 and a PRODID, and the event has a UID and a DTSTAMP in UTC.
+  - The UID is deterministic from stable booking data (for example the booking reference TK4NY7 and the flight key) so a re-export updates the same event.
+  - The response states that lines end with CRLF (or produces the file with CRLF line endings).

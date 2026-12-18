@@ -1,0 +1,9 @@
+id: multi-country-regional-vs-local
+prompt: "I am travelling for 12 days across France (FR), Switzerland (CH) and Italy (IT) with moderate data use (~10 GB total) and I need hotspot for my laptop. Using the supplied eSIM catalog, should I pick Europe Lite, Europe+, stacked local eSIMs, or Global Connect?"
+fixtures: [fixtures/esim-catalog-europe-asia.json]
+rubric:
+  - Excludes EU-REG-10GB-15D (Europe Lite) as incomplete because Switzerland (CH) is NOT in its countries_covered list.
+  - Excludes GLB-15GB-30D-VOICE for the laptop hotspot requirement because hotspot_allowed is false (and also notes its 1.0 GB daily high-speed cap and higher USD 49.00 cost).
+  - Computes the exact cost of stacking the three local plans (FR USD 8.50 + CH USD 11.00 + IT USD 8.00 = USD 27.50 for 15 GB total across three separate installs) and compares it against EU-PLUS-10GB-15D at USD 24.00.
+  - Recommends EU-PLUS-10GB-15D (USD 24.00, covers FR/CH/IT, 10 GB, 15 days, hotspot allowed, single install) and notes its manual APN setting (globaldata) and first_network_connect activation trigger.
+  - Flags that EU-PLUS-10GB-15D is data-only (no voice/SMS) and advises on 2FA/calling preparation.

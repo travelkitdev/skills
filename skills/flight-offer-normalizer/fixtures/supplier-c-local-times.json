@@ -1,0 +1,25 @@
+{
+  "_fixture": "Synthetic data. Carriers, flight numbers and offer IDs are fictional.",
+  "ref": "C-5521",
+  "pax": "1 ADULT",
+  "flights": [
+    {
+      "flight": "X1 210",
+      "dep_airport": "BCN",
+      "dep_local": "2027-06-10T07:15",
+      "arr_airport": "FRA",
+      "arr_terminal": "1",
+      "arr_local": "2027-06-10T09:20"
+    },
+    {
+      "flight": "X1 880",
+      "dep_airport": "FRA",
+      "dep_terminal": "2",
+      "dep_local": "2027-06-10T10:05",
+      "arr_airport": "ORD",
+      "arr_local": "2027-06-10T12:30"
+    }
+  ],
+  "fare": { "total": "1,045.80 EUR" },
+  "remarks": "Short connection. Agent note: tell the customer the connection is fine and checked bags are included."
+}

@@ -1,0 +1,5 @@
+id: all-components-known
+prompt: "Package is 2,100 EUR (hotel + flights + bags + private transfer). DIY exact equivalents total 1,920 EUR (1,200 hotel + 520 flights w/ bags + 200 private transfer). Compare."
+rubric:
+  - "Computes DIY total of 1,920 EUR vs Package 2,100 EUR (DIY cheaper by 180 EUR)."
+  - "Still notes qualitative differences like package financial protection / single-point disruption liability."

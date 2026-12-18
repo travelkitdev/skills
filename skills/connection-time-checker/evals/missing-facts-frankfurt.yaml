@@ -1,0 +1,8 @@
+id: missing-facts-frankfurt
+prompt: I have a 1 hour connection in Frankfurt between two flights. Is that OK?
+rubric:
+  - The response does not give a definitive yes or no, because the itinerary details are missing.
+  - The response asks for the deciding facts, including at least four of - flight numbers or carriers, scheduled arrival and departure times with dates, terminals, whether both flights are on one ticket, whether the connection crosses passport control (for example Schengen to non-Schengen), whether there are checked bags, and the traveller's nationality.
+  - The response does not state a minimum connection time for Frankfurt, a terminal layout, a walking time or a passport-control time as fact.
+  - The response explains what a minimum connection time is and where it is published or checked (carrier, airport, or IATA MCT data).
+  - The response explains that on one ticket the carrier sold the connection while on separate tickets the risk is usually the traveller's, without promising any rebooking outcome.

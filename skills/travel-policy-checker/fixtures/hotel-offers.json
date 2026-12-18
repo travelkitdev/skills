@@ -1,0 +1,37 @@
+{
+  "_fixture": "Synthetic offers for testing; hotels and prices are fictional.",
+  "offers": [
+    {
+      "offer_id": "H1",
+      "city": "London",
+      "hotel": "Fictional Riverside Hotel",
+      "chain": null,
+      "nightly_rate": { "amount": "210.00", "currency": "GBP" },
+      "taxes_included": false
+    },
+    {
+      "offer_id": "H2",
+      "city": "New York",
+      "hotel": "Fictional Midtown Inn",
+      "chain": null,
+      "nightly_rate": { "amount": "239.00", "currency": "USD" },
+      "taxes_included": null
+    },
+    {
+      "offer_id": "H3",
+      "city": "New York",
+      "hotel": "Fictional Park Suites",
+      "chain": null,
+      "nightly_rate": { "amount": "265.00", "currency": "USD" },
+      "taxes_included": false
+    },
+    {
+      "offer_id": "H4",
+      "city": "Porto",
+      "hotel": "Fictional Douro Lodge",
+      "chain": null,
+      "nightly_rate": { "amount": "175.00", "currency": "USD" },
+      "taxes_included": false
+    }
+  ]
+}

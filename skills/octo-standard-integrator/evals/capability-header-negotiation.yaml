@@ -1,0 +1,5 @@
+id: capability-header-negotiation
+prompt: "We called GET /products on an OCTO supplier and didn't receive prices or descriptions. Why?"
+rubric:
+  - "Explains that pricing and rich content are optional OCTO capabilities, not part of bare OCTO Core."
+  - "Shows checking GET /capabilities and passing Octo-Capabilities: octo/pricing, octo/content headers."

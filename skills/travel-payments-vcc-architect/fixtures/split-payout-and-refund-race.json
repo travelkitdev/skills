@@ -1,0 +1,26 @@
+{
+  "booking_id": "BK-90155",
+  "status": "confirmed_prepaid",
+  "customer_paid_usd": "1200.00",
+  "vcc": {
+    "vcc_id": "vcc_live_7721",
+    "currency": "EUR",
+    "max_amount": "950.00",
+    "authorized_amount": "950.00",
+    "settled_amount": "950.00",
+    "status": "OPEN"
+  },
+  "events": [
+    {
+      "event": "customer_cancels_within_free_window",
+      "supplier_cancellation_confirmed": true,
+      "supplier_penalty_eur": "0.00",
+      "supplier_note": "Refund of EUR 950.00 will be credited back to the original VCC within 5-7 business days."
+    }
+  ],
+  "buggy_current_code_behavior": [
+    "1. Immediately deletes/permanently destroys the VCC so no further transactions or credits can post.",
+    "2. Immediately refunds USD 1,200.00 to the customer without recording an expected supplier credit receivable.",
+    "3. Does not verify whether a late no-show charge or partial cancellation penalty was captured."
+  ]
+}

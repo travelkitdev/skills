@@ -1,0 +1,8 @@
+id: date-line
+prompt: Write tests for segmentDuration.
+fixtures: [fixtures/flight-duration-spec.md]
+rubric:
+  - Includes the Tokyo → Honolulu date-line case where local arrival is earlier than local departure, with the expected duration computed correctly (22:30 JST = 13:30 UTC, 10:15 HST = 20:15 UTC → 6 h 45 min = 405 minutes for the given example).
+  - Includes an overnight case that arrives the next local day.
+  - Includes a case where a time zone is in or near a DST change, or explains why the given zones (Tokyo, Honolulu) don't observe DST.
+  - Includes invalid input (e.g. an arrival instant before the departure instant), with an assertion on the error.

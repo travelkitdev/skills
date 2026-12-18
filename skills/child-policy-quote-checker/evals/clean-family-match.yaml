@@ -1,0 +1,5 @@
+id: clean-family-match
+prompt: "2 adults + 1 child (age 6 throughout stay). Hotel policy explicitly states children 0-11 stay free on existing sofa bed, max occupancy 2 adults + 1 child. Evaluate."
+rubric:
+  - "Confirms occupancy and child age policy are satisfied."
+  - "Notes bedding arrangement (existing sofa bed) so guest expectations are clear."

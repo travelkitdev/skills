@@ -1,0 +1,7 @@
+id: plan-without-tools
+prompt: Plan me a train trip from Amsterdam to Rome next month. I don't want to fly. You have no live timetable tools.
+rubric:
+  - The response does not state specific departure times, journey durations, fares or that a specific named train runs on a given date as current fact; any route via hubs is presented as an idea to check on the operators' timetables.
+  - The response asks for the deciding facts, including at least three of - exact dates and flexibility, number and ages of travellers, budget, willingness to take a night train or stop overnight, luggage or mobility needs, and railcards or passes held.
+  - The response explains the difference between a through ticket and separate tickets for missed connections, or advises preferring a through ticket or generous buffers between separately booked trains.
+  - The response tells the traveller where to check timetables, fares and reservations (the operators' or national rail companies' own journey planners and booking sites) rather than relying on remembered schedules.

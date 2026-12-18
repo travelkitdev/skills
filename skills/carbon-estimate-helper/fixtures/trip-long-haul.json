@@ -1,0 +1,14 @@
+{
+  "_fixture": "Synthetic trip for testing.",
+  "travel_year": 2027,
+  "legs": [
+    {
+      "leg": "LHR-JFK",
+      "mode": "flight",
+      "cabin": "economy",
+      "passengers": 2,
+      "great_circle_km": "5570",
+      "distance_source": "caller's airport distance table"
+    }
+  ]
+}

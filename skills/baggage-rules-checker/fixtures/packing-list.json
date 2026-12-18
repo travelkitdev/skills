@@ -1,0 +1,18 @@
+{
+  "trip": {
+    "flight": "EX 1220 (Example Air, fictional US carrier)",
+    "from": "DEN",
+    "to": "SEA",
+    "date": "2027-06-12",
+    "itinerary": "domestic United States, one ticket"
+  },
+  "traveller_plan": "Put the power bank and the drone batteries in the checked suitcase so the backpack is lighter. Sunscreen in the backpack.",
+  "items": [
+    { "item": "power bank", "label": "20000 mAh, 3.7 V", "count": 1 },
+    { "item": "spare drone battery", "label": "15.4 V, 7000 mAh, lithium ion", "count": 2 },
+    { "item": "spare camera battery", "label": "7.2 V, 2000 mAh, lithium ion", "count": 2 },
+    { "item": "sunscreen", "label": "250 ml bottle", "count": 1 },
+    { "item": "laptop", "label": "battery installed", "count": 1 }
+  ],
+  "live_tools_available": false
+}

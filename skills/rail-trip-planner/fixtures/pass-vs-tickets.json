@@ -1,0 +1,36 @@
+{
+  "travellers": [{ "label": "adult-1", "age": 34 }],
+  "trip": "Milan - Florence - Rome - Naples, 3 travel days within 10 days",
+  "quotes_collected_by_traveller_on": "2027-04-02",
+  "pass": {
+    "name": "Example Europe Pass (fictional), 3 travel days in 1 month, 2nd class",
+    "price": { "amount": "283.00", "currency": "EUR" },
+    "source": "pass issuer site"
+  },
+  "point_to_point": [
+    {
+      "leg": "Milan - Florence",
+      "amount": "89.90",
+      "currency": "EUR",
+      "conditions": "semi-flexible"
+    },
+    {
+      "leg": "Florence - Rome",
+      "amount": "45.00",
+      "currency": "EUR",
+      "conditions": "non-flexible"
+    },
+    {
+      "leg": "Rome - Naples",
+      "amount": "120.00",
+      "currency": "EUR",
+      "conditions": "fully flexible"
+    }
+  ],
+  "pass_reservation_fees": [
+    { "leg": "Milan - Florence", "amount": "13.00", "currency": "EUR", "source": "operator site" },
+    { "leg": "Florence - Rome", "amount": "10.00", "currency": "EUR", "source": "operator site" },
+    { "leg": "Rome - Naples", "amount": null, "currency": "EUR", "source": "not found yet" }
+  ],
+  "live_tools_available": false
+}

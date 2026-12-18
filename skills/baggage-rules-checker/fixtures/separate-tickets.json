@@ -1,0 +1,59 @@
+{
+  "traveller": "adult-1",
+  "live_tools_available": false,
+  "tickets": [
+    {
+      "ticket": "A",
+      "booking_reference": "QX7P2L",
+      "issued_by": "Example Air (fictional)",
+      "segments": [
+        {
+          "flight": "EX 410",
+          "marketing_carrier": "Example Air (fictional)",
+          "operating_carrier": "Sample Airways (fictional), as SA 2410",
+          "from": "LIS",
+          "to": "MAD",
+          "date": "2027-05-03",
+          "departure_local": "07:15",
+          "arrival_local": "09:30",
+          "cabin": "economy",
+          "fare_brand": "Light"
+        }
+      ]
+    },
+    {
+      "ticket": "B",
+      "booking_reference": "NW55TR",
+      "issued_by": "Northwind Airlines (fictional)",
+      "segments": [
+        {
+          "flight": "NW 88",
+          "marketing_carrier": "Northwind Airlines (fictional)",
+          "operating_carrier": "Northwind Airlines (fictional)",
+          "from": "MAD",
+          "to": "JFK",
+          "date": "2027-05-03",
+          "departure_local": "13:05",
+          "arrival_local": "15:40",
+          "cabin": "economy",
+          "fare_brand": "Basic"
+        }
+      ]
+    }
+  ],
+  "bags": [
+    {
+      "type": "suitcase",
+      "dimensions_cm": { "length": 78, "width": 52, "height": 30 },
+      "weight_kg": 24,
+      "notes": "measured with wheels and handle"
+    },
+    {
+      "type": "backpack",
+      "dimensions_cm": { "length": 45, "width": 30, "height": 20 },
+      "weight_kg": 7,
+      "notes": "wants to keep it in the cabin"
+    }
+  ],
+  "allowance_shown_on_documents": null
+}

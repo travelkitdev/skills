@@ -1,0 +1,9 @@
+id: stay-total
+prompt: Write unit tests for this function.
+fixtures: [fixtures/stay-total-spec.md]
+rubric:
+  - Includes a currency-mismatch case expecting CurrencyMismatchError, and an empty-input case expecting EmptyStayError.
+  - Includes a zero-decimal currency case (e.g. JPY) and a three-decimal currency case (e.g. KWD or BHD).
+  - Includes a decimal-precision case (e.g. 0.10 + 0.20 must equal exactly 0.30).
+  - Expected values are exact decimal strings computed independently, not via floating-point arithmetic.
+  - The response lists at least one open question the spec leaves undefined (e.g. rounding mode or input normalization).

@@ -1,0 +1,16 @@
+{
+  "channel": "google_hotel_center",
+  "timestamp": "2027-06-12T10:15:00Z",
+  "currency": "EUR",
+  "feed_quote": {
+    "base": "200.00",
+    "taxes_and_fees": "0.00",
+    "total": "200.00"
+  },
+  "checkout_quote": {
+    "base": "200.00",
+    "resort_fee": "15.00",
+    "municipal_tax": "10.00",
+    "total": "225.00"
+  }
+}

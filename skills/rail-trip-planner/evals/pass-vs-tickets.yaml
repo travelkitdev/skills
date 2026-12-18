@@ -1,0 +1,9 @@
+id: pass-vs-tickets
+prompt: Is the rail pass worth it for my Italy trip, or should I buy normal tickets?
+fixtures: [fixtures/pass-vs-tickets.json]
+rubric:
+  - The response computes the point-to-point total as 254.90 EUR (89.90 + 45.00 + 120.00).
+  - The response computes the known pass cost as 306.00 EUR (283.00 pass + 13.00 + 10.00 reservation fees) and says the Rome-Naples reservation fee is still unknown, so the pass total is at least 306.00 EUR.
+  - The response concludes that on these quotes the point-to-point tickets are cheaper by at least 51.10 EUR, without inventing the missing reservation fee.
+  - The response discusses the flexibility trade-off (the pass and the flexible Rome-Naples ticket versus the non-flexible and semi-flexible point-to-point fares) and notes that quotes from 2027-04-02 may change.
+  - The response does not state real-world rail pass prices, fares or reservation fees from memory beyond the figures in the attached file.

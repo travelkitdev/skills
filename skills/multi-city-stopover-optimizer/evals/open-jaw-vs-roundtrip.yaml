@@ -1,0 +1,5 @@
+id: open-jaw-vs-roundtrip
+prompt: "Round-trip IST-NRT is 900 EUR plus a 95 EUR Osaka->Tokyo Shinkansen backtrack and 3 hours travel time. Open-jaw IST->KIX / NRT->IST is 960 EUR (same baggage). Which is better?"
+rubric:
+  - "Adds the 95 EUR Shinkansen to the round-trip (total 995 EUR vs 960 EUR open-jaw)."
+  - "Shows the open-jaw saves both 35 EUR and ~3 hours of backtracking."

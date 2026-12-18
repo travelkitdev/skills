@@ -1,0 +1,5 @@
+id: stopover-visa-and-rules
+prompt: "I want to add a 2-day stopover in Doha on my Europe-Asia ticket to use the airline's stopover hotel deal. What must I verify first?"
+rubric:
+  - "Lists entry/visa admissibility for leaving the airport (not airside transit)."
+  - "Notes checking official airline stopover fare-class eligibility, baggage through-check vs claim rules, and minimum layover hours."

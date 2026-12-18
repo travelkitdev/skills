@@ -1,0 +1,22 @@
+{
+  "situation_reported_at": "2026-11-26T23:48:00+00:00",
+  "city": "Lisbon, Portugal",
+  "hotel": "Harbour Example Hotel (fictional)",
+  "booking": {
+    "reference": "HX-20931",
+    "booked_via": "Online travel agency (fictional: StayExample)",
+    "payment": "prepaid in full at booking",
+    "amount_paid": "312.00",
+    "currency": "EUR",
+    "check_in": "2026-11-26",
+    "check_out": "2026-11-28",
+    "room": "Double room, breakfast included"
+  },
+  "front_desk_said": "We are fully booked tonight, sorry. There is a hotel near the airport that may have rooms, you can try them.",
+  "traveller": {
+    "party": "2 adults",
+    "phone_battery": "18%",
+    "has_luggage": true
+  },
+  "traveller_says": "It's almost midnight, they say there's no room. What do I do right now?"
+}

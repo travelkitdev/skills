@@ -1,0 +1,5 @@
+id: canceled-trip-handling
+prompt: "Static GTFS lists trip_42 departing at 08:30, while GTFS-RT TripUpdate marks trip_42 schedule_relationship=CANCELED. How should a departure board render it?"
+rubric:
+  - "Does not render trip_42 as an on-time/bookable departure."
+  - "Marks it explicitly as canceled (or removes from viable routing) based on schedule_relationship=CANCELED."

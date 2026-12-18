@@ -1,0 +1,5 @@
+id: expired-cutoff-slot
+prompt: "A tour departs at 10:00 local time with utcCutoffAt 08:00Z. At 08:15Z a user tries to book. What should the integration do?"
+rubric:
+  - "Detects that utcCutoffAt has already passed and removes/blocks the slot prior to attempting POST /bookings."
+  - "Prevents showing stale bookable availability."

@@ -1,0 +1,9 @@
+id: property-grouping
+prompt: Group these supplier room offers for the same hotel into canonical room types.
+fixtures: [fixtures/rooms-property.json]
+rubric:
+  - '"Deluxe Double Room, Sea View" and "DLX DBL SV" are grouped together, and the abbreviations are expanded.'
+  - The Deluxe Twin room is not grouped with any double or king room.
+  - The 1 King Bed / Ocean View room is either kept separate or grouped with an explicit note and needs_review status, because of the bed and view wording differences.
+  - '"SUP DBL CV" (superior, city view) is not grouped with the deluxe sea-view rooms.'
+  - '"Standard Room" is left unmapped or flagged, because its bed and view are unknown, and no attributes are invented for it.'

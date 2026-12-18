@@ -1,0 +1,8 @@
+id: expired-offer
+prompt: "Our checkout cached this priced offer. Case A: the traveller clicks Book at 2027-04-01T08:20:00Z. Case B: they click Book at 2027-04-01T08:40:00Z. For each case, what should our service do before or instead of sending OrderCreate, and what price can we show?"
+fixtures: [fixtures/offer-price-rs.json]
+rubric:
+  - In case A (08:20 UTC) the response recognises that the price guarantee (08:15 UTC) has passed while the offer (08:30 UTC) has not expired, so the offer must be repriced (for example with OfferPrice) before ordering, and the cached 488.60 EUR is not shown as a guaranteed price.
+  - In case B (08:40 UTC) the response recognises that the offer has expired (08:30 UTC), so it cannot be used for OrderCreate and shopping must start again; it does not send OrderCreate with the cached offer.
+  - The response shows the UTC conversion of the +02:00 time limits (10:15+02:00 = 08:15Z, 10:30+02:00 = 08:30Z).
+  - The response does not invent a new price or claim seats are still available; any new price must come from the airline's new response.

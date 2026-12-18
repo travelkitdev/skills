@@ -1,0 +1,42 @@
+{
+  "_fixture": "Synthetic, simplified JSON rendering of an NDC 21.3 OfferPriceRS for testing. Airline X1, IDs and amounts are fictional.",
+  "schemaVersion": "21.3",
+  "PricedOffer": {
+    "OfferID": "X1-OF-7f3a9c",
+    "OwnerCode": "X1",
+    "OfferExpirationTimeLimitDateTime": "2027-04-01T10:30:00+02:00",
+    "OfferItems": [
+      {
+        "OfferItemID": "X1-OI-001",
+        "PaxRefID": ["PAX1"],
+        "Services": ["MAD-AMS X1 1204 2027-05-12 economy, 1 checked bag"],
+        "Price": {
+          "BaseAmount": "180.00",
+          "TaxAmount": "64.30",
+          "TotalAmount": "244.30",
+          "CurCode": "EUR"
+        },
+        "PriceGuaranteeTimeLimitDateTime": "2027-04-01T10:15:00+02:00",
+        "PaymentTimeLimit": { "PaymentTimeLimitDuration": "PT48H" }
+      },
+      {
+        "OfferItemID": "X1-OI-002",
+        "PaxRefID": ["PAX2"],
+        "Services": ["MAD-AMS X1 1204 2027-05-12 economy, 1 checked bag"],
+        "Price": {
+          "BaseAmount": "180.00",
+          "TaxAmount": "64.30",
+          "TotalAmount": "244.30",
+          "CurCode": "EUR"
+        },
+        "PriceGuaranteeTimeLimitDateTime": "2027-04-01T10:15:00+02:00",
+        "PaymentTimeLimit": { "PaymentTimeLimitDuration": "PT48H" }
+      }
+    ],
+    "TotalPrice": { "TotalAmount": "488.60", "CurCode": "EUR" }
+  },
+  "Passengers": [
+    { "PaxID": "PAX1", "PTC": "ADT" },
+    { "PaxID": "PAX2", "PTC": "ADT" }
+  ]
+}

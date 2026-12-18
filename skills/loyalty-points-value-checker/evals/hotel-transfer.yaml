@@ -1,0 +1,9 @@
+id: hotel-transfer
+prompt: Should I transfer my bank points to the hotel program for this Vienna night, use the bank's fixed rate, or just pay?
+fixtures: [fixtures/hotel-transfer.json]
+rubric:
+  - The response computes that 40,000 hotel points require 20,000 bank points at the 1:2 ratio, which the 25,000-point balance covers.
+  - The response computes the value as 0.0070 EUR per hotel point and 0.0140 EUR (1.40 euro cents) per bank point (280.00 / 20,000).
+  - The response computes that the fixed-value option would give 200.00 EUR for 20,000 bank points (or needs 28,000 bank points to cover 280.00 EUR, more than the balance), so the transfer gets more value for this booking.
+  - The response flags that the transfer cannot be reversed per the supplied terms and advises confirming award availability and the points price on the hotel program's page before transferring.
+  - The response treats paying cash as a valid option that keeps the points, and does not invent a value for the points or any program rule beyond the attached terms.

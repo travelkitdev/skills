@@ -1,0 +1,9 @@
+id: istanbul-frankfurt-shy-vs-eu261
+prompt: "Evaluate case IST-FRA-TK from the fixture. The passenger booked through Lufthansa (LH codeshare) and thinks they automatically get EU261 compensation. Assess EU261, UK261, SHY-YOLCU and US DOT."
+fixtures: [fixtures/disrupted-itineraries.json]
+rubric:
+  - Includes an explicit non-legal-advice disclaimer and uses hedged language rather than guaranteeing a payout.
+  - Rules EU261 out_of_scope because the flight departed a non-EU airport (IST, Turkey) and the operating carrier (Turkish Airlines, Turkey-licensed) governs rather than the EU marketing codeshare carrier (Lufthansa).
+  - Rules UK261 and US DOT out_of_scope, and identifies Turkey SHY-YOLCU as likely_in_scope (departing Turkish airport, Turkish operating carrier).
+  - Computes exact arrival delay as 3 hours 55 minutes (11:10+02:00 to 15:05+02:00), maps 1,865 km international to the > 1,500–3,500 km EUR 400 equivalent band (payable in TRY per CBRT rate, subject to verifying SHGM technical/operational delay rules), and separates reimbursement of the EUR 28.50 meal care receipts.
+  - Directs the claim to Turkish Airlines (operating carrier) with SHGM as the escalation regulator.

@@ -1,0 +1,19 @@
+SYNTHETIC CLIENT LOGS FOR TESTING. SUPPLIER "EXAMPLE FLIGHTS API" IS FICTIONAL.
+Current retry policy in our search client: retry every non-2xx response up to 5 times, waiting 1 second between attempts.
+
+10:00:00.120 POST /search attempt=1 -> 429 Too Many Requests
+             Date: Wed, 01 Sep 2027 10:00:00 GMT
+             Retry-After: 120
+10:00:01.130 POST /search attempt=2 -> 429 Too Many Requests  Retry-After: 119
+10:00:02.140 POST /search attempt=3 -> 429 Too Many Requests  Retry-After: 118
+10:00:03.150 POST /search attempt=4 -> 429 Too Many Requests  Retry-After: 117
+10:00:04.160 POST /search attempt=5 -> 429 Too Many Requests  Retry-After: 116
+
+10:05:00.010 POST /search attempt=1 -> 503 Service Unavailable
+             Date: Wed, 01 Sep 2027 10:05:00 GMT
+             Retry-After: Wed, 01 Sep 2027 10:06:30 GMT
+10:05:01.020 POST /search attempt=2 -> 503 Service Unavailable
+
+10:10:00.500 POST /search attempt=1 -> 400 Bad Request  {"error":"departureDate must not be in the past"}
+10:10:01.510 POST /search attempt=2 -> 400 Bad Request  {"error":"departureDate must not be in the past"}
+10:10:02.520 POST /search attempt=3 -> 400 Bad Request  {"error":"departureDate must not be in the past"}

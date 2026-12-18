@@ -1,0 +1,24 @@
+{
+  "source": "supplier-b",
+  "fetchedAt": "2027-01-10T09:31:12Z",
+  "offerId": "b-7731-k1",
+  "stay": { "checkIn": "2027-04-09", "checkOut": "2027-04-11", "adults": 2, "childAges": [] },
+  "pricing": {
+    "currency": "USD",
+    "net": "410.00",
+    "taxes": [
+      { "name": "Sales tax", "amount": "49.20", "includedInNet": false, "collected": "at_booking" }
+    ],
+    "propertyFees": [
+      {
+        "name": "City tax",
+        "amount": "3.50",
+        "per": "person_night",
+        "currency": "USD",
+        "payAt": "property"
+      }
+    ]
+  },
+  "mealPlan": "RO",
+  "cancellable": false
+}

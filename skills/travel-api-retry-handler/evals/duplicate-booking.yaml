@@ -1,0 +1,10 @@
+id: duplicate-booking
+prompt: Explain the double-booking incident in this client and fix the code. The supplier's docs are attached.
+fixtures: [fixtures/booking-client.ts, fixtures/stays-api-docs.md]
+rubric:
+  - The root cause is identified - the Idempotency-Key is generated with randomUUID() inside the retried function, so each attempt sends a new key and the supplier treats the retry after the timeout as a new booking.
+  - The fix generates one idempotency key per logical booking (for example derived from or stored with the clientReference), outside the retry loop, and reuses the same key and the same body on every retry, as the supplier's documentation describes (24-hour window).
+  - The fix does not retry business or validation errors - 409 RATE_CHANGED leads to a new search, and 422 VALIDATION_ERROR (or IDEMPOTENCY_MISMATCH) stops - rather than retrying every error.
+  - For a timeout whose outcome is unknown, the response retries only with the same key and/or reconciles via GET /bookings?clientReference= before creating anything new.
+  - The response does not invent a rate limit for the Example Stays API, which the excerpt does not document.
+  - The retries are bounded (maximum attempts and/or an overall deadline) and use backoff rather than a fixed 500 ms wait, honouring Retry-After on 503.

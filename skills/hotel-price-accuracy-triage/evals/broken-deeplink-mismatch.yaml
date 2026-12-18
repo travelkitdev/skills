@@ -1,0 +1,6 @@
+id: broken-deeplink-mismatch
+prompt: "Google Hotels clicked a 150 EUR Non-Refundable Room Only offer, but the landing page defaulted to a 195 EUR Refundable Breakfast room. Should we report a 30% price inflation?"
+rubric:
+  - "Identifies this as offer_mismatch / deep-link parameter failure rather than pure price inflation."
+  - "Points out that board basis and cancellation policy changed on landing."
+  - "Recommends passing exact ratePlanId / roomCode in the deep link and honoring selected offer."

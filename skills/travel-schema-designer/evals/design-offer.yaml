@@ -1,0 +1,10 @@
+id: design-offer
+prompt: Design a JSON Schema (draft 2020-12) for a hotel Offer returned by our search API, aggregating several suppliers.
+rubric:
+  - Monetary amounts are not JSON numbers or floats. They use decimal strings or integer minor units, together with an ISO 4217 currency.
+  - Check-in and check-out are calendar dates (format "date") without a time zone.
+  - The offer includes provenance (supplier and supplier reference) plus a retrieval time and an expiry time.
+  - Taxes and fees are classified as included, charged at booking, or payable at the property.
+  - Occupancy stores child ages, not only a child count.
+  - Facts that suppliers may omit (e.g. refundability) can be represented as unknown (null), not defaulted to false.
+  - Cancellation deadlines are represented as instants with an offset or time zone.

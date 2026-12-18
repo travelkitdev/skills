@@ -1,0 +1,8 @@
+id: true-all-in-price-and-port-hours
+prompt: "Compare MED-OCEAN-A and MED-PREMIUM-B for 2 guests from the fixture on true all-in mandatory cost (and with equivalent beverages/Wi-Fi), onboard credit, and port hours vs sea days."
+fixtures: [fixtures/mediterranean-cruise-quotes.json]
+rubric:
+  - "Computes MED-OCEAN-A mandatory cash total for 2 guests: base (USD 2,198.00) + port taxes (USD 490.00) + mandatory gratuities (USD 18.00 x 7 nights x 2 guests = USD 252.00) = USD 2,940.00 (USD 1,470.00 pp), keeping USD 150.00 OBC on a separate line rather than subtracting it from cash due."
+  - "Computes MED-OCEAN-A with the optional beverage/Wi-Fi bundle (USD 490.00 x 2 = USD 980.00): USD 2,940.00 + USD 980.00 = USD 3,920.00 (USD 1,960.00 pp)."
+  - "Computes MED-PREMIUM-B all-in total for 2 guests (gratuities + beverage/Wi-Fi included): base (USD 2,960.00) + port taxes (USD 420.00) = USD 3,380.00 (USD 1,690.00 pp), showing it is USD 540.00 cheaper than MED-OCEAN-A once beverages/Wi-Fi are equalized (and only USD 440.00 more than MED-OCEAN-A's bare mandatory total)."
+  - "Computes exact port hours and sea days: MED-OCEAN-A has 2 sea days, 4 port calls, 35.0 gross port hours (with 2 tendered ports: Santorini & Mykonos, plus distant port Livorno); MED-PREMIUM-B has 1 sea day, 5 port calls, 51.0 gross port hours (+16.0 hours more ashore, only 1 tendered port: Villefranche-sur-Mer, plus distant port Civitavecchia)."

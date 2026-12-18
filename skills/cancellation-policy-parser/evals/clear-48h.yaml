@@ -1,0 +1,10 @@
+id: clear-48h
+prompt: Parse this hotel cancellation policy into structured data. No booking details are available yet.
+fixtures: [fixtures/policy-clear.txt]
+rubric:
+  - The free-cancellation deadline is expressed as 48 hours before check-in, relative to check-in, not as an invented absolute date.
+  - The time zone basis is the hotel's local time, taken from the text, and no specific IANA zone is invented.
+  - The late-cancellation charge is one night (the first night), kept in nights and not converted into a money amount.
+  - The no-show charge is 100% of the total stay.
+  - Every extracted term includes a verbatim quote from the policy text.
+  - The response does not invent conditions or fees that are not in the text.

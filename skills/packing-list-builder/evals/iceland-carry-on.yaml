@@ -1,0 +1,10 @@
+id: iceland-carry-on
+prompt: Make me a packing list for this Iceland trip. I want to do it with cabin baggage only.
+fixtures: [fixtures/iceland-carry-on.json]
+rubric:
+  - The response bases clothing quantities on the laundry on night 5 (about five days covered plus a spare), not one set per day for all ten nights, and shows that reasoning.
+  - The response plans layers (base, warm mid layer, wind- and waterproof outer layer) from the supplied May climate summary and names that summary as the weather source, without inventing a forecast for the travel dates.
+  - The response includes items for the stated activities, such as walking or hiking shoes, swimwear for the hot springs and one smarter outfit for the dinner.
+  - The response computes the power bank as 74 Wh (20000 x 3.7 / 1000) and the camera spare battery as 9 Wh (1250 x 7.2 / 1000), and says spare batteries and power banks go in the cabin bag, citing the FAA rule as a US rule or pointing to the carrier's page.
+  - The response checks the list against the supplied allowance (55 x 40 x 23 cm and 10 kg cabin bag plus a 40 x 30 x 15 cm personal item), for example by wearing the bulkiest layers and boots on the plane.
+  - The response tells the traveller to check liquids rules for the departure airport and the return departure on the official security pages, without stating a container size as current fact.

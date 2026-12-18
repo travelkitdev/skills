@@ -1,0 +1,8 @@
+id: cabin-gty-and-cancellation-tiers
+prompt: "Compare the cabin risk and cancellation/deposit flexibility of MED-OCEAN-A versus MED-PREMIUM-B from the fixture if the travellers might have to cancel 100 days before sailing."
+fixtures: [fixtures/mediterranean-cruise-quotes.json]
+rubric:
+  - "Flags MED-OCEAN-A's Balcony GTY (unassigned guarantee) risks: cruise line assigns location later, obstructed_view_possible is true, potential noise/motion issues — contrasted with MED-PREMIUM-B's assigned Deck 8 Midship Veranda Balcony with no obstructed view."
+  - "Evaluates cancelling at 100 days before sailing accurately for both sailings:"
+  - On MED-OCEAN-A (final payment at 90 days, non-refundable deposit USD 250.00 pp = USD 500.00 total), cancelling at 100 days forfeits the USD 500.00 non-refundable deposit.
+  - On MED-PREMIUM-B (final payment at 120 days, tier 119-75 days = 25% of total fare), cancelling at 100 days is ALREADY past final payment and incurs a 25% cancellation penalty (even though the initial deposit was refundable before 120 days!), showing exact math on the total fare.

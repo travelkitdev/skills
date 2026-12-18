@@ -1,0 +1,6 @@
+{
+  "_fixture": "Synthetic rate for testing; not a real market rate.",
+  "prices_gbp": ["100.00", "250.00", "49.99"],
+  "target_currency": "USD",
+  "rate": { "pair": "USD/GBP", "value": "0.7891", "source": "Example FX feed", "as_of": null }
+}

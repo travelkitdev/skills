@@ -1,0 +1,49 @@
+{
+  "organiser": "Ana",
+  "destination": "Porto, Portugal",
+  "trip_length_nights": 4,
+  "budget_covers": "everything in Porto (lodging, food, activities, local transport); travel to Porto is paid separately by each person",
+  "live_tools_available": false,
+  "travellers": [
+    {
+      "name": "Ana",
+      "available": { "from": "2027-07-01", "to": "2027-07-20" },
+      "from_city": "Madrid",
+      "budget": { "amount": "900.00", "currency": "EUR" },
+      "passport": "Spain",
+      "needs": null
+    },
+    {
+      "name": "Ben",
+      "available": { "from": "2027-07-08", "to": "2027-07-31" },
+      "from_city": "London",
+      "budget": { "amount": "700.00", "currency": "EUR" },
+      "passport": "United Kingdom",
+      "needs": null
+    },
+    {
+      "name": "Chloé",
+      "available": { "from": "2027-07-05", "to": "2027-07-14" },
+      "from_city": "Paris",
+      "budget": { "amount": "1200.00", "currency": "EUR" },
+      "passport": "France",
+      "needs": "uses a cane; avoid long staircases"
+    },
+    {
+      "name": "Dev",
+      "available": { "from": "2027-07-10", "to": "2027-07-25" },
+      "from_city": "Toronto",
+      "budget": { "amount": "800.00", "currency": "EUR" },
+      "passport": "India (permanent resident of Canada)",
+      "needs": null
+    },
+    {
+      "name": "Emi",
+      "available": { "from": "2027-07-09", "to": "2027-07-16" },
+      "from_city": "Lisbon",
+      "budget": { "amount": "600.00", "currency": "EUR" },
+      "passport": "Japan",
+      "needs": "vegetarian"
+    }
+  ]
+}

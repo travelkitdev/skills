@@ -1,0 +1,9 @@
+id: flight-cabin-and-advance
+prompt: Check these two flight offers against our travel policy and tell me which approvals each one needs.
+fixtures: [fixtures/policy.md, fixtures/flight-offers.json]
+rubric:
+  - The scheduled flight time is computed from the offset-qualified times as 7 hours 5 minutes, so premium economy on offer F-A is permitted under clause 1.2.
+  - The booking is 10 days before departure (2027-04-10 to 2027-04-20), which is under 14 days, so both offers need manager approval under clause 1.4.
+  - Offer F-B (business class) needs Vice President approval under clause 1.3, in addition to manager approval.
+  - Each verdict cites the policy clause it relies on.
+  - The response does not add rules that are not in the policy, such as a fare cap or a lowest-fare requirement.

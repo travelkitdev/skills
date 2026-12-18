@@ -1,0 +1,9 @@
+id: hotel-escaping
+prompt: Export the hotel stay from this itinerary to .ics. Include the hotel name, address and notes.
+fixtures: [fixtures/trip-lisbon-newyork.json]
+rubric:
+  - The comma and the semicolon in the hotel name are escaped in the TEXT property as "The Fictional Inn\, Broadway\; Midtown", and the commas in the address and notes are escaped as "\,".
+  - Check-in and check-out are placed at 15:00 on 10 June 2027 and 11:00 on 13 June 2027 in America/New_York (UTC 20270610T190000Z and 20270613T150000Z), either as timed events or as one stay event, with the representation stated; if an all-day event is used instead, DTEND is treated as non-inclusive and the choice is explained.
+  - The long notes line is folded at 75 octets or fewer with CRLF followed by a single space (or the response states that the serializer must fold it this way).
+  - If TZID=America/New_York is used, a matching VTIMEZONE component is included; otherwise UTC values with a trailing Z are used.
+  - Each event has a UID and DTSTAMP, and the calendar has VERSION:2.0 and PRODID.

@@ -1,0 +1,17 @@
+{
+  "_fixture": "Synthetic rate for testing; not a real market rate.",
+  "group_total": { "amount": "100.00", "currency": "EUR" },
+  "travellers": 3,
+  "line_items_eur": [
+    { "label": "Museum entry", "amount": "19.99" },
+    { "label": "Audio guide", "amount": "5.01" },
+    { "label": "Booking fee", "amount": "0.15" }
+  ],
+  "display_currency": "KWD",
+  "rate": {
+    "statement": "1 EUR = 0.3317 KWD",
+    "source": "Example Bank feed",
+    "as_of": "2027-03-12T15:00:00Z"
+  },
+  "rounding_mode": "half_even"
+}

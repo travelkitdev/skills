@@ -1,0 +1,24 @@
+{
+  "_fixture": "Synthetic offers for testing; carriers and prices are fictional.",
+  "booking_date": "2027-04-10",
+  "offers": [
+    {
+      "offer_id": "F-A",
+      "flight": "X1 100",
+      "route": "LHR-JFK",
+      "cabin": "premium_economy",
+      "departs": "2027-04-20T11:00:00+01:00",
+      "arrives": "2027-04-20T13:05:00-04:00",
+      "price": { "amount": "1480.00", "currency": "USD" }
+    },
+    {
+      "offer_id": "F-B",
+      "flight": "X1 100",
+      "route": "LHR-JFK",
+      "cabin": "business",
+      "departs": "2027-04-20T11:00:00+01:00",
+      "arrives": "2027-04-20T13:05:00-04:00",
+      "price": { "amount": "4920.00", "currency": "USD" }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "_fixture": "Synthetic rate for testing; not a real market rate.",
+  "amount": "1234.56",
+  "from": "EUR",
+  "to": "JPY",
+  "rate": {
+    "statement": "1 EUR = 162.37 JPY",
+    "source": "Example Bank feed",
+    "as_of": "2027-03-12T15:00:00Z"
+  },
+  "rounding_mode": "half_up"
+}

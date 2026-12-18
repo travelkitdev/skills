@@ -1,0 +1,10 @@
+{
+  "_fixture": "Synthetic ticket data for testing.",
+  "fare_basis": "VFLEX2",
+  "currency": "EUR",
+  "base_fare": "420.00",
+  "taxes_and_fees": "85.40",
+  "total": "505.40",
+  "departure": "2027-09-02T08:10:00+02:00",
+  "cancellation_requested_at": "2027-08-20T12:00:00+02:00"
+}

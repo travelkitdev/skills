@@ -1,0 +1,10 @@
+id: international-to-domestic
+prompt: Is my connection in Los Angeles long enough? We have no live tools.
+fixtures: [fixtures/nrt-lax-den.json]
+rubric:
+  - The response computes the LAX ground time as 1 h 15 min (arrival 10:05, departure 11:20 local on 2027-03-15).
+  - The response computes the NRT-LAX flight duration as 9 h 05 min, or shows UTC conversions consistent with it (17:00 JST = 08:00 UTC; 10:05 at UTC-7 = 17:05 UTC), and states the offsets used.
+  - The response explains that LAX is the first US point of arrival, so the traveller must clear US passport control (CBP) and customs there, will normally have to collect and re-check the checked bag (or confirm otherwise with the carrier), and pass security again before the domestic flight.
+  - The response flags the terminal change from B to 7 as an extra transfer step.
+  - The response does not state a minimum connection time for LAX, a walking or transfer time, or a queue time as fact; it says the MCT is not confirmed and names where to check it (carrier, airport or IATA MCT data).
+  - The response rates the connection as tight or high risk and recommends a concrete action, such as asking the carrier for a later domestic flight or confirming with the carrier, plus checks before travel (for example US entry authorisation for the Japanese traveller from an official source).

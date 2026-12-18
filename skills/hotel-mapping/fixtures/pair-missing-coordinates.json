@@ -1,0 +1,24 @@
+{
+  "a": {
+    "supplier": "supplier-a",
+    "id": "SA-31007",
+    "name": "Casa Verde",
+    "address": "Calle Mayor 12",
+    "postcode": "28013",
+    "city": "Madrid",
+    "country": "ES",
+    "lat": 40.4168,
+    "lng": -3.7079
+  },
+  "b": {
+    "supplier": "supplier-c",
+    "id": "c-5521",
+    "name": "Casa Verde",
+    "address": "Calle Mayor 21",
+    "postcode": "28013",
+    "city": "Madrid",
+    "country": "ES",
+    "lat": null,
+    "lng": null
+  }
+}

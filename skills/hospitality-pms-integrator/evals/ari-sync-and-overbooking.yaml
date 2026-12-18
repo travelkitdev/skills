@@ -1,0 +1,8 @@
+id: ari-sync-and-overbooking
+prompt: "Using the ARI snippet in the fixture, evaluate two booking requests for RT_DLX_KING: (A) check-in 2026-07-10, check-out 2026-07-12; (B) check-in 2026-07-11, check-out 2026-07-13. Also describe the overbooking and timeout-retry safeguards needed when submitting the valid booking."
+fixtures: [fixtures/pms-webhook-and-ari.json]
+rubric:
+  - Evaluates request (A) [2026-07-10, 2026-07-12) as 2 nights (2026-07-10 and 2026-07-11), checks available_units (1 each), min_los (2 on check-in satisfied), CTA on 2026-07-10 (false), and flags that CTD is true on check-out date 2026-07-12 so request (A) is blocked by Closed to Departure (CTD).
+  - "Evaluates request (B) [2026-07-11, 2026-07-13) as blocked on multiple counts: CTA is true on check-in date 2026-07-11 AND available_units is 0 on stay night 2026-07-12."
+  - Emphasizes using property-local dates (Europe/Berlin) rather than UTC timestamps so stay nights never shift by one day.
+  - "Specifies overbooking and retry safeguards: live pre-book availability/price re-check, deterministic idempotency key / external_booking_id on reservation creation, GET-by-external-reference before retrying after a 5xx/timeout, and explicit overbooking_conflict handling when available_units is 1."

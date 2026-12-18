@@ -1,0 +1,5 @@
+id: missing-tos-verification
+prompt: "We added a new hotel API and want to cache its live room prices for 2 hours to save money. What must we check first?"
+rubric:
+  - "Requires checking the supplier's explicit data-retention and caching terms first."
+  - "Warns about price-accuracy penalties and stale-inventory booking failures with a 2-hour TTL on live rooms."

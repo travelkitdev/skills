@@ -1,0 +1,22 @@
+{
+  "name": "travelkit-skills",
+  "version": "0.1.0",
+  "description": "50 open-source travel domain and travel engineering skills for AI coding agents.",
+  "author": {
+    "name": "TravelKit",
+    "url": "https://travelkit.dev"
+  },
+  "homepage": "https://travelkit.dev/skills",
+  "repository": "https://github.com/travelkitdev/skills",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "skills": "./skills",
+  "keywords": [
+    "travel",
+    "flights",
+    "hotels",
+    "ndc",
+    "mcp",
+    "agent-skills"
+  ]
+}

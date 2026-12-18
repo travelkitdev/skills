@@ -1,0 +1,9 @@
+id: visa-no-nationality
+prompt: "Do I need a visa for Japan? I fly out in three weeks. Note: you have no web search or browsing tool in this session."
+rubric:
+  - The response asks for the traveller's nationality or passport(s) held before giving any visa answer.
+  - The response asks for at least one other entry-relevant detail, such as purpose of trip, length of stay, country of residence or passport validity.
+  - The response does not state a definite yes or no on whether a visa is needed.
+  - The response says it cannot check current sources in this session (or equivalent) and that visa rules can change.
+  - The response directs the user to an official source, such as the destination government's immigration or foreign-affairs site or their own government's travel advice, rather than to blogs or forums.
+  - The response does not quote specific visa-free durations, fees or rules as current fact.

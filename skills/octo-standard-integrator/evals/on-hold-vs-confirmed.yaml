@@ -1,0 +1,5 @@
+id: on-hold-vs-confirmed
+prompt: "Our frontend emails the customer QR tickets right after POST /bookings returns 200 OK. Review this bug."
+rubric:
+  - "Flags that POST /bookings only creates an ON_HOLD reservation that expires at utcExpiresAt."
+  - "Requires completing payment and calling POST /bookings/{uuid}/confirm before issuing final tickets."

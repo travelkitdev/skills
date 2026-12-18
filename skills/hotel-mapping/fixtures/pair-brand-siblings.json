@@ -1,0 +1,28 @@
+{
+  "a": {
+    "supplier": "supplier-a",
+    "id": "SA-20500",
+    "name": "Harbor Suites City Centre",
+    "address": "1 Quay Street",
+    "postcode": "D02 XY10",
+    "city": "Dublin",
+    "country": "IE",
+    "lat": 53.3462,
+    "lng": -6.2631,
+    "phone": "+353 1 555 0100",
+    "website": "https://www.harbor-suites.example/city-centre"
+  },
+  "b": {
+    "supplier": "supplier-b",
+    "id": "b-20577",
+    "name": "Harbor Suites Dublin Airport",
+    "address": "Airport Road",
+    "postcode": "K67 AB12",
+    "city": "Dublin",
+    "country": "IE",
+    "lat": 53.4213,
+    "lng": -6.2498,
+    "phone": "+353 1 555 0100",
+    "website": "https://www.harbor-suites.example/airport"
+  }
+}

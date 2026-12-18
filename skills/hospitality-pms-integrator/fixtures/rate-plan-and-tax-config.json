@@ -1,0 +1,36 @@
+{
+  "pms": "Apaleo-like Cloud PMS",
+  "property_id": "prop_vienna_04",
+  "currency": "EUR",
+  "rate_plan": {
+    "rate_plan_id": "RP_FLEX_BB",
+    "room_type_id": "RT_STUDIO",
+    "pricing_mode": "tax_exclusive",
+    "base_occupancy_adults": 2,
+    "max_occupancy": 4,
+    "nightly_base_net": "180.00",
+    "extra_adult_net_per_night": "35.00",
+    "child_under_12_net_per_night": "0.00",
+    "vat_rate_pct": "10.0",
+    "city_tax": {
+      "basis": "per_adult_per_night",
+      "amount": "4.00",
+      "child_under_12_exempt": true,
+      "payable_at": "property"
+    },
+    "one_time_fees": [
+      {
+        "code": "cleaning_fee",
+        "net": "50.00",
+        "vat_rate_pct": "20.0",
+        "payable_at": "prepaid"
+      }
+    ]
+  },
+  "stay_request": {
+    "check_in": "2026-09-04",
+    "check_out": "2026-09-06",
+    "adults": 3,
+    "children": [{ "age": 8 }]
+  }
+}

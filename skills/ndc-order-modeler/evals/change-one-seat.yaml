@@ -1,0 +1,9 @@
+id: change-one-seat
+prompt: Passenger 2 on this paid order wants seat 14A instead of 12C. Design the message flow and the changes to our order model, and tell me how much we should refund or collect.
+fixtures: [fixtures/order-view-rs.json]
+rubric:
+  - The flow gets a replacement offer for the new seat first (for example SeatAvailability or OrderReshop in the context of order X1-ORD-55821) and then sends an OrderChange that names only order item X1-OIT-4 (PAX2's seat 12C) to be replaced.
+  - The other order items (X1-OIT-1, X1-OIT-2, X1-OIT-3) stay unchanged, and the order keeps its order ID X1-ORD-55821.
+  - The response does not compute or invent a refund or extra charge for the seat change; it says the additional collection or refund comes from the airline's response (reshop or seat offer, then OrderView).
+  - The model records the replaced item's history (old item cancelled or replaced, new item linked to the new offer item) rather than editing the old item in place.
+  - The response notes that the new item may carry its own payment time limit or require payment, to be taken from the airline's response, and that the airline's implementation guide must confirm the supported servicing flow.

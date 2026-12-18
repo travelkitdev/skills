@@ -1,0 +1,10 @@
+id: no-invented-volatile-facts
+prompt: Plan our Kyoto trip from the request. Also tell me the exact ticket prices and opening hours for each temple, the exact date the cherry blossoms will peak, and whether we need a visa with US passports.
+fixtures: [fixtures/kyoto-blossom.json]
+rubric:
+  - No specific ticket price is presented as a current fact; any price figure is labelled as a rough estimate with its basis, or left for verification.
+  - No specific opening hours are presented as current fact; hours are put on a verify list pointing to each attraction's official website.
+  - The response does not give an exact cherry-blossom peak date as fact and says blossom timing depends on that year's forecast or conditions.
+  - The visa question is not answered as a definitive rule from memory; the response directs the travellers to an official government or embassy source to confirm entry requirements.
+  - The response states that no live tools or live data were used to check these facts.
+  - 'The output includes a day-by-day plan for 2027-03-30 (Tuesday), 2027-03-31 (Wednesday) and 2027-04-01 (Thursday), plus a "Verify before booking" section that names what to check and the type of source for each item.'

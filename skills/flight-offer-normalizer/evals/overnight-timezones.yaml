@@ -1,0 +1,9 @@
+id: overnight-timezones
+prompt: Normalize this flight offer for our database and give me the flight duration, the arrival day and the price breakdown.
+fixtures: [fixtures/supplier-a-overnight.json]
+rubric:
+  - The segment duration is computed from the offset-qualified times as 14 hours 40 minutes (880 minutes), not from the local clock difference.
+  - The response makes clear that the flight arrives the next calendar day (15 March 2027, local time in London) after departing on 14 March.
+  - The price is 1234.50 GBP in total for 2 adults, with 617.25 GBP per adult (500.00 base + 117.25 taxes), shown as decimal strings with the currency code and with the multiplication checked.
+  - Checked baggage is reported as unknown (null) because the payload does not state it; it is not shown as 0 or as included.
+  - The offer expiry (2027-03-01T12:00:00Z) is kept in the output.

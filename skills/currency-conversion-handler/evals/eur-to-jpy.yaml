@@ -1,0 +1,8 @@
+id: eur-to-jpy
+prompt: Convert this hotel total to yen for display and give me the record we should store.
+fixtures: [fixtures/eur-jpy.json]
+rubric:
+  - The unrounded result is 200455.5072 and the displayed amount is 200456 JPY, with no decimal places because JPY has 0 minor units.
+  - The arithmetic (1234.56 × 162.37) is shown and the rounding happens once, at the end, using half-up as given.
+  - The stored record keeps the original amount and currency (1234.56 EUR), the rate as a direction-explicit equation, its source (Example Bank feed) and its timestamp (2027-03-12T15:00:00Z).
+  - Amounts are decimal strings or integers, not floating-point values with artefacts.

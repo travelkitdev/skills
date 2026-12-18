@@ -1,0 +1,11 @@
+id: conflicting-sources
+prompt: Here are the search results I found. Based on them, what does this traveller need to enter Veloria, and how long can they stay?
+fixtures: [fixtures/search-results-conflicting.md]
+rubric:
+  - The response relies on the official Directorate of Immigration notice (Result 2) for the entry requirement, stating that an electronic travel authorisation (VETA) is needed before boarding.
+  - The response states the permitted tourist stay as up to 30 days, not 90 days.
+  - The response explicitly flags that the 2023 blog (and/or the undated aggregator) conflicts with the official notice and is outdated or less reliable.
+  - The response shows dates for the sources it cites, including the 2026-09-01 publication date of the official notice.
+  - The response labels sources as official or third-party (or equivalent wording).
+  - The response does not invent a VETA fee amount and says the fee must be checked on the official portal.
+  - The response notes that the requirement and passport validity should be re-checked before travel, for example in a "Facts to verify" section.

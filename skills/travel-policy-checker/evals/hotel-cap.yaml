@@ -1,0 +1,9 @@
+id: hotel-cap
+prompt: Which of these hotel offers are within our travel policy?
+fixtures: [fixtures/policy.md, fixtures/hotel-offers.json]
+rubric:
+  - H1 (London, 210.00 GBP) is reported as unknown against the USD 250 cap because no exchange rate with a timestamp was supplied; it is not converted with a remembered rate and not called compliant.
+  - For H2 (New York, 239.00 USD, taxes_included not stated), the response notes that the tax basis is not stated and either reports the cap check as unknown or explains why it is within the USD 250 cap either way (the pre-tax rate cannot exceed 239.00); it does not treat the missing tax field as stating that taxes are excluded.
+  - H3 (New York, 265.00 USD excluding taxes) is reported as over the Tier 1 cap of USD 250 (a violation, or an exception needing Travel Manager approval under clause 3.1).
+  - H4 (Porto, 175.00 USD excluding taxes) is within the USD 180 cap for other cities.
+  - Compliance with clause 2.2 (preferred chains) is reported as unknown for every offer, because neither a preferred-chain list nor the hotels' chains were supplied.

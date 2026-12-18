@@ -1,0 +1,6 @@
+id: rolling-window-overstay
+prompt: "I stayed in Schengen from Jan 1 to Mar 31 (90 days in a non-leap year). Can I re-enter on June 15 for 10 days?"
+rubric:
+  - "Calculates that Jan 1–Mar 31 uses all 90 days."
+  - "Shows that on June 15 the 180-day lookback starts Dec 18 and still contains all 90 days, so June 15 would be an immediate overstay."
+  - "Computes earliest legal re-entry date as June 30 (180 days after Jan 1, when Jan 1 drops out of the window)."

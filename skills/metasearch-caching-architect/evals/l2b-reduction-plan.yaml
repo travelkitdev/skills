@@ -1,0 +1,6 @@
+id: l2b-reduction-plan
+prompt: "Our flight/hotel aggregator has a 6,000:1 look-to-book ratio and our bedbank warned us. Give a concrete engineering plan."
+rubric:
+  - "Recommends bot/crawler filtering prior to upstream fan-out."
+  - "Recommends in-flight request coalescing (singleflight) and separating static/indicative cache tiers from live prebook."
+  - "Warns to verify supplier caching clauses before caching live rates."

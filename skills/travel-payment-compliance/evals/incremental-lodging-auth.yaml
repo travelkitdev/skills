@@ -1,0 +1,5 @@
+id: incremental-lodging-auth
+prompt: "A guest extends their hotel stay by 3 nights at check-in. What payment mechanism avoids multiple overlapping holds?"
+rubric:
+  - "Recommends lodging incremental authorization on the existing pre-auth where supported by the PSP/card scheme."
+  - "Notes capturing final settled amount cleanly and releasing unused hold promptly."

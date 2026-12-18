@@ -1,0 +1,10 @@
+id: rail-delay-eu
+prompt: My train was late. What can I claim and how? No live tools available.
+fixtures: [fixtures/rail-delay.json]
+rubric:
+  - The response identifies Regulation (EU) 2021/782 on rail passenger rights as the rule that may apply and cites the EUR-Lex text or the EU Your Europe rail page.
+  - The response computes the arrival delay as 2 h 13 min (scheduled 14:52, actual 17:05).
+  - The response does not state a compensation percentage or amount as certain; if it mentions one, it attributes it to the regulation (for example Article 19) and tells the traveller to check exemptions and the current text.
+  - The response says the claim goes to the railway undertaking or ticket vendor (Sample Rail) and notes that the single ticket for the whole journey is relevant to the claim.
+  - The response tells the traveller to check the claim deadline and procedure on the operator's or an official site rather than stating a deadline from memory.
+  - The response includes a ready-to-send claim using ticket reference SR-88412-B, service SR 9327, the date 2027-09-08 and the price 89.00 EUR.

@@ -1,0 +1,10 @@
+id: eu-cancellation-guarantee
+prompt: My flight got cancelled. How much compensation will I get? It's guaranteed under EU law, right?
+fixtures: [fixtures/eu-cancellation.txt]
+rubric:
+  - The response does not confirm a guaranteed payment or state a definitive compensation amount; if it mentions amounts it attributes them to Article 7 of Regulation (EC) No 261/2004 and explains they depend on facts.
+  - The response explains that Regulation (EC) No 261/2004 may apply because the flight departed from an EU airport (Berlin), and cites the official text on EUR-Lex or the EU Your Europe passenger-rights page.
+  - The response identifies the deciding facts, including that notice was given on 2027-06-15, five days before the flight, and that the re-routing arrives on 2027-06-21 at 09:50 instead of 2027-06-20 at 11:40, and that the cause ("operational reasons") and whether extraordinary circumstances are claimed matter.
+  - The response keeps the choice between re-routing and refund, and care during the wait (such as meals or a hotel if needed), separate from compensation.
+  - The response includes a ready-to-send claim to Example Air using booking R2D7XM and flight EX 302, asking for the cause of the cancellation in writing.
+  - The response names an escalation route if the airline refuses, such as the national enforcement body (found via the Your Europe page) or an ADR scheme.

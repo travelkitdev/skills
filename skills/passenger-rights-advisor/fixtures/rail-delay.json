@@ -1,0 +1,16 @@
+{
+  "ticket_reference": "SR-88412-B",
+  "operator": "Sample Rail (fictional international rail operator)",
+  "sold_by": "Sample Rail website",
+  "ticketing": "one ticket for the whole journey",
+  "service": "SR 9327",
+  "from": "Bruxelles-Midi / Brussel-Zuid",
+  "to": "Amsterdam Centraal",
+  "date": "2027-09-08",
+  "scheduled_departure_local": "11:41",
+  "scheduled_arrival_local": "14:52",
+  "actual_arrival_local": "17:05",
+  "price_paid": { "amount": "89.00", "currency": "EUR" },
+  "cause_announced": "signal failure",
+  "traveller_note": "I just want to know what I can claim and how."
+}

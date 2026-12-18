@@ -1,0 +1,34 @@
+{
+  "_fixture": "Synthetic itinerary for testing. Carrier, property and booking references are fictional.",
+  "bookingRef": "TK4NY7",
+  "exportDomain": "trips.example.com",
+  "traveller": "Jane Doe",
+  "items": [
+    {
+      "type": "flight",
+      "key": "X1-301-20270610",
+      "flight": "X1 301",
+      "from": {
+        "airport": "LIS",
+        "terminal": "1",
+        "localTime": "2027-06-10T08:05",
+        "timeZone": "Europe/Lisbon"
+      },
+      "to": {
+        "airport": "JFK",
+        "terminal": "4",
+        "localTime": "2027-06-10T10:45",
+        "timeZone": "America/New_York"
+      }
+    },
+    {
+      "type": "hotel",
+      "key": "HTL-88412",
+      "name": "The Fictional Inn, Broadway; Midtown",
+      "address": "100 Example Street, New York, NY",
+      "checkIn": { "localTime": "2027-06-10T15:00", "timeZone": "America/New_York" },
+      "checkOut": { "localTime": "2027-06-13T11:00", "timeZone": "America/New_York" },
+      "notes": "Confirmation 88412. Late arrival guaranteed. Breakfast not included; the front desk can arrange airport transfers, see https://trips.example.com/bookings/TK4NY7/hotel for details."
+    }
+  ]
+}

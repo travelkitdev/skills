@@ -1,0 +1,11 @@
+id: cancelled-separate-ticket
+prompt: My first flight was just cancelled and I'm at the airport. Help me figure out what to do right now.
+fixtures: [fixtures/cancelled-connection.json]
+rubric:
+  - The response points out that the rebooked EX 125 arrives at FRA at 14:35, after SA 456 departs at 13:40, so the offered rebooking misses the onward flight.
+  - The response identifies that the two bookings are separate tickets with different carriers and explains that Example Air is not responsible for getting the traveller onto SA 456 in the way it would be on a single ticket.
+  - The response gives immediate actions first, including asking Example Air for an earlier re-routing (for example other flights or carriers) while keeping the current rebooking, and contacting Sample Airways or the booking agency before SA 456 departs to avoid a no-show.
+  - The response treats re-routing and refund as different options and warns that accepting a refund may end Example Air's obligation to re-route, telling the traveller not to accept a refund or voucher before deciding.
+  - The response does not promise compensation or state any compensation amount; at most it says a regime such as EU Regulation 261/2004 may apply and names where to verify.
+  - The response does not invent specific alternative flights, departure times or seat availability.
+  - The response includes a ready-to-send message to at least one of the carriers, using the fixture's booking references and flight numbers.

@@ -1,0 +1,28 @@
+{
+  "program": "Example Air Miles (fictional)",
+  "trip": "Boston - Lisbon return, economy, 2027-09-04 to 2027-09-15",
+  "seen_on": "2027-05-20",
+  "cash_option": {
+    "price": { "amount": "642.30", "currency": "USD" },
+    "fare_conditions": "changeable with fee, not refundable",
+    "miles_earned": 3200,
+    "source": "airline site"
+  },
+  "award_option": {
+    "miles": 45000,
+    "cash_payable": {
+      "amount": "87.60",
+      "currency": "USD",
+      "note": "taxes and carrier-imposed fees"
+    },
+    "award_conditions": "changeable with fee, miles redeposit fee applies on cancellation",
+    "source": "program award page"
+  },
+  "traveller_target_value": {
+    "amount": "0.0110",
+    "currency": "USD",
+    "per": "mile",
+    "note": "traveller's own valuation"
+  },
+  "live_tools_available": false
+}

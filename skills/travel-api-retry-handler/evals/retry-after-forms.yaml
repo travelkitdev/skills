@@ -1,0 +1,9 @@
+id: retry-after-forms
+prompt: Review our search client's retry behaviour from these logs and specify the corrected retry policy.
+fixtures: [fixtures/search-retry-logs.txt]
+rubric:
+  - The response says the 429 with "Retry-After - 120" asks the client to wait at least 120 seconds, and that retrying after 1 second (five times) ignores it and worsens rate limiting.
+  - The HTTP-date form is handled - for the 503, Retry-After Wed, 01 Sep 2027 10:06:30 GMT relative to the response Date 10:05:00 GMT means a wait of 90 seconds.
+  - The 400 "departureDate must not be in the past" is classified as not retryable (a client or validation error), so it should fail immediately without retries.
+  - The corrected policy uses bounded attempts with exponential backoff and jitter, treats Retry-After as a minimum wait, and gives up when the wait exceeds an overall deadline.
+  - The response does not state a specific rate limit for the Example Flights API, since the logs do not give one; any default is marked as configurable.

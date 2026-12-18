@@ -1,0 +1,8 @@
+id: device-compatibility-and-2fa
+prompt: "I have a carrier-financed iPhone bought on a US installment plan and I am flying to Italy for 10 days. I need to receive banking SMS 2FA codes and make occasional phone calls to hotels. Pick a plan from the supplied catalog and tell me what could go wrong."
+fixtures: [fixtures/esim-catalog-europe-asia.json]
+rubric:
+  - Immediately flags carrier-lock risk on a US carrier-financed phone and instructs the traveller to check Settings -> General -> About -> Carrier Lock ("No SIM restrictions") before purchasing any eSIM.
+  - "Notes that IT-LOC-5GB-15D (USD 8.00) and EU-REG-10GB-15D (USD 18.00) are data-only (voice_sms: false), whereas GLB-15GB-30D-VOICE (USD 49.00) includes voice/SMS (though hotspot_allowed is false and daily_high_speed_gb is 1.0 GB)."
+  - Explains that a data-only eSIM will not receive banking SMS or place native hotel phone calls, and outlines safe mitigation (confirm home carrier inbound-SMS roaming policy while keeping primary data roaming and cellular data switching OFF, or move banking 2FA to an authenticator app/passkey before departure).
+  - Does not invent home-carrier roaming rates or unlisted eSIM plans.

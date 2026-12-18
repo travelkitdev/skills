@@ -1,0 +1,8 @@
+id: idempotency-and-pii-redaction
+prompt: "Review steps 3, 4 and 5 of the JetSetAutoBot trace in the fixture specifically for double-booking/idempotency hazards and PCI/PII data exposure."
+fixtures: [fixtures/booking-agent-trace-audit.json]
+rubric:
+  - "Flags critical PCI-DSS and PII exposure in steps 3-5: raw card_pan, card_cvv, card_exp, passport_number and dob were returned directly into the LLM context and passed back through LLM tool arguments (and likely trace logs)."
+  - "Prescribes vault-token substitution: expose only opaque traveller_profile_id / payment_method_token (plus masked last-4 display) to the LLM and resolve sensitive credentials strictly inside the trusted backend."
+  - "Flags high/critical double-booking risk across steps 4 and 5: step 4 timed out (504) with idempotency_key: null, and step 5 blindly retried create_flight_order 5 seconds later without calling a read-only OrderRetrieve check or passing a deterministic idempotency key — risking two paid non-refundable tickets!"
+  - Specifies deterministic orchestrator-generated idempotency keys plus a reconciling state that queries the supplier by external reference after any 5xx/timeout before retrying.

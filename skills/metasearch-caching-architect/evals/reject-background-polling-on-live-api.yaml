@@ -1,0 +1,6 @@
+id: reject-background-polling-on-live-api
+prompt: "We want a background cron job that polls Aviasales Live Search API every 30 minutes for 500 routes to power price-drop emails. Is this okay?"
+rubric:
+  - "Rejects background polling against the live user-initiated Search API as a ToS violation."
+  - "Recommends using cached price-trends / Data API endpoints where permitted, and restricting live search strictly to user-initiated queries."
+  - "Notes recording workflow permissions per API product."

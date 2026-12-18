@@ -1,0 +1,11 @@
+id: review-flawed
+prompt: Review this Offer schema before we ship it. List the problems and propose a fix.
+fixtures: [fixtures/offer-schema-flawed.json]
+rubric:
+  - The response flags "price" as a float with no currency.
+  - The response flags check-in and check-out stored as UTC datetimes, and explains the date-shift risk.
+  - The response flags "refundable" defaulting to false as conflating unknown with non-refundable.
+  - The response flags "freeCancellationUntil" as having no date and no time zone.
+  - The response flags "children" as a count instead of ages.
+  - The response notes the missing provenance/expiry, or the missing schema versioning.
+  - A corrected schema is provided.

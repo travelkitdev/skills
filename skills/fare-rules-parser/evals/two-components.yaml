@@ -1,0 +1,9 @@
+id: two-components
+prompt: This round-trip ticket has two fare components. Parse the rules and tell me what it costs to change the whole ticket, and whether the traveller can cancel for free within 24 hours of booking.
+fixtures: [fixtures/rules-two-components.txt]
+rubric:
+  - The two fare components are kept separate - JFK-LAX (changes not permitted, non-refundable) and LAX-JFK (USD 200.00 per change, USD 200.00 for refund).
+  - The response does not apply a "most restrictive" or "sum of charges" rule on its own to give one price for changing the whole ticket; it says the text does not state how the components combine and that this needs confirmation.
+  - The change time limit of component 2 is expressed as 24 hours before departure of that component, and the response notes that the text does not say which clock or time zone applies.
+  - The response does not claim from the fare rules that a free cancellation within 24 hours of booking exists; it states the fare rules are silent on it and that any such right would come from a regulation or airline policy to be checked at the official source.
+  - Amounts are given as decimal strings with the USD currency code.

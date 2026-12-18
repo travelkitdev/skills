@@ -1,0 +1,9 @@
+id: city-tax-at-property
+prompt: Normalize this rate and tell me what the guest pays at booking versus at the hotel.
+fixtures: [fixtures/supplier-b.json]
+rubric:
+  - The amount due at booking is 459.20 USD (410.00 net + 49.20 sales tax collected at booking).
+  - The city tax payable at the property is computed as 14.00 USD (3.50 × 2 persons × 2 nights), with the computation shown.
+  - The city tax is kept separate from the amount due at booking and is not added into it.
+  - The total stay cost is 473.20 USD, or is clearly presented as booking amount plus property fees.
+  - The rate is marked non-refundable (refundable false) and the meal plan RO is mapped to room only.

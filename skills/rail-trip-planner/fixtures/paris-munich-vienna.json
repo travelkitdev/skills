@@ -1,0 +1,33 @@
+{
+  "travellers": [{ "label": "adult-1" }],
+  "luggage": "one large suitcase",
+  "tickets": [
+    {
+      "ticket": "ticket 1",
+      "operator": "Example Rail (fictional)",
+      "train": "ER 9573",
+      "from": "Paris Est",
+      "to": "Munich Hbf",
+      "departure_local": "2027-06-14T06:55",
+      "arrival_local": "2027-06-14T12:31",
+      "time_zone": "Europe/Paris and Europe/Berlin (same offset on this date)",
+      "fare": { "amount": "79.00", "currency": "EUR", "conditions": "non-flexible" }
+    },
+    {
+      "ticket": "ticket 2 (bought separately)",
+      "operator": "Sample Railjet (fictional)",
+      "train": "SR 63",
+      "from": "Munich Hbf",
+      "to": "Wien Hbf",
+      "departure_local": "2027-06-14T12:58",
+      "arrival_local": "2027-06-14T17:00",
+      "time_zone": "Europe/Berlin and Europe/Vienna (same offset on this date)",
+      "fare": {
+        "amount": "39.90",
+        "currency": "EUR",
+        "conditions": "non-flexible, train-bound, seat reservation included"
+      }
+    }
+  ],
+  "live_tools_available": false
+}

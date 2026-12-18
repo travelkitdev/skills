@@ -1,0 +1,57 @@
+{
+  "aggregator": "Duffel-like NDC Aggregator",
+  "now_utc": "2026-10-05T14:20:00Z",
+  "cached_offer": {
+    "offer_id": "off_0000A9x1",
+    "owner_airline": "LH",
+    "currency": "EUR",
+    "total_amount": "412.50",
+    "offer_expires_at": "2026-10-05T14:25:00Z",
+    "price_guarantee_expires_at": "2026-10-05T14:15:00Z",
+    "payment_requirements": {
+      "requires_instant_payment": true,
+      "payment_required_by": null
+    },
+    "passengers": [
+      { "passenger_id": "pas_1", "type": "adult" },
+      { "passenger_id": "pas_2", "type": "adult" }
+    ],
+    "segments": [
+      { "segment_id": "seg_1", "origin": "FRA", "destination": "JFK", "flight": "LH400" }
+    ]
+  },
+  "selected_ancillaries": [
+    {
+      "service_id": "ase_bag_1",
+      "type": "baggage",
+      "passenger_id": "pas_1",
+      "segment_id": "seg_1",
+      "amount": "65.00",
+      "currency": "EUR"
+    },
+    {
+      "service_id": "seat_14A",
+      "type": "seat",
+      "passenger_id": "pas_1",
+      "segment_id": "seg_1",
+      "amount": "45.00",
+      "currency": "EUR"
+    },
+    {
+      "service_id": "seat_14B",
+      "type": "seat",
+      "passenger_id": "pas_2",
+      "segment_id": "seg_1",
+      "amount": "45.00",
+      "currency": "EUR"
+    }
+  ],
+  "reprice_response": {
+    "offer_id": "off_0000A9x1_repriced",
+    "base_offer_amount": "448.50",
+    "ancillaries_amount": "155.00",
+    "total_amount": "603.50",
+    "currency": "EUR",
+    "price_guarantee_expires_at": "2026-10-05T14:30:00Z"
+  }
+}

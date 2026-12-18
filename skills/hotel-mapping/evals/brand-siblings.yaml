@@ -1,0 +1,9 @@
+id: brand-siblings
+prompt: Our matcher merged these two because the names and phone number are similar. Is that correct?
+fixtures: [fixtures/pair-brand-siblings.json]
+rubric:
+  - The decision is no_match.
+  - The distance is computed as several kilometres (roughly 8 km) and treated as decisive.
+  - The "City Centre" vs "Airport" qualifiers are identified as brand-sibling markers.
+  - The shared phone number and domain are explained as chain-level signals that don't identify a single property.
+  - The response says the existing merge should be undone or flagged.

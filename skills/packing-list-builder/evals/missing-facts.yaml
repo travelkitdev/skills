@@ -1,0 +1,6 @@
+id: missing-facts
+prompt: What should I pack for my trip next month?
+rubric:
+  - The response asks for the deciding facts, including at least four of - destination, dates or number of nights, activities, laundry access, baggage allowance or bag type, who is travelling (children, special needs), and the expected weather or a forecast source.
+  - The response does not invent a destination, weather or baggage allowance.
+  - The response may offer a short universal essentials list (documents, medicines, chargers, payment cards) but keeps the trip-specific list until the facts are known, or clearly labels any provisional list as generic.

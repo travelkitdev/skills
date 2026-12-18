@@ -1,0 +1,10 @@
+id: award-flight-value
+prompt: Should I pay cash or use my miles for this Lisbon trip?
+fixtures: [fixtures/award-flight.json]
+rubric:
+  - The response computes the cash saved as 554.70 USD (642.30 - 87.60).
+  - The response computes the value per mile as about 1.23 US cents (554.70 / 45,000 = 0.0123 USD), showing the division.
+  - The response compares this with the traveller's own target value of 1.10 US cents per mile and concludes that, by that benchmark, using miles is the better option or the slightly better option.
+  - The response mentions that paying cash would earn 3,200 miles, as a benefit of the cash option or an opportunity cost of the award, valued only with the traveller's own 1.10 cents if a value is given (about 35.20 USD).
+  - The response notes the conditions differ (the award has a redeposit fee on cancellation, the cash fare is not refundable) or otherwise checks like-for-like, and advises confirming the award price and fees on the program's page before booking.
+  - The response does not state a value for the program's miles, an award chart or fees from memory beyond the attached figures.

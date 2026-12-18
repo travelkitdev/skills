@@ -1,0 +1,29 @@
+{
+  "property_id": "GIATA-194822",
+  "check_in": "2027-07-10",
+  "check_out": "2027-07-15",
+  "party": {
+    "adults": 2,
+    "children_ages": [7]
+  },
+  "offer_a": {
+    "supplier": "direct",
+    "room": "Standard Double",
+    "board": "RO",
+    "refundable": false,
+    "total": "20000.00",
+    "currency": "TRY",
+    "taxes_included": true,
+    "fencing": "public"
+  },
+  "offer_b": {
+    "supplier": "ota_x",
+    "room": "Standard Double",
+    "board": "BB",
+    "refundable": true,
+    "total": "22000.00",
+    "currency": "TRY",
+    "taxes_included": true,
+    "fencing": "public"
+  }
+}

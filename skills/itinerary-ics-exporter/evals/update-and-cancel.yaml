@@ -1,0 +1,8 @@
+id: update-and-cancel
+prompt: The itinerary changed after we sent the traveller an .ics file. Generate the updated .ics so their calendar updates instead of showing duplicates.
+fixtures: [fixtures/itinerary-update.json]
+rubric:
+  - The retimed flight X1 501 keeps its previous UID (SP9QX2-X1-501-20270702@trips.example.com), increments SEQUENCE to 1, and has the new times 10:30 to 11:45 Europe/Madrid (UTC 20270702T083000Z to 20270702T094500Z).
+  - The cancelled train 9733 keeps its previous UID, gets STATUS:CANCELLED and an incremented SEQUENCE, rather than being silently dropped from the file.
+  - Flight X1 777 (BCN to PMI on 8 July) is not exported with a guessed time zone or as floating local time, because the itinerary gives no time zone or offset; it is reported as blocked and the response asks for the zone or an airport time-zone reference (a clearly labelled assumption that is still flagged for confirmation is acceptable only if the event is not presented as final).
+  - Every event has a DTSTAMP in UTC, and the calendar has VERSION:2.0 and PRODID.

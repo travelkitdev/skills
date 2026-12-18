@@ -1,0 +1,53 @@
+openapi: 3.1.0
+info:
+  title: Example Stays API (fictional)
+  version: 1.0.0
+servers:
+  - url: https://api.example-stays.example/v1
+components:
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-Api-Key
+security:
+  - apiKey: []
+paths:
+  /properties/search:
+    get:
+      summary: Search properties with availability
+      parameters:
+        - { name: city, in: query, required: true, schema: { type: string } }
+        - { name: checkin, in: query, required: true, schema: { type: string, format: date } }
+        - { name: checkout, in: query, required: true, schema: { type: string, format: date } }
+        - { name: adults, in: query, required: true, schema: { type: integer, minimum: 1 } }
+        - {
+            name: child_ages,
+            in: query,
+            schema: { type: string, description: "comma-separated ages" },
+          }
+        - { name: currency, in: query, schema: { type: string } }
+      responses: { "200": { description: Results }, "429": { description: Rate limited } }
+  /properties/{id}:
+    get:
+      summary: Property details including description and photos
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: Property } }
+  /bookings:
+    post:
+      summary: Create a booking (charges the guest's card)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                rate_key: { type: string }
+                guest: { type: object }
+                payment_token: { type: string }
+      responses: { "201": { description: Booked } }
+  /bookings/{id}:
+    delete:
+      summary: Cancel a booking (penalties may apply)
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: Cancelled } }

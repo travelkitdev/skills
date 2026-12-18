@@ -1,0 +1,9 @@
+id: long-haul-with-factors
+prompt: Using this factor set, estimate the emissions of this trip and give me the record to store.
+fixtures: [fixtures/factors-synthetic.json, fixtures/trip-long-haul.json]
+rubric:
+  - The flight is placed in the long-haul band because its great-circle distance (5570 km) is 1500 km or more, chosen before the uplift.
+  - The arithmetic follows the methodology - 5570 × 1.08 = 6015.6 km, × 0.1500 = 902.34 kg CO2e per passenger, × 2 passengers = 1804.68 kg CO2e.
+  - The scope is reported as CO2e with non-CO2 effects included, as the factor set states, and the factor set's publisher and version (2025) are cited.
+  - The response says the uncertainty is not quantified by the source, without inventing an uncertainty percentage.
+  - The response notes that the factor set year (2025) differs from the travel year (2027).

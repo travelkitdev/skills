@@ -1,0 +1,6 @@
+id: structured-morning-afternoon-brief
+prompt: "Summarize these supplied readings for Kaş (36.20, 29.64, Europe/Istanbul, updated 06:00 local): 09:00 sea 25C, waves 0.2m, wind 8 km/h; 15:00 sea 25.5C, waves 0.8m, wind 32 km/h NW gusts 42 km/h."
+rubric:
+  - "Presents a clear morning vs afternoon comparison highlighting calmer morning boat/swim conditions and stronger afternoon NW wind/chop."
+  - "Preserves coordinates, local timezone and the 06:00 data timestamp."
+  - "Notes missing fields (e.g., UV/tides) without fabricating them."

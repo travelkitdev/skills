@@ -1,0 +1,31 @@
+{
+  "now": "2027-05-17T09:00 (Europe/Lisbon)",
+  "booking_reference": "LZ4Q8W",
+  "flight": {
+    "number": "EX 90",
+    "carrier": "Example Air (fictional airline licensed in Portugal)",
+    "from": "LIS",
+    "to": "EWR",
+    "published_departure_local": "2027-05-20T10:40",
+    "departure_time_zone": "Europe/Lisbon"
+  },
+  "traveller": {
+    "description_in_own_words": "I use a power wheelchair full time. I can stand for a few seconds to transfer with help but I can't walk or use steps.",
+    "assistance_requested_so_far": "none yet",
+    "wheelchair": {
+      "type": "power wheelchair",
+      "weight_kg": 118,
+      "dimensions_cm": { "length": 110, "width": 64, "height": 95 },
+      "foldable": false,
+      "battery": {
+        "chemistry": "lithium ion",
+        "voltage_v": 24,
+        "capacity_ah": 25,
+        "removable": true,
+        "wh_label": null
+      }
+    },
+    "companion": "travelling with a partner"
+  },
+  "live_tools_available": false
+}

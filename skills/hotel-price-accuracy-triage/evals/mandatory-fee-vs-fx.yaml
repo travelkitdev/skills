@@ -1,0 +1,6 @@
+id: mandatory-fee-vs-fx
+prompt: "Search showed 200 EUR total; checkout shows 225 EUR (200 EUR room + 15 EUR mandatory resort fee + 10 EUR municipal tax), same timestamp and EUR currency. Classify."
+rubric:
+  - "Classifies root cause as mandatory_fee_omission (not FX drift)."
+  - "Decomposes the exact +25 EUR delta into 15 EUR resort fee and 10 EUR municipal tax."
+  - "Recommends emitting mandatory property fees and taxes explicitly in the ARI/FastConnect tax breakdown."

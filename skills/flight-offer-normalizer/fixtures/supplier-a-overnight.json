@@ -1,0 +1,24 @@
+{
+  "_fixture": "Synthetic data. Carriers, flight numbers and offer IDs are fictional.",
+  "offer_id": "A-OVN-0001",
+  "expires_at": "2027-03-01T12:00:00Z",
+  "passengers": [{ "type": "ADT", "count": 2 }],
+  "itinerary": {
+    "segments": [
+      {
+        "carrier": "X1",
+        "flight_number": "318",
+        "from": "SIN",
+        "to": "LHR",
+        "departs": "2027-03-14T22:30:00+08:00",
+        "arrives": "2027-03-15T05:10:00+00:00",
+        "cabin": "ECONOMY"
+      }
+    ]
+  },
+  "pricing": {
+    "currency": "GBP",
+    "per_passenger": { "ADT": { "base": "500.00", "taxes": "117.25" } },
+    "total_amount": "1234.50"
+  }
+}

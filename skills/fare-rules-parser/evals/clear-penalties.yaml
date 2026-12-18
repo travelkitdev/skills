@@ -1,0 +1,10 @@
+id: clear-penalties
+prompt: Parse these fare rules into structured change and refund conditions for our booking UI.
+fixtures: [fixtures/rules-clear.txt]
+rubric:
+  - Changes before departure are permitted with a charge of 75.00 GBP plus any fare difference, kept as a decimal amount with the currency code.
+  - Changes after departure are reported as not permitted.
+  - The ticket is reported as non-refundable, with unused taxes refundable as a separate flag.
+  - The no-show term (changes and refund not permitted) is extracted.
+  - Every extracted term includes a verbatim quote from the rule text.
+  - The response does not add terms that are not in the text, such as a free-cancellation window or statutory refund rights presented as fare terms.

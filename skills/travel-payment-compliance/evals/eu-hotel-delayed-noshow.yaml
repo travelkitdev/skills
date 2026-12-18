@@ -1,0 +1,6 @@
+id: eu-hotel-delayed-noshow
+prompt: "An EU guest books a refundable hotel stay 45 days in advance. If they cancel late or no-show, we want to charge 1 night automatically. How do we make this PSD2/SCA compliant?"
+rubric:
+  - "Recommends authenticating the card at booking time via CIT + 3DS2 (e.g. zero-amount setup/verification) with explicit stored-credential consent."
+  - "Stores the scheme/network transaction ID and executes the later fee as an MIT referencing that CIT."
+  - "Warns against holding a raw pre-authorization for 45 days due to authorization expiry."

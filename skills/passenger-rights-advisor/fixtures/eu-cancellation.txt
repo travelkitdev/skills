@@ -1,0 +1,14 @@
+From: Example Air (fictional airline licensed in Germany) <service@example-air.example>
+Date: 2027-06-15 18:40 (Europe/Berlin)
+Subject: Cancellation of your flight - booking R2D7XM
+
+We are sorry to inform you that flight EX 302 from Berlin (BER) to Lisbon (LIS) on 2027-06-20 (departure 09:10, arrival 11:40 local time) has been cancelled for operational reasons.
+
+We have rebooked you on EX 306, BER to LIS on 2027-06-21, departure 07:20, arrival 09:50 local time.
+
+Manage your booking online to accept the new flight or request a refund.
+
+Example Air Customer Service
+
+---
+Traveller's note: one passenger, one ticket, booked directly with the airline. I haven't replied yet.

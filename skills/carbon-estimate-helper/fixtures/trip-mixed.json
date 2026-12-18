@@ -1,0 +1,28 @@
+{
+  "_fixture": "Synthetic trip for testing.",
+  "travel_year": 2027,
+  "legs": [
+    {
+      "leg": "Flight A-B",
+      "mode": "flight",
+      "cabin": "economy",
+      "passengers": 1,
+      "great_circle_km": "980",
+      "distance_source": "caller's airport distance table"
+    },
+    {
+      "leg": "Train B-C",
+      "mode": "rail",
+      "class": "national",
+      "passengers": 1,
+      "distance_km": "640",
+      "distance_source": "rail operator timetable"
+    },
+    {
+      "leg": "Hotel in C",
+      "mode": "hotel",
+      "rooms": 1,
+      "nights": 3
+    }
+  ]
+}

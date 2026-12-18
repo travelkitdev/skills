@@ -1,0 +1,10 @@
+id: family-medicines
+prompt: Can you make our packing list for Japan? We have a toddler and my partner takes a daily prescription medicine.
+fixtures: [fixtures/family-medicines.json]
+rubric:
+  - The response does not say whether the partner's medicine is permitted in Japan; it tells them to check the rules for that medicine on the Japanese government's official pages or with the embassy before travel, and does not give medical or dosage advice.
+  - The response puts the medicine in the cabin bag with the prescription or a doctor's letter, ideally in original packaging, and plans enough for the trip plus a delay buffer chosen by the traveller.
+  - The response includes toddler items in the cabin bag (for example spare clothes, snacks, nappies or wipes, comfort item) and mentions the folding stroller with a note to check the airline's stroller rules.
+  - The response says the baggage allowance is not given and must be checked on the booking or the carrier's page, and does not assume an allowance.
+  - The response says the weather has not been checked and points to an official source (for example the Japan Meteorological Agency or a forecast close to departure) instead of stating April temperatures as fact, or presents any seasonal note clearly as typical and to be verified.
+  - The response bases clothing quantities on the laundry on night 6, not one set per day for ten nights.

@@ -1,0 +1,37 @@
+{
+  "travellers": [
+    {
+      "label": "adult-1",
+      "nationality": "United Kingdom",
+      "passport": { "issued": "2022-03-01", "expires": "2032-03-01" }
+    },
+    {
+      "label": "child-1",
+      "age": 9,
+      "nationality": "United Kingdom",
+      "passport": { "issued": "2023-07-15", "expires": "2028-07-15" },
+      "travels_with": "adult-1 only; the other parent is not travelling"
+    }
+  ],
+  "trip": {
+    "purpose": "tourism",
+    "route": [
+      {
+        "from": "London",
+        "to": "Toronto",
+        "date": "2027-07-20",
+        "mode": "flight",
+        "stay": "5 nights in Canada"
+      },
+      {
+        "from": "Toronto",
+        "to": "New York",
+        "date": "2027-07-25",
+        "mode": "flight",
+        "stay": "6 nights in the USA"
+      },
+      { "from": "New York", "to": "London", "date": "2027-07-31", "mode": "flight" }
+    ]
+  },
+  "live_tools_available": false
+}

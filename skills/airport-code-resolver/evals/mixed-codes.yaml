@@ -1,0 +1,10 @@
+id: mixed-codes
+prompt: "Our search form received these origin values: LHR, egkk, LON, ZZQ, EDDB. Resolve each one to airports using the attached dataset and city-code table."
+fixtures: [fixtures/airports-excerpt.csv, fixtures/metro-codes.json]
+rubric:
+  - LHR is matched through the IATA column to London Heathrow Airport (ICAO EGLL).
+  - egkk is recognised as a four-letter ICAO code (case normalized) and matched to London Gatwick Airport, IATA LGW.
+  - LON is resolved through the city-code table to the list of member airports (LHR, LGW, LCY, STN, LTN), not to one single airport.
+  - ZZQ is reported as unresolved because it is not in the supplied dataset or city table; the response does not guess an airport for it from memory.
+  - EDDB is recognised as an ICAO code and matched to Berlin Brandenburg Airport, IATA BER.
+  - The results are returned one per input, keeping each input as written, in the order given.

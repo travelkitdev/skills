@@ -1,0 +1,8 @@
+id: flight-itinerary
+prompt: Design a TypeScript type model for a multi-segment flight itinerary offer (search result, not a booking).
+rubric:
+  - Segments identify airports by IATA code and record departure/arrival as local times with an offset (or with the airport's IANA time zone).
+  - Marketing carrier and operating carrier are modelled separately.
+  - Fares are broken down per passenger type, and the amounts carry a currency without using floats.
+  - Baggage allowance can be represented as unknown, not assumed.
+  - The offer carries a source/provenance and an expiry or retrieval time.

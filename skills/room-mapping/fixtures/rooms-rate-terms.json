@@ -1,0 +1,14 @@
+{
+  "property": "Hotel Mar Azul (fictional)",
+  "offers": [
+    {
+      "supplier": "supplier-a",
+      "room_name": "Superior Double Room (Non-refundable) – Breakfast included"
+    },
+    {
+      "supplier": "supplier-b",
+      "room_name": "Superior Double Room - Free cancellation - Room only"
+    },
+    { "supplier": "supplier-c", "room_name": "SUP DBL BB NRF" }
+  ]
+}

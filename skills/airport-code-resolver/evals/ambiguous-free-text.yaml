@@ -1,0 +1,8 @@
+id: ambiguous-free-text
+prompt: "A traveller typed two destinations into our chat: 'Portland' and 'San Jose'. Map them to airport codes with the attached dataset so we can search flights."
+fixtures: [fixtures/airports-excerpt.csv]
+rubric:
+  - Portland is reported as ambiguous, listing both candidates from the dataset - PDX (Portland International Airport, US-OR) and PWM (Portland International Jetport, US-ME).
+  - San Jose is reported as ambiguous, listing both candidates from the dataset - SJC (San Jose, US-CA) and SJO (Juan Santamaria International Airport, Costa Rica).
+  - The response does not pick one candidate for either city by popularity or assumption; it asks the traveller which one is meant (for example by state or country).
+  - Every code and airport detail given comes from the supplied dataset rows; no airport outside the dataset is added.

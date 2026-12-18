@@ -1,0 +1,28 @@
+{
+  "a": {
+    "supplier": "supplier-a",
+    "id": "SA-10021",
+    "name": "Hotel Atlântico Lisboa",
+    "address": "Avenida da Liberdade 112",
+    "postcode": "1250-146",
+    "city": "Lisboa",
+    "country": "PT",
+    "lat": 38.71961,
+    "lng": -9.14454,
+    "phone": "+351 21 000 0112",
+    "stars": 4
+  },
+  "b": {
+    "supplier": "supplier-b",
+    "id": "b-88410",
+    "name": "Atlantico Hotel Lisbon",
+    "address": "Av. Liberdade, 112",
+    "postcode": "1250146",
+    "city": "Lisbon",
+    "country": "PT",
+    "lat": 38.7199,
+    "lng": -9.14468,
+    "phone": "+351210000112",
+    "stars": 5
+  }
+}

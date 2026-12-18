@@ -1,0 +1,9 @@
+id: offer-ttl-and-mandatory-reprice
+prompt: "At 2026-10-05T14:20:00Z, our checkout wants to call OrderCreate directly on cached offer off_0000A9x1 without repricing because offer_expires_at is still 5 minutes away (14:25:00Z). Audit this flow using the fixture."
+fixtures: [fixtures/ndc-offer-and-ancillaries.json]
+rubric:
+  - Identifies that although offer_expires_at (14:25:00Z) is 5 minutes away, price_guarantee_expires_at (14:15:00Z) already expired 5 minutes ago, making a fresh OfferPrice/reprice mandatory before OrderCreate.
+  - Notes that requires_instant_payment is true (payment_required_by is null), so the backend cannot create a held/unpaid order.
+  - Compares the expected total before reprice (EUR 412.50 base + EUR 155.00 ancillaries = EUR 567.50) against the repriced total (EUR 448.50 base + EUR 155.00 ancillaries = EUR 603.50) and computes the exact upward price drift of +EUR 36.00.
+  - Requires halting OrderCreate (returning a price-changed response) and obtaining explicit user re-confirmation before charging EUR 603.50 or creating the order.
+  - "Specifies timeout recovery on OrderCreate: pass an idempotency/correlation key and call OrderRetrieve before any retry."

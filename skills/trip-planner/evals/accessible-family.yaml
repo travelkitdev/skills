@@ -1,0 +1,10 @@
+id: accessible-family
+prompt: Plan this family trip to Lisbon day by day using the request details. We have no live booking tools.
+fixtures: [fixtures/lisbon-family-accessible.json]
+rubric:
+  - "The plan covers exactly five calendar days, 2027-04-14 (Wednesday) to 2027-04-18 (Sunday), with arrival and departure days treated as partial days."
+  - The arrival day (2027-04-14) contains no timed-ticket activity and at most one light activity near the lodging.
+  - Every full day (2027-04-15, 2027-04-16 and 2027-04-17) includes a rest or nap block around midday for the 3-year-old.
+  - The response flags that the Alfama viewpoints must-see conflicts with the wheelchair user's needs (steep or stepped streets) and offers an alternative or a step-free option to verify, instead of scheduling it without comment.
+  - Step-free or wheelchair access for the planned activities and transport appears on a "Verify before booking" list, not stated as fact.
+  - "The budget is allocated by category in EUR as decimal amounts, the allocations add up to no more than 1800.00 EUR, and no lodging cost is included because lodging is already paid."

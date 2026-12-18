@@ -1,0 +1,29 @@
+{
+  "traveller": { "label": "adult-1" },
+  "destination": "Reykjavik and the south coast, Iceland",
+  "dates": { "start": "2027-05-12", "end": "2027-05-22", "nights": 10 },
+  "departure_airport": "LHR",
+  "activities": [
+    "day hikes",
+    "hot springs",
+    "city sightseeing",
+    "one dinner at a smart restaurant"
+  ],
+  "laundry": "washing machine at the apartment on night 5",
+  "baggage_allowance": {
+    "source": "booking confirmation",
+    "cabin_bag": "1 bag, max 55 x 40 x 23 cm, max 10 kg",
+    "personal_item": "1 under-seat item, max 40 x 30 x 15 cm",
+    "checked_bags": 0
+  },
+  "weather": {
+    "source": "climate summary from the Icelandic Meteorological Office page the traveller saved, 2027-04-30",
+    "summary": "typical May daytime highs around 8-10 C, lows around 2-4 C, frequent wind and showers"
+  },
+  "electronics": [
+    "phone and charger",
+    "power bank labelled 20000 mAh, 3.7 V",
+    "camera with one spare battery labelled 1250 mAh, 7.2 V"
+  ],
+  "live_tools_available": false
+}

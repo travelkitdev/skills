@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "case_id": "IST-FRA-TK",
+      "operating_carrier": "Turkish Airlines (TK)",
+      "operating_carrier_licence": "Turkey",
+      "marketing_carrier": "Lufthansa (LH codeshare)",
+      "ticket_type": "single_reservation",
+      "origin": "IST (Istanbul, Turkey)",
+      "destination": "FRA (Frankfurt, Germany - EU)",
+      "great_circle_distance_km": 1865,
+      "disruption_type": "delay",
+      "scheduled_arrival_local": "2026-06-15T11:10:00+02:00",
+      "actual_arrival_local": "2026-06-15T15:05:00+02:00",
+      "stated_cause": "Aircraft hydraulic pump technical fault discovered at gate in Istanbul",
+      "care_provided": "None; passenger spent EUR 28.50 on meals at IST with receipts",
+      "accepted_voucher": false
+    },
+    {
+      "case_id": "LHR-JFK-BA",
+      "operating_carrier": "British Airways (BA)",
+      "operating_carrier_licence": "United Kingdom",
+      "marketing_carrier": "British Airways (BA)",
+      "ticket_type": "single_reservation",
+      "origin": "LHR (London Heathrow, UK)",
+      "destination": "JFK (New York, USA)",
+      "great_circle_distance_km": 5540,
+      "disruption_type": "cancellation",
+      "notice_given_days_before": 0,
+      "rerouted_arrival_delay_hours": 18,
+      "stated_cause": "Airport-wide severe snowstorm and runway closure at JFK",
+      "care_provided": "Airline refused hotel at LHR; passenger paid GBP 195.00 for airport hotel + GBP 32.00 meals with receipts",
+      "accepted_voucher": false
+    },
+    {
+      "case_id": "ORD-DEN-UA",
+      "operating_carrier": "United Airlines (UA)",
+      "operating_carrier_licence": "United States",
+      "marketing_carrier": "United Airlines (UA)",
+      "ticket_type": "single_reservation",
+      "origin": "ORD (Chicago, USA)",
+      "destination": "DEN (Denver, USA)",
+      "great_circle_distance_km": 1429,
+      "disruption_type": "delay_passenger_elected_not_to_travel",
+      "scheduled_departure_local": "2026-08-03T14:00:00-05:00",
+      "revised_departure_local": "2026-08-03T17:45:00-05:00",
+      "ticket_price": "342.00 USD",
+      "stated_cause": "Crew scheduling delay",
+      "airline_offer": "Offered a 12-month travel credit instead of a cash refund",
+      "accepted_voucher": false
+    }
+  ]
+}

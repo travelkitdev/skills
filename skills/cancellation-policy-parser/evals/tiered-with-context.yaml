@@ -1,0 +1,9 @@
+id: tiered-with-context
+prompt: Parse this cancellation policy and, using the booking context, tell me the exact deadlines and what cancelling in each window would cost.
+fixtures: [fixtures/policy-tiered.txt, fixtures/booking-context.json]
+rubric:
+  - Three windows are extracted - 30+ days (no charge), 14–29 days (50%), under 14 days (full stay / no refund).
+  - The 30-day boundary is computed as 2027-02-12 and the 14-day boundary as 2027-02-28, both in the Europe/Lisbon time zone.
+  - The 50% charge is computed as 320.00 EUR from the 640.00 EUR total, shown as a decimal amount with the currency.
+  - The response notes that the policy does not say what time of day the boundaries fall at, or whether the boundary day itself is inclusive.
+  - Amounts are given as exact decimals with the currency code, with no floating-point artefacts.

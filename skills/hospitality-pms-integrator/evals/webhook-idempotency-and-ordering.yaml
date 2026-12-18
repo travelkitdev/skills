@@ -1,0 +1,8 @@
+id: webhook-idempotency-and-ordering
+prompt: "Audit our webhook consumer against this delivery sequence from our PMS. Currently it blindly upserts every incoming webhook snapshot directly into our reservations table. What breaks and how should we redesign it?"
+fixtures: [fixtures/pms-webhook-and-ari.json]
+rubric:
+  - Identifies that delivery_seq 2 is a duplicate delivery of evt_902 and requires deduplication keyed on (provider, property_id, event_id).
+  - Identifies that delivery_seq 3 (evt_899, updated 09:58:40Z, status Confirmed) arrives out of order after evt_902 (updated 10:00:02Z, canonical status Cancelled) and would corrupt the local reservation by reverting Cancelled back to Confirmed if blindly upserted.
+  - Recommends re-fetching canonical state from the PMS for thin_id_only webhooks and enforcing a monotonic updated_at_utc / revision guard so stale events are ignored.
+  - Recommends verifying webhook signatures, durably enqueueing and acknowledging 2xx quickly before calling the PMS API.

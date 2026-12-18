@@ -1,0 +1,11 @@
+{
+  "property": "Hotel Mar Azul (fictional)",
+  "offers": [
+    { "supplier": "supplier-a", "room_name": "Deluxe Double Room, Sea View" },
+    { "supplier": "supplier-b", "room_name": "DLX DBL SV" },
+    { "supplier": "supplier-c", "room_name": "Deluxe Room - 1 King Bed - Ocean View" },
+    { "supplier": "supplier-a", "room_name": "Deluxe Twin Room, Sea View" },
+    { "supplier": "supplier-b", "room_name": "SUP DBL CV" },
+    { "supplier": "supplier-c", "room_name": "Standard Room" }
+  ]
+}

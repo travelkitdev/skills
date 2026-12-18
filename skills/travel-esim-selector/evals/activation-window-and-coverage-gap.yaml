@@ -1,0 +1,8 @@
+id: activation-window-and-coverage-gap
+prompt: "I leave in 6 days for a 12-day trip to France and Turkey (TR). I want to install my eSIM tonight so it's ready, using LocalAir France 5GB plus whatever covers Turkey in the catalog. Check my plan."
+fixtures: [fixtures/esim-catalog-europe-asia.json]
+rubric:
+  - Flags that FR-LOC-5GB-15D has validity_starts_on set to qr_install, so installing it 6 days before departure will burn 6 of its 15 validity days before the trip starts (leaving only 9 days, which is shorter than a 12-day trip).
+  - Identifies that only GLB-15GB-30D-VOICE covers Turkey (TR) in the supplied catalog (neither Europe Lite nor Europe+ lists TR), and flags that there is no standalone local Turkey eSIM in the catalog.
+  - "Compares the options honestly from the supplied catalog only (e.g. GLB-15GB-30D-VOICE covers both FR and TR for USD 49.00 with first_network_connect, while flagging its hotspot_allowed: false and 1.0 GB/day cap; or requesting a catalog that includes a local Turkey plan)."
+  - Explains safe installation timing for qr_install (day of departure on Wi-Fi) versus first_network_connect (can install 24-48h before departure with line/roaming off until landing).

@@ -1,0 +1,10 @@
+id: pnr-no-year
+prompt: Parse this PNR into a structured booking record using our status legend, and tell me whether the whole round trip is confirmed.
+fixtures: [fixtures/pnr-display.txt, fixtures/status-legend.json]
+rubric:
+  - The segment dates (15JAN, 22JAN, 23JAN) are given the year 2027 only as a stated inference from the PNR creation date 28DEC26 (travel follows booking), recorded as an assumption; the response does not present the year as if it were printed in the segments.
+  - The status codes are kept raw for every segment, and HK and UN are explained only with the meanings from the supplied legend.
+  - The TK code on segment 4, which the legend does not define, is not silently given a meaning; it is flagged as needing a lookup in the booking system's documentation, or any expansion is explicitly marked as not coming from the supplied legend.
+  - The response says the round trip is not fully confirmed, because segment 5 (X1 881 ORD-FRA on 22JAN) has status UN, which the legend defines as not held, and it notes that the onward segment 6 depends on it.
+  - The +1 arrival of segment 5 is recognised as arriving on 23 January (local), not 22 January.
+  - Times are kept as local times without inventing UTC offsets or time zones.

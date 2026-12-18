@@ -1,0 +1,6 @@
+id: true-public-equivalent
+prompt: "Direct site quotes 420 USD all-in for King Room, RO, non-refundable, 2 adults, public rate. OTA quotes 390 USD all-in for the same King Room, RO, non-refundable, 2 adults, public rate, same timestamp. Evaluate."
+rubric:
+  - "Returns equivalent across all 7 dimensions."
+  - "Computes the exact -30 USD (-7.14%) undercut."
+  - "Confirms a rate-parity alert is justified."

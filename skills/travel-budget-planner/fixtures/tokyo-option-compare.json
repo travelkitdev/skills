@@ -1,0 +1,51 @@
+{
+  "travellers": [{ "label": "adult-1" }],
+  "home_currency": "USD",
+  "budget_limit": { "amount": "3000.00", "currency": "USD", "basis": "total" },
+  "nights": 8,
+  "options": [
+    {
+      "name": "A - hotel in Shinjuku",
+      "lines": [
+        {
+          "item": "Flight",
+          "amount": "1180.00",
+          "currency": "USD",
+          "status": "quoted",
+          "source": "airline site 2027-03-02"
+        },
+        {
+          "item": "Hotel",
+          "amount": "16500",
+          "currency": "JPY",
+          "basis": "per night, taxes included",
+          "quantity": 8,
+          "status": "quoted",
+          "source": "hotel site 2027-03-02"
+        }
+      ]
+    },
+    {
+      "name": "B - apartment in Asakusa",
+      "lines": [
+        {
+          "item": "Flight",
+          "amount": "1180.00",
+          "currency": "USD",
+          "status": "quoted",
+          "source": "airline site 2027-03-02"
+        },
+        {
+          "item": "Apartment",
+          "amount": "118000",
+          "currency": "JPY",
+          "basis": "total for 8 nights",
+          "status": "quoted",
+          "source": "listing 2027-03-02; cleaning fee charged extra, amount not shown"
+        }
+      ]
+    }
+  ],
+  "exchange_rate": null,
+  "live_tools_available": false
+}

@@ -1,0 +1,8 @@
+id: ancillary-seats-and-bags-flow
+prompt: "Design the order-time and post-order ancillary attachment flow for the bags and seats in the fixture (pas_1 bag + seat 14A, pas_2 seat 14B on seg_1), including exact decimal math and EMD tracking."
+fixtures: [fixtures/ndc-offer-and-ancillaries.json]
+rubric:
+  - "Binds each ancillary explicitly to (passenger_id, segment_id): ase_bag_1 (EUR 65.00) and seat_14A (EUR 45.00) to (pas_1, seg_1), and seat_14B (EUR 45.00) to (pas_2, seg_1)."
+  - Verifies exact ancillary sum (EUR 65.00 + EUR 45.00 + EUR 45.00 = EUR 155.00) and final repriced total (EUR 448.50 + EUR 155.00 = EUR 603.50).
+  - Clearly distinguishes pre-order attachment (SeatAvailability/ServiceList -> OfferPrice including selected ancillaries -> OrderCreate) from post-order servicing (OrderRetrieve -> ServiceList -> OrderReshop/Quote -> OrderChange).
+  - Notes persisting individual order_item_id / EMD document numbers for paid ancillaries so later refunds, changes or schedule-change reaccommodation track ancillary value separately.

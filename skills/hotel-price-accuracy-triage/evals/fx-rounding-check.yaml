@@ -1,0 +1,6 @@
+id: fx-rounding-check
+prompt: "Hotel is priced in 1,000 TRY on both feed and checkout. Feed displayed 27.10 EUR (ECB rate) while checkout billed 27.65 EUR (payment processor FX). Triage."
+rubric:
+  - "Confirms underlying hotel base price (1,000 TRY) matches identically."
+  - "Isolates the +0.55 EUR difference as fx_drift between feed FX source and checkout FX rate."
+  - "Recommends synchronizing FX tables or quoting in hotel/user display currency consistently."

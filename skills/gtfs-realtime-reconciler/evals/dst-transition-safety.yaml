@@ -1,0 +1,5 @@
+id: dst-transition-safety
+prompt: "Why did our GTFS parser shift 03:30 departures by 1 hour on the spring DST changeover night?"
+rubric:
+  - "Explains the GTFS noon-minus-12-hours anchor rule."
+  - "Shows why naive local-midnight + offset fails across 23-hour/25-hour DST days."

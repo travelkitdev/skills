@@ -1,0 +1,32 @@
+{
+  "request_id": "trip-req-0001",
+  "origin": "Manchester, United Kingdom",
+  "destination": "Lisbon, Portugal",
+  "arrival": { "date": "2027-04-14", "local_time": "15:30" },
+  "departure": { "date": "2027-04-18", "local_time": "11:00" },
+  "lodging": {
+    "name": "Casa Fictícia do Rio (fictional)",
+    "area": "Baixa",
+    "booked": true,
+    "paid": true
+  },
+  "party": {
+    "adults": [
+      { "label": "adult-1", "mobility": "wheelchair user; cannot manage stairs or steep slopes" },
+      { "label": "adult-2", "mobility": null }
+    ],
+    "children": [
+      { "label": "child-1", "age": 3, "notes": "naps around 13:00 for about 2 hours" },
+      { "label": "child-2", "age": 6, "notes": null }
+    ]
+  },
+  "budget": {
+    "amount": "1800.00",
+    "currency": "EUR",
+    "covers": "local transport, food and activities; flights and lodging are already paid"
+  },
+  "interests": ["food markets", "riverside walks", "aquarium", "trams"],
+  "must_see": ["Alfama viewpoints"],
+  "pace": "relaxed",
+  "live_tools_available": false
+}

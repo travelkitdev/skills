@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HotelOffer",
+  "type": "object",
+  "properties": {
+    "hotelId": { "type": "string" },
+    "checkIn": { "type": "string", "format": "date-time", "description": "Check-in in UTC" },
+    "checkOut": { "type": "string", "format": "date-time", "description": "Check-out in UTC" },
+    "guests": { "type": "integer" },
+    "children": { "type": "integer" },
+    "price": { "type": "number", "description": "Total price" },
+    "refundable": { "type": "boolean", "default": false },
+    "freeCancellationUntil": { "type": "string", "description": "e.g. 18:00" }
+  },
+  "required": ["hotelId", "checkIn", "checkOut", "price"]
+}

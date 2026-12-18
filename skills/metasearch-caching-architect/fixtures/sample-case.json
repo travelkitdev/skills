@@ -1,0 +1,14 @@
+{
+  "provider": "aviasales",
+  "product": "live_flight_search_api",
+  "tos_constraints": {
+    "user_initiated_only": true,
+    "allow_background_polling": false,
+    "allow_mixing_competitor_metasearch": false
+  },
+  "proposed_workload": {
+    "type": "background_cron_price_alerts",
+    "interval_minutes": 30,
+    "routes": 500
+  }
+}

@@ -1,0 +1,10 @@
+From: Example Air (fictional) <no-reply@example-air.example>
+Date: 2026-11-25 11:02
+
+Dear customer,
+
+We regret to inform you that your flight EX 789 from Madrid (MAD) to Boston (BOS) on 25 November 2026 is delayed.
+New estimated departure: 19:30 (local time). Original departure: 14:10.
+
+We apologise for any inconvenience.
+Example Air Customer Care

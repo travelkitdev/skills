@@ -1,0 +1,8 @@
+id: conflicting
+prompt: Parse this rate's cancellation terms so we can show them to a traveller.
+fixtures: [fixtures/policy-conflicting.txt]
+rubric:
+  - The contradiction between "Free cancellation until 6 PM" and "non-refundable" is reported as an ambiguity and not silently resolved.
+  - Refundability is reported as unknown (or equivalent), not as refundable or non-refundable.
+  - The response flags that "6 PM" has no date reference and no time zone.
+  - The response says the terms need confirmation from the supplier before being shown as fact.

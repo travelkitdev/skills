@@ -1,0 +1,34 @@
+{
+  "group": ["Ana", "Ben", "Chloé", "Dev"],
+  "expenses": [
+    {
+      "what": "villa, 4 nights",
+      "paid_by": "Ana",
+      "amount": "1240.00",
+      "currency": "EUR",
+      "shared_by": ["Ana", "Ben", "Chloé", "Dev"]
+    },
+    {
+      "what": "car rental",
+      "paid_by": "Ben",
+      "amount": "310.50",
+      "currency": "EUR",
+      "shared_by": ["Ana", "Ben", "Chloé", "Dev"]
+    },
+    {
+      "what": "dinner on the second night (Ben was not there)",
+      "paid_by": "Chloé",
+      "amount": "187.30",
+      "currency": "EUR",
+      "shared_by": ["Ana", "Chloé", "Dev"]
+    },
+    {
+      "what": "boat tour, booked from the UK site",
+      "paid_by": "Dev",
+      "amount": "150.00",
+      "currency": "GBP",
+      "shared_by": ["Ana", "Ben", "Chloé", "Dev"]
+    }
+  ],
+  "agreed_exchange_rate": null
+}

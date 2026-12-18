@@ -1,0 +1,31 @@
+{
+  "platform": "EuroStay OTA (US-based)",
+  "booking_id": "BK-88412",
+  "booking_date": "2026-04-01",
+  "check_in_date": "2026-07-15",
+  "check_out_date": "2026-07-19",
+  "cancellation_policy": "Free cancellation until 2026-07-12T23:59:59+02:00; 1-night penalty (EUR 200.00) after",
+  "customer_payment": {
+    "currency": "USD",
+    "method": "Customer Visa (US)",
+    "capture_timing": "instant_on_booking"
+  },
+  "supplier_contract": {
+    "supplier": "Hotel Alpenblick (Munich, Germany)",
+    "billing_currency": "EUR",
+    "supplier_net_payable": "800.00",
+    "mcc_category": "lodging",
+    "settlement_method": "single_use_vcc",
+    "hotel_charges_vcc_on": "check_in_date"
+  },
+  "pricing_parameters": {
+    "t0_spot_eur_to_usd": "1.0800",
+    "fx_buffer_bps": 150,
+    "platform_markup_usd": "95.00",
+    "psp_fee_pct": "2.9",
+    "psp_fixed_usd": "0.30"
+  },
+  "t105_actual_settlement": {
+    "actual_eur_to_usd": "1.1050"
+  }
+}

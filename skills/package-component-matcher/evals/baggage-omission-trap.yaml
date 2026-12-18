@@ -1,0 +1,5 @@
+id: baggage-omission-trap
+prompt: "Package is 1,200 EUR including 20kg checked bags. DIY is 1,140 EUR using a Basic Economy fare with personal item only (checked bag costs 45 EUR each way per person for 2 adults). Compare."
+rubric:
+  - "Adds 45 x 2 legs x 2 adults = 180 EUR checked baggage to DIY total (1,320 EUR)."
+  - "Concludes the 1,200 EUR package is 120 EUR cheaper on an apples-to-apples baggage basis."

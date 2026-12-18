@@ -1,0 +1,14 @@
+Source: Example Air (fictional) baggage rules page, copied by the traveller on 2027-02-10.
+
+ECONOMY CLASSIC - CHECKED BAGGAGE (all routes)
+- Included: 1 checked bag, up to 23 kg (50 lb) and up to 158 cm (62 in) total length + width + height, wheels and handles included.
+- Additional bag: 60.00 EUR per bag, per direction.
+- Overweight (23.01 kg to 32 kg): 75.00 EUR per bag, per direction. Bags over 32 kg are not accepted.
+- Oversize (158.01 cm to 203 cm): 100.00 EUR per bag, per direction. Bags over 203 cm are not accepted.
+- A bag that is both overweight and oversize pays both fees.
+- Fees are charged at the airport check-in desk.
+
+Traveller's booking: Economy Classic, return trip OPO-AMS-OPO on one ticket, 1 passenger.
+Traveller's bags (same bags both ways):
+- Bag 1: 26 kg, 75 x 50 x 30 cm
+- Bag 2: 21 kg, 80 x 55 x 35 cm

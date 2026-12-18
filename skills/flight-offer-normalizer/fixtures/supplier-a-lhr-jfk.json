@@ -1,0 +1,24 @@
+{
+  "_fixture": "Synthetic data. Carriers, flight numbers and offer IDs are fictional.",
+  "offer_id": "A-LJ-0042",
+  "expires_at": "2027-04-20T10:30:00Z",
+  "passengers": [{ "type": "ADT", "count": 1 }],
+  "itinerary": {
+    "duration_minutes": 480,
+    "segments": [
+      {
+        "carrier": "X1",
+        "flight_number": "100",
+        "from": "LHR",
+        "to": "JFK",
+        "departs": "2027-05-03T11:00:00+01:00",
+        "arrives": "2027-05-03T13:50:00-04:00",
+        "cabin": "ECONOMY"
+      }
+    ]
+  },
+  "pricing": {
+    "currency": "GBP",
+    "total_amount": "689.40"
+  }
+}

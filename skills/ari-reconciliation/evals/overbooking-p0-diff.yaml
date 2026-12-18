@@ -1,0 +1,6 @@
+id: overbooking-p0-diff
+prompt: "PMS shows 0 rooms on Sept 3, while OTA channel still shows 2 rooms open at 180 EUR. Triage and sequence remediation."
+rubric:
+  - "Flags Sept 3 as a P0 overbooking risk."
+  - "Prioritizes preparing an immediate targeted ARI push (avail=0 / stop_sell=true) gated by explicit operator confirmation or pre-approved circuit-breaker policy before deeper log forensics."
+  - "Checks for unacknowledged reservation webhooks or failed push retries."

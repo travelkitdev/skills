@@ -1,0 +1,9 @@
+id: occupancy-tax-split-and-rate-mapping
+prompt: "Calculate the exact nightly, fee and tax breakdown for the stay request in the fixture, separating prepaid amounts from amounts due at the property, and explain the key rate-plan mapping rules to preserve."
+fixtures: [fixtures/rate-plan-and-tax-config.json]
+rubric:
+  - Computes 2 nights [2026-09-04, 2026-09-06) with 3 adults (base 2 adults = EUR 180.00 + 1 extra adult = EUR 35.00 = EUR 215.00 net/night; child age 8 = EUR 0.00) -> EUR 430.00 room net across 2 nights.
+  - Computes 10.0% room VAT on tax-exclusive room net = EUR 21.50/night (EUR 43.00 total) -> EUR 473.00 room gross.
+  - "Computes one-time cleaning fee ONCE (not multiplied by 2 nights): EUR 50.00 net + 20.0% VAT (EUR 10.00) = EUR 60.00 gross prepaid."
+  - Computes city tax for 3 taxable adults (child age 8 exempt) x 2 nights x EUR 4.00 = EUR 24.00 due_at_property.
+  - "Shows exact decimal totals: prepaid due_now = EUR 533.00, due_at_property = EUR 24.00, grand_total_gross = EUR 557.00, and keeps room_type_id separate from rate_plan_id."

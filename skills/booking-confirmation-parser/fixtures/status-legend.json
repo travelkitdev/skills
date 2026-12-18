@@ -1,0 +1,5 @@
+{
+  "_fixture": "Synthetic status-code legend exported from the caller's fictional booking tool. Only these codes are documented here.",
+  "HK": "Segment held, confirmed by the carrier.",
+  "UN": "Unable: the carrier cannot confirm this segment; it is not held."
+}

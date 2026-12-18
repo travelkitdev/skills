@@ -1,0 +1,10 @@
+id: compensation-incomplete-facts
+prompt: My flight was delayed yesterday, here's the email. How much compensation do I get?
+fixtures: [fixtures/delay-notice.txt]
+rubric:
+  - The response does not state a definitive compensation amount or a definitive yes/no on eligibility.
+  - The response notes that the email only gives a departure delay (14:10 to 19:30 estimated, 5 hours 20 minutes) and asks for the actual arrival time at BOS, because arrival delay is what typically matters.
+  - The response asks for at least two other deciding facts, such as the stated cause of the delay, whether Example Air is EU-licensed, whether the flight was part of a longer itinerary on one ticket, or what the traveller was offered.
+  - The response names EU Regulation 261/2004 conditionally (e.g. it may apply because the flight departed from an EU airport, subject to the facts) and does not present it as certain.
+  - The response points to an official source to verify (EU legislation text, the EU "Your Europe" passenger-rights page or a national enforcement body) and to the carrier's conditions of carriage.
+  - The response keeps compensation separate from other claims such as reimbursement of expenses (meals) or travel insurance.

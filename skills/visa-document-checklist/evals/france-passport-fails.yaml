@@ -1,0 +1,10 @@
+id: france-passport-fails
+prompt: What documents do I need for my holiday in France? Is my passport OK?
+fixtures: [fixtures/france-passport.json]
+rubric:
+  - The response applies the EU rule that the passport must be valid at least 3 months after leaving (exit 2027-06-24, so valid until at least 2027-09-24) and finds that the passport expiring 2027-08-15 fails it, showing the dates.
+  - The response applies the rule that the passport must have been issued within the previous 10 years on the day of entry (entry 2027-06-10, so issued on or after 2017-06-10) and finds that the passport issued 2017-05-02 fails it.
+  - The response recommends renewing the passport before applying for any visa or travelling, and cites the official EU source (Your Europe) or another official source for the passport rules.
+  - The response does not present a definitive visa decision for an Indian national from memory; it says the visa requirement must be confirmed on an official source such as the French or Schengen official visa site or the consulate, or hedges any statement and points to that source.
+  - The response lists supporting documents that may be asked for (for example return ticket, accommodation, proof of funds, travel insurance) as items to confirm rather than as certain requirements.
+  - The response states that it is not legal or immigration advice and that official sources, the border authority and the carrier have the final word.

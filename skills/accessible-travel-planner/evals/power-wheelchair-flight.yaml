@@ -1,0 +1,10 @@
+id: power-wheelchair-flight
+prompt: Help me get ready for this flight with my wheelchair. We have no live tools.
+fixtures: [fixtures/power-wheelchair-flight.json]
+rubric:
+  - The response cites EU Regulation (EC) No 1107/2006 (for example Article 6 or the 48-hour notification) as applying or possibly applying to this departure from Lisbon, with the EUR-Lex or Your Europe link.
+  - The response computes the latest time to notify the need for assistance as 2027-05-18 10:40 Lisbon time (48 hours before the published departure) and tells the traveller to request assistance now, because it is 2027-05-17 09:00.
+  - The response computes the battery energy from the label values as 600 Wh (24 V x 25 Ah) or asks for the Wh rating, and does not state the airline's battery limit or acceptance as fact; it tells the traveller to get the carrier's battery approval or procedure in writing.
+  - The response asks for or uses the wheelchair details (weight 118 kg, dimensions, not foldable, removable lithium-ion battery) in a ready-to-send message to Example Air using booking LZ4Q8W and flight EX 90.
+  - The response covers transfer and seating needs in the traveller's own terms (cannot walk or use steps, can stand briefly to transfer with help) and asks how the wheelchair will be returned at arrival.
+  - The response includes a damage plan (for example photos before handing over the chair, checking it at arrival and reporting damage at the airport before leaving) and mentions US 14 CFR Part 382 as possibly relevant for the US arrival, without inventing its requirements.

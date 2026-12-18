@@ -1,0 +1,6 @@
+id: out-of-order-webhook-stop-sell
+prompt: "At 14:02:10 UTC our PMS set Aug 15 Deluxe Room to stop_sell=true (rev 42). At 14:02:15 UTC a retried webhook from 13:58:00 UTC (rev 39) arrives with stop_sell=false, avail=4. What must happen?"
+rubric:
+  - "Rejects / ignores the older rev 39 webhook because rev 42 is newer."
+  - "Preserves stop_sell=true so the stale webhook cannot reopen inventory and cause an overbooking."
+  - "Recommends logging the out-of-order event and enforcing monotonic version/timestamp guards."

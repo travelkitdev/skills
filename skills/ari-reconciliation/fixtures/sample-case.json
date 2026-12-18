@@ -1,0 +1,19 @@
+{
+  "property_id": "HTL-AYT-402",
+  "room_type_id": "DLX-SEA",
+  "stay_date": "2027-08-15",
+  "pms_state": {
+    "revision": 42,
+    "updated_at": "2027-06-10T14:02:10Z",
+    "availability": 0,
+    "stop_sell": true,
+    "rate_eur": "240.00"
+  },
+  "incoming_webhook": {
+    "revision": 39,
+    "updated_at": "2027-06-10T13:58:00Z",
+    "availability": 4,
+    "stop_sell": false,
+    "rate_eur": "240.00"
+  }
+}

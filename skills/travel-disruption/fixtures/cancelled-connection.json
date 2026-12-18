@@ -1,0 +1,40 @@
+{
+  "situation_reported_at": "2026-11-26T05:20:00+00:00",
+  "traveller_location": "Lisbon Airport (LIS), departures hall",
+  "bookings": [
+    {
+      "booking_reference": "EXQ7RT",
+      "booked_via": "Example Air website (direct)",
+      "carrier": "Example Air (fictional), EU-licensed",
+      "segments": [
+        {
+          "flight": "EX 123",
+          "from": "LIS",
+          "to": "FRA",
+          "scheduled_departure": "2026-11-26T06:10:00+00:00",
+          "scheduled_arrival": "2026-11-26T10:15:00+01:00"
+        }
+      ]
+    },
+    {
+      "booking_reference": "SA4K9P",
+      "booked_via": "Online travel agency (fictional: TripExample)",
+      "carrier": "Sample Airways (fictional)",
+      "segments": [
+        {
+          "flight": "SA 456",
+          "from": "FRA",
+          "to": "NRT",
+          "scheduled_departure": "2026-11-26T13:40:00+01:00"
+        }
+      ],
+      "note": "Booked separately, three weeks after the Example Air ticket."
+    }
+  ],
+  "notification": {
+    "received_at": "2026-11-26T04:55:00+00:00",
+    "channel": "SMS from Example Air",
+    "text": "EX 123 LIS-FRA 26NOV has been cancelled due to operational reasons. You have been rebooked on EX 125 departing LIS 10:30, arriving FRA 14:35. Manage your booking in the app."
+  },
+  "traveller_says": "I have to get to Tokyo, my Sample Airways flight leaves Frankfurt at 13:40. What do I do? Should I just take a refund?"
+}

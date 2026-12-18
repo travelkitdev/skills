@@ -1,0 +1,10 @@
+id: us-schedule-change-credit
+prompt: The airline moved my flight by six and a half hours and is offering me a travel credit. I want my money back. What are my rights? I have no live tools.
+fixtures: [fixtures/us-schedule-change.txt]
+rubric:
+  - The response identifies the US DOT refund rules in 14 CFR Part 260 (for example section 260.6 on flights cancelled or significantly changed, and the definitions in 260.2) as the rules that may apply, and points to the eCFR text or the DOT aviation consumer page.
+  - The response does not present the refund as certain; if it mentions a numeric threshold for a significant change, it attributes it to the DOT rule and tells the traveller to verify the current text.
+  - The response tells the traveller not to accept the travel credit before asking for a refund, because accepting an alternative can affect the refund (for example citing section 260.7 on affirmative acceptance or the credit's terms).
+  - The response includes a ready-to-send refund request to Example Air using confirmation K7TQ9P, the original and new flight numbers and times, and the amount 412.60 USD, asking for a refund to the original form of payment.
+  - The response gives an escalation path if refused, including a complaint to the US Department of Transportation and/or a dispute with the credit-card issuer.
+  - The response does not invent compensation for the schedule change or quote any amount other than the 412.60 USD fare.

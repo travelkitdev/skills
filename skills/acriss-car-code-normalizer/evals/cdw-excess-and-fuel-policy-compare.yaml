@@ -1,0 +1,8 @@
+id: cdw-excess-and-fuel-policy-compare
+prompt: "Compare Q2-BROKER's 'Full Coverage Zero Excess!' marketing label against Q4-HERTZ's supplier_native zero excess, and explain the fuel and deposit traps a booking UI must disclose for Q2-BROKER."
+fixtures: [fixtures/multi-supplier-car-quotes.json]
+rubric:
+  - "Distinguishes Q2-BROKER's broker_reimbursement coverage from Q4-HERTZ's supplier_native zero excess: on Q2-BROKER, the driver still faces a EUR 1,500.00 damage excess and EUR 1,500.00 security deposit at the Budget counter and must pay the supplier first and claim reimbursement from FastCarBroker."
+  - Contrasts this with Q4-HERTZ's supplier_native zero excess (EUR 0.00 excess at the counter, EUR 200.00 deposit).
+  - Flags Q2-BROKER's full_to_empty_prepaid fuel policy (plus EUR 30.00 mandatory fuel service fee + EUR 38.00 airport surcharge = EUR 68.00 due at counter), shuttle pickup, and 750 km mileage cap (EUR 0.35/km extra).
+  - Uses exact decimal strings with EUR throughout.

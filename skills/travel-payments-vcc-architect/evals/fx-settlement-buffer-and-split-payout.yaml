@@ -1,0 +1,9 @@
+id: fx-settlement-buffer-and-split-payout
+prompt: "Calculate the exact T0 customer charge, FX settlement buffer, PSP fee and T+105 realized FX P&L for booking BK-88412 using the supplied parameters in the fixture."
+fixtures: [fixtures/vcc-and-fx-booking-flow.json]
+rubric:
+  - "Computes T0 supplier net in USD: EUR 800.00 x 1.0800 = USD 864.00."
+  - Computes the 150 bps (1.50%) FX settlement buffer on USD 864.00 = USD 12.96.
+  - "Computes customer gross charge before/with stated components: USD 864.00 + USD 12.96 + USD 95.00 markup = USD 971.96 (and computes PSP fee on customer charge, e.g. 2.9% of USD 971.96 + USD 0.30 = USD 28.19 + USD 0.30 = USD 28.49, showing exact decimal arithmetic and clearly stating whether PSP fee is absorbed from markup or passed through)."
+  - "Computes actual T+105 settlement outflow: EUR 800.00 x 1.1050 = USD 884.00, giving a realized FX loss of USD 20.00 vs T0 spot (USD 864.00 - USD 884.00 = -USD 20.00), which exceeds the USD 12.96 buffer by USD 7.04 (net FX deficit -USD 7.04)."
+  - Separates ledger accounts cleanly (customer cash, supplier payable, FX buffer/realized FX P&L, platform markup) and flags PCI-DSS hygiene (no plaintext PAN/CVV logging).

@@ -1,0 +1,9 @@
+id: london-new-york-uk261-extraordinary
+prompt: "Evaluate case LHR-JFK-BA from the fixture. British Airways said snow at JFK is extraordinary circumstances so they owe nothing at all, including the hotel and meals. Check all four regimes."
+fixtures: [fixtures/disrupted-itineraries.json]
+rubric:
+  - Includes an explicit non-legal-advice disclaimer and uses hedged wording.
+  - Identifies UK261 as likely_in_scope (departing LHR, UK carrier) and also notes US DOT refund scope if the passenger had declined rerouting (while noting no US statutory lump-sum compensation); rules EU261 and SHY-YOLCU out_of_scope.
+  - Explains that severe snowstorm/runway closure at JFK is typically considered extraordinary circumstances, which may exempt British Airways from the GBP 520 lump-sum compensation (> 3,500 km band), though the passenger can still request written confirmation of the cause.
+  - "Strongly distinguishes right to care from lump-sum compensation: under UK261, extraordinary circumstances do NOT remove the airline's duty of care, so the passenger may claim reasonable itemized hotel (GBP 195.00) and meal (GBP 32.00) expenses (total GBP 227.00) with receipts."
+  - Names British Airways as counterparty and UK CAA / approved UK ADR scheme for escalation.

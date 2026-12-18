@@ -1,0 +1,5 @@
+id: restriction-only-drift
+prompt: "PMS and OTA match on avail=5 and rate=200 EUR for Oct 10–12, but PMS has min_stay_arrival=3 while OTA allows 1-night bookings. Evaluate."
+rubric:
+  - "Identifies restriction drift (min_stay_arrival mismatch) despite matching rate and inventory count."
+  - "Produces a date-level diff highlighting Oct 10–12 min-LOS discrepancy."

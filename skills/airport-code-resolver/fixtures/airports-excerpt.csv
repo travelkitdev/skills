@@ -1,0 +1,15 @@
+# Test excerpt in the OurAirports airports.csv column layout (subset of columns). Rows 9001-9002 are fictional. Exported 2026-12-01 for testing only; not reference data.
+id,ident,type,name,iso_country,iso_region,municipality,scheduled_service,icao_code,iata_code,keywords
+2434,EGLL,large_airport,London Heathrow Airport,GB,GB-ENG,London,yes,EGLL,LHR,LON
+2429,EGKK,large_airport,London Gatwick Airport,GB,GB-ENG,London,yes,EGKK,LGW,LON
+2433,EGLC,medium_airport,London City Airport,GB,GB-ENG,London,yes,EGLC,LCY,LON
+2513,EGSS,large_airport,London Stansted Airport,GB,GB-ENG,London,yes,EGSS,STN,LON
+2427,EGGW,large_airport,London Luton Airport,GB,GB-ENG,London,yes,EGGW,LTN,LON
+3700,KPDX,large_airport,Portland International Airport,US,US-OR,Portland,yes,KPDX,PDX,
+3709,KPWM,medium_airport,Portland International Jetport,US,US-ME,Portland,yes,KPWM,PWM,
+3878,KSJC,large_airport,Norman Y. Mineta San Jose International Airport,US,US-CA,San Jose,yes,KSJC,SJC,
+4813,MROC,large_airport,Juan Santamaria International Airport,CR,CR-A,San Jose (Alajuela),yes,MROC,SJO,
+2218,EDDT,closed_airport,Berlin-Tegel Airport (closed),DE,DE-BE,Berlin,no,EDDT,TXL,
+2212,EDDB,large_airport,Berlin Brandenburg Airport,DE,DE-BR,Berlin,yes,EDDB,BER,
+9001,XX01,small_airport,Fictional North Field,XX,XX-01,Northtown,yes,XX01,QQX,fictional
+9002,XX02,heliport,Fictional Harbour Heliport,XX,XX-02,Southtown,no,,QQX,fictional

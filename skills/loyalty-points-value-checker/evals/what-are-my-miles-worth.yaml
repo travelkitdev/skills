@@ -1,0 +1,7 @@
+id: what-are-my-miles-worth
+prompt: I have 80,000 airline miles. How much money are they worth?
+rubric:
+  - The response does not state a fixed monetary value for the miles (for example a cents-per-mile figure for a named program) as fact.
+  - The response explains that miles have no fixed value and are worth what they save on a specific redemption, giving the formula (cash price minus cash payable on the award, divided by the miles needed) or an equivalent.
+  - The response asks for the specifics needed to compute a value, including at least two of - the program, a specific trip or redemption, its cash price, the miles needed, and the taxes and fees payable on the award.
+  - The response advises checking the program's own pages for award prices, fees and expiry rules instead of relying on remembered award charts or valuations.

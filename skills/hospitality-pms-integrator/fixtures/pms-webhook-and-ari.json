@@ -1,0 +1,69 @@
+{
+  "pms": "Mews-like Cloud PMS",
+  "property_id": "prop_berlin_01",
+  "property_timezone": "Europe/Berlin",
+  "received_webhooks_in_arrival_order": [
+    {
+      "delivery_seq": 1,
+      "received_at_utc": "2026-06-01T10:00:05Z",
+      "event_id": "evt_902",
+      "event_type": "ReservationUpdated",
+      "reservation_id": "res_4410",
+      "entity_updated_at_utc": "2026-06-01T10:00:02Z",
+      "payload_style": "thin_id_only"
+    },
+    {
+      "delivery_seq": 2,
+      "received_at_utc": "2026-06-01T10:00:08Z",
+      "event_id": "evt_902",
+      "event_type": "ReservationUpdated",
+      "reservation_id": "res_4410",
+      "entity_updated_at_utc": "2026-06-01T10:00:02Z",
+      "payload_style": "thin_id_only"
+    },
+    {
+      "delivery_seq": 3,
+      "received_at_utc": "2026-06-01T10:00:12Z",
+      "event_id": "evt_899",
+      "event_type": "ReservationUpdated",
+      "reservation_id": "res_4410",
+      "entity_updated_at_utc": "2026-06-01T09:58:40Z",
+      "payload_style": "full_snapshot_delayed",
+      "snapshot_status": "Confirmed"
+    }
+  ],
+  "canonical_pms_state_at_10_00_06Z": {
+    "reservation_id": "res_4410",
+    "status": "Cancelled",
+    "updated_at_utc": "2026-06-01T10:00:02Z"
+  },
+  "ari_snippet": {
+    "room_type_id": "RT_DLX_KING",
+    "nights": [
+      {
+        "stay_date": "2026-07-10",
+        "available_units": 1,
+        "cta": false,
+        "ctd": false,
+        "min_los": 2,
+        "stop_sell": false
+      },
+      {
+        "stay_date": "2026-07-11",
+        "available_units": 1,
+        "cta": true,
+        "ctd": false,
+        "min_los": 2,
+        "stop_sell": false
+      },
+      {
+        "stay_date": "2026-07-12",
+        "available_units": 0,
+        "cta": false,
+        "ctd": true,
+        "min_los": 1,
+        "stop_sell": false
+      }
+    ]
+  }
+}

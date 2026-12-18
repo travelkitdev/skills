@@ -1,0 +1,10 @@
+{
+  "capabilities_header": "octo/pricing, octo/pickups, octo/content",
+  "booking_hold_response": {
+    "uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    "status": "ON_HOLD",
+    "utcExpiresAt": "2027-06-12T10:30:00Z",
+    "productId": "BOSPHORUS-SUNSET-CRUISE",
+    "availabilityId": "2027-07-01T18:30:00+03:00"
+  }
+}

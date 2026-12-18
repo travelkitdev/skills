@@ -1,0 +1,56 @@
+{
+  "_fixture": "Synthetic itinerary update for testing. Carrier, train and booking references are fictional.",
+  "bookingRef": "SP9QX2",
+  "exportDomain": "trips.example.com",
+  "previousExport": [
+    {
+      "key": "X1-501-20270702",
+      "uid": "SP9QX2-X1-501-20270702@trips.example.com",
+      "sequence": 0,
+      "dtstart": "20270702T070000Z",
+      "dtend": "20270702T081500Z"
+    },
+    {
+      "key": "TRN-9733-20270705",
+      "uid": "SP9QX2-TRN-9733-20270705@trips.example.com",
+      "sequence": 0,
+      "dtstart": "20270705T080000Z",
+      "dtend": "20270705T094000Z"
+    }
+  ],
+  "currentItinerary": [
+    {
+      "type": "flight",
+      "key": "X1-501-20270702",
+      "flight": "X1 501",
+      "status": "confirmed",
+      "change": "Schedule change by the airline.",
+      "from": { "airport": "MAD", "localTime": "2027-07-02T10:30", "timeZone": "Europe/Madrid" },
+      "to": { "airport": "BCN", "localTime": "2027-07-02T11:45", "timeZone": "Europe/Madrid" }
+    },
+    {
+      "type": "train",
+      "key": "TRN-9733-20270705",
+      "train": "9733",
+      "status": "cancelled",
+      "from": {
+        "station": "Barcelona Sants",
+        "localTime": "2027-07-05T10:00",
+        "timeZone": "Europe/Madrid"
+      },
+      "to": {
+        "station": "Valencia Joaquin Sorolla",
+        "localTime": "2027-07-05T11:40",
+        "timeZone": "Europe/Madrid"
+      }
+    },
+    {
+      "type": "flight",
+      "key": "X1-777-20270708",
+      "flight": "X1 777",
+      "status": "confirmed",
+      "from": { "airport": "BCN", "localTime": "2027-07-08T18:10" },
+      "to": { "airport": "PMI", "localTime": "2027-07-08T19:05" }
+    }
+  ]
+}

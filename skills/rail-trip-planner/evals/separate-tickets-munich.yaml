@@ -1,0 +1,9 @@
+id: separate-tickets-munich
+prompt: I booked these two trains to get from Paris to Vienna. Will I make the change in Munich, and what happens if I don't?
+fixtures: [fixtures/paris-munich-vienna.json]
+rubric:
+  - The response computes the Munich connection gap as 27 minutes (arrival 12:31, departure 12:58 on 2027-06-14).
+  - The response identifies that the two trains are on separate tickets from different operators, so this is not a through ticket.
+  - The response explains that EU missed-connection rights (Regulation 2021/782) apply to through tickets and not to separate tickets, so if the first train is late and the traveller misses SR 63 the non-flexible second ticket may be lost and rebooking is likely at the traveller's own cost, mentioning at most voluntary operator help without promising it.
+  - The response does not state platforms, walking times, a station transfer time or the punctuality of the first train as fact.
+  - The response rates the connection as tight or high risk (given separate tickets, non-flexible fares and a large suitcase) and recommends concrete options, such as a later second train with a larger buffer, a flexible fare, or a single through ticket, with checks on the operators' official sites.

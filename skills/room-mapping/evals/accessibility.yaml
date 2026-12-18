@@ -1,0 +1,8 @@
+id: accessibility
+prompt: Map these rooms into canonical types for our comparison page.
+fixtures: [fixtures/rooms-accessibility.json]
+rubric:
+  - The accessible rooms (roll-in shower, ACC) are not grouped with the standard Superior Double City View.
+  - The two accessible offers may be grouped together, but the specific feature (roll-in shower) is noted as known for only one of them.
+  - The smoking room (SMK) is kept separate from the non-smoking or unspecified rooms.
+  - The plain "Superior Double Room, City View" is not assumed to be non-smoking or non-accessible beyond what is stated. The unknowns are marked.

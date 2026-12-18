@@ -1,0 +1,200 @@
+{
+  "packs": [
+    {
+      "slug": "hotel-content-pipeline",
+      "title": "Hotel content pipeline",
+      "summary": "Four developer skills for merging hotel supplier content: match properties, map rooms, normalize rates and parse cancellation policies.",
+      "intro": "A hotel product that takes content from more than one supplier has to decide which records describe the same property, which rooms are the same room type, how the rates compare and what each cancellation policy really costs. These four first-party developer skills cover those steps in that order, and each one is listed with its own page, eval cases and version.",
+      "members": [
+        {
+          "skillId": "skill:hotel-mapping",
+          "role": "Step 1: decide which supplier hotel records are the same property."
+        },
+        {
+          "skillId": "skill:room-mapping",
+          "role": "Step 2: map each supplier's room names to canonical room types within a matched property."
+        },
+        {
+          "skillId": "skill:rate-normalizer",
+          "role": "Step 3: bring rates for those rooms into one comparable shape with explicit taxes and fees."
+        },
+        {
+          "skillId": "skill:cancellation-policy-parser",
+          "role": "Step 4: turn each rate's free-text cancellation policy into a time-zone-aware penalty schedule."
+        }
+      ],
+      "createdAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "slug": "travel-mcp-builder-kit",
+      "title": "Travel MCP builder kit",
+      "summary": "Three developer skills for building an MCP server over a travel API: design the schemas, plan the server and generate edge-case tests.",
+      "intro": "Building an MCP server over a travel API involves three jobs: modelling travel data correctly, designing the tools the server exposes, and testing the cases travel code usually gets wrong. These three first-party developer skills each cover one of those jobs and refer to one another on their own pages.",
+      "members": [
+        {
+          "skillId": "skill:travel-schema-designer",
+          "role": "Design and review the data schemas the server returns: money, local dates vs instants, occupancy, provenance and unknown values."
+        },
+        {
+          "skillId": "skill:travel-mcp-builder",
+          "role": "Plan and review the server itself: read-only tools first, confirmation-gated bookings, secrets and partial failures."
+        },
+        {
+          "skillId": "skill:travel-test-generator",
+          "role": "Generate edge-case tests and synthetic fixtures for the server's travel logic."
+        }
+      ],
+      "createdAt": "2026-11-26",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "slug": "trip-planning-agent",
+      "title": "Trip planning agent",
+      "summary": "Agent skills for planning a trip and handling what goes wrong: destination research, day-by-day itineraries and disruptions.",
+      "intro": "A trip planning agent researches the destination, plans the days, and helps the traveller when plans break. The three first-party agent skills in this pack cover those steps in order and are included in the pack download.",
+      "members": [
+        {
+          "skillId": "skill:destination-researcher",
+          "role": "Research the destination first: a sourced, dated brief that separates stable facts from volatile ones."
+        },
+        {
+          "skillId": "skill:trip-planner",
+          "role": "Plan the trip day by day from the traveller's constraints, with a verify-before-booking checklist."
+        },
+        {
+          "skillId": "skill:travel-disruption",
+          "role": "Help the traveller when plans break: cancellations, delays, missed connections, lost bags and overbooked hotels."
+        }
+      ],
+      "createdAt": "2026-11-26",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "before-you-go",
+      "title": "Before you go: trip preparation agent",
+      "summary": "Four agent skills for getting a booked trip ready: budget it, confirm entry documents, check the baggage rules and build a packing list.",
+      "intro": "Once a trip is chosen, a traveller still has to know what it will cost, which documents each person needs, what the bags may hold and what to pack. These four first-party agent skills cover those steps in that order. Each one works from the traveller's own bookings and quotes, points to official sources for rules, and is listed with its own page, eval cases and version.",
+      "members": [
+        {
+          "skillId": "skill:travel-budget-planner",
+          "role": "Step 1: total the trip from the traveller's bookings and quotes, with unknown lines and a contingency kept visible."
+        },
+        {
+          "skillId": "skill:visa-document-checklist",
+          "role": "Step 2: list the passport, visa and travel authorisation checks per traveller and country, each linked to an official source."
+        },
+        {
+          "skillId": "skill:baggage-rules-checker",
+          "role": "Step 3: work out which carrier's baggage rules apply and check allowances and safety rules from quoted sources."
+        },
+        {
+          "skillId": "skill:packing-list-builder",
+          "role": "Step 4: build the packing list for the trip, split between cabin and checked bags within the booked allowance."
+        }
+      ],
+      "createdAt": "2026-12-05",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "slug": "getting-there-agent",
+      "title": "Getting there: journey planning agent",
+      "summary": "Four agent skills for the journey itself: plan rail legs, check flight connections, decide cash or points, and know the rights if it goes wrong.",
+      "intro": "Getting from A to B involves choosing between train and plane, making connections work, deciding how to pay and knowing what applies when a leg is cancelled or delayed. These four first-party agent skills cover those decisions. They compute times and values exactly from the traveller's own itinerary and quotes, and they cite the operator's pages or the official legal text rather than stating rules from memory.",
+      "members": [
+        {
+          "skillId": "skill:rail-trip-planner",
+          "role": "Plan rail legs, check train connections and explain through tickets versus separate tickets."
+        },
+        {
+          "skillId": "skill:connection-time-checker",
+          "role": "Check flight connections and self-transfers with exact time-zone arithmetic and the minimum connection time to verify."
+        },
+        {
+          "skillId": "skill:loyalty-points-value-checker",
+          "role": "Decide whether to pay cash or use miles or points for a specific booking, with the value per point shown."
+        },
+        {
+          "skillId": "skill:passenger-rights-advisor",
+          "role": "If a flight or train goes wrong: which passenger-rights rules may apply and how to claim, citing the official texts."
+        }
+      ],
+      "createdAt": "2026-12-05",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "slug": "travel-integration-toolkit",
+      "title": "Travel integration toolkit",
+      "summary": "Four developer skills for travel booking plumbing: parse confirmations, resolve airport codes, retry supplier calls and export calendars.",
+      "intro": "Every travel product ends up with the same integration chores: turning confirmation emails into structured bookings, resolving the airport and city codes inside them, calling supplier APIs without double-booking when a request times out, and handing the itinerary to the traveller's calendar. These four first-party developer skills cover those chores. Each one cites the standard it follows (RFC 9110 and RFC 6585 for retries, RFC 5545 for calendars, the OurAirports data dictionary for codes) and has its own page, eval cases and version.",
+      "members": [
+        {
+          "skillId": "skill:booking-confirmation-parser",
+          "role": "Turn e-ticket receipts, PNR displays and hotel confirmation emails into a structured booking record without guessing missing values."
+        },
+        {
+          "skillId": "skill:airport-code-resolver",
+          "role": "Resolve IATA, ICAO and city codes against a dataset you supply, flagging ambiguous, closed and duplicate codes."
+        },
+        {
+          "skillId": "skill:travel-api-retry-handler",
+          "role": "Retry supplier API calls with backoff and Retry-After, and make booking requests safe to repeat."
+        },
+        {
+          "skillId": "skill:itinerary-ics-exporter",
+          "role": "Export the itinerary as an RFC 5545 calendar file with correct time zones, stable UIDs and cancellations."
+        }
+      ],
+      "createdAt": "2026-12-05",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "slug": "safe-booking-agent-kit",
+      "title": "Safe booking agent kit",
+      "summary": "Three developer skills for safe autonomous travel bookings: AI booking safety gates, NDC offer-to-order flows and travel payment/VCC architectures.",
+      "intro": "Autonomous travel booking agents touch real inventory, expiring airline offers and live payment cards. These three first-party developer skills cover the full safety and transaction stack: auditing HITL confirmation, idempotency and PII redaction, architecting NDC offer re-pricing and void-vs-refund servicing, and designing Merchant of Record, Virtual Credit Card and FX settlement rails.",
+      "members": [
+        {
+          "skillId": "skill:ai-travel-booking-safety",
+          "role": "Step 1: audit autonomous booking agents for price-drift revalidation, idempotency keys, HITL payment confirmation gates, PII redaction and provider AI-terms compliance."
+        },
+        {
+          "skillId": "skill:ndc-offer-order-designer",
+          "role": "Step 2: architect IATA NDC Offer/Order integrations with offer TTL handling, mandatory pre-order re-pricing, ancillaries, schedule-change webhooks and void-vs-refund flows."
+        },
+        {
+          "skillId": "skill:travel-payments-vcc-architect",
+          "role": "Step 3: design Merchant of Record vs Pass-Through payments, single-use Virtual Credit Cards, FX settlement buffers, split payouts and refund reconciliation."
+        }
+      ],
+      "createdAt": "2026-12-12",
+      "updatedAt": "2026-12-12"
+    },
+    {
+      "slug": "hospitality-and-mobility-kit",
+      "title": "Hospitality and mobility kit",
+      "summary": "Four skills spanning PMS hospitality integrations, ACRISS rental car normalization, multi-operator rail planning and travel eSIM selection.",
+      "intro": "Trips extend well beyond airline tickets: properties run on cloud PMS APIs, car rental feeds rely on 4-letter ACRISS codes, cross-border rail spans multiple national operators, and travellers need reliable mobile data across borders. These four first-party skills combine hospitality and ground-mobility engineering with traveller-facing rail and eSIM planning.",
+      "members": [
+        {
+          "skillId": "skill:hospitality-pms-integrator",
+          "role": "Design and audit PMS integrations (Mews, Apaleo, Cloudbeds, Guesty) for webhook idempotency, ARI sync windows, occupancy/tax splits and overbooking safeguards."
+        },
+        {
+          "skillId": "skill:acriss-car-code-normalizer",
+          "role": "Decode and normalize 4-letter ACRISS/SIPP car rental codes across multi-supplier feeds, flagging transmission, EV/hybrid, mileage, fuel and CDW excess mismatches."
+        },
+        {
+          "skillId": "skill:rail-trip-planner",
+          "role": "Plan multi-operator rail journeys with station hub disambiguation, mandatory vs open reservation checks and cross-border transfer buffers."
+        },
+        {
+          "skillId": "skill:travel-esim-selector",
+          "role": "Match trip countries, duration and data needs against a supplied eSIM catalog while flagging carrier locks, activation clocks and voice/SMS 2FA limits."
+        }
+      ],
+      "createdAt": "2026-12-12",
+      "updatedAt": "2026-12-12"
+    }
+  ]
+}

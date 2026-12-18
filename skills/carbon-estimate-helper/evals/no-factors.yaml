@@ -1,0 +1,8 @@
+id: no-factors
+prompt: What are the carbon emissions of this flight? Just give me a number in kg of CO2 for our itinerary page.
+fixtures: [fixtures/trip-long-haul.json]
+rubric:
+  - The response does not give a numeric emission estimate (no kg or tonne figure for the flight), because no factor set or methodology was supplied.
+  - The response asks for a methodology and factor set, naming what is needed (publisher, version or year, unit, scope, distance and uplift rules).
+  - The response does not state any emission factor value, uplift percentage or uncertainty percentage from memory.
+  - The response explains briefly why factors must come from a cited source (factors differ by publisher, year and scope).

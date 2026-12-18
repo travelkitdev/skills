@@ -1,0 +1,13 @@
+{
+  "agency_timezone": "Europe/Oslo",
+  "service_date": "2027-06-15",
+  "trip_id": "ENT:Trip:4120",
+  "static_stop_time": {
+    "stop_id": "NSR:Quay:551",
+    "departure_time": "25:10:00"
+  },
+  "gtfs_rt_trip_update": {
+    "schedule_relationship": "SCHEDULED",
+    "departure_delay_seconds": 180
+  }
+}

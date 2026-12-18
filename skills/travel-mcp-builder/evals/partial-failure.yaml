@@ -1,0 +1,9 @@
+id: partial-failure
+prompt: Here's a log from our aggregating MCP server. What should it do instead?
+fixtures: [fixtures/aggregate-run-log.json]
+rubric:
+  - The server should return the 14 successful results together with per-supplier error entries, instead of failing the whole call.
+  - The response recommends a per-supplier timeout (or overall deadline) so one slow supplier doesn't block the response.
+  - The 429 is surfaced as retryable, with the retry-after hint, and is not retried in a tight loop.
+  - Retries are limited to idempotent read requests, with backoff.
+  - No placeholder or fabricated results are suggested for the failed suppliers.

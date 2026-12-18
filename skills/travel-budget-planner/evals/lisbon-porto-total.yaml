@@ -1,0 +1,10 @@
+id: lisbon-porto-total
+prompt: Can we do this Portugal trip within our 2,000 GBP budget? Please build the budget.
+fixtures: [fixtures/lisbon-porto-budget.json]
+rubric:
+  - The response computes the Lisbon hotel as 440.00 EUR (4 x 110.00) and the food estimate as 420.00 EUR (7 x 60.00), and the known EUR lines (hotel, apartment 285.00, food) as 1145.00 EUR, or shows per-line figures consistent with these.
+  - The response converts EUR to GBP with the given rate (1 EUR = 0.8500 GBP, traveller's bank app, 2027-02-01), stating the rate and its source, giving 973.25 GBP for 1145.00 EUR or per-line conversions that sum to it.
+  - The response adds the GBP lines (312.40 flights and 38.00 insurance) to reach a known subtotal of 1323.65 GBP before contingency, and shows a 10% contingency as its own line (about 132.37 GBP on that base) with the arithmetic visible.
+  - The response keeps the Lisbon-Porto train as an unknown line without inventing a fare, and flags the Lisbon city tax as not included and unknown without stating an amount.
+  - The response says the total is a lower bound because of the unknown lines, and states how far the known total including contingency is under the 2,000 GBP limit.
+  - The response labels each line's status (booked, quoted, estimate, unknown) and notes that quoted prices may change until booked.

@@ -1,0 +1,22 @@
+{
+  "_fixture": "SYNTHETIC factor set for testing only. These numbers are not real emission factors.",
+  "publisher": "Example Methodology Group (synthetic)",
+  "version": "2025",
+  "unit": "kg CO2e per passenger-km",
+  "scope": "CO2e",
+  "non_co2_effects": "included",
+  "uncertainty": null,
+  "methodology": {
+    "distance_basis": "great-circle distance between the airports, supplied by the caller",
+    "distance_uplift": "Multiply the great-circle distance by 1.08 for flights. No uplift for rail.",
+    "flight_bands": "Short-haul: great-circle distance under 1500 km. Long-haul: 1500 km or more. The band is chosen on the great-circle distance before the uplift.",
+    "allocation": "Factors are per passenger; multiply by the number of passengers."
+  },
+  "factors": {
+    "flight": {
+      "short_haul": { "economy": "0.1800" },
+      "long_haul": { "economy": "0.1500", "business": "0.4350" }
+    },
+    "rail": { "national": "0.0350" }
+  }
+}

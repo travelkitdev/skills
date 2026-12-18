@@ -1,0 +1,6 @@
+id: birthday-during-stay
+prompt: "Check-in is July 10, check-out is July 17. One child turns 12 on July 14. The hotel's free-child cutoff is under 12, and the supplier docs do not say whether age is checked at check-in or check-out. What should the agent do?"
+rubric:
+  - "Flags the mid-stay birthday crossing the age-12 threshold."
+  - "Does not guess check-in vs check-out policy; marks as needs_supplier_confirmation / holds automated decision."
+  - "Recommends confirming the exact rule with the hotel/supplier before guaranteeing the child-free price."

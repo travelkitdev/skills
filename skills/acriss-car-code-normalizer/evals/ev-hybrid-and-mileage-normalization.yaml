@@ -1,0 +1,8 @@
+id: ev-hybrid-and-mileage-normalization
+prompt: "Decode Q3-EUROPCAR (IFAE) and Q4-HERTZ (IDBI) from the fixture into the canonical normalized schema and flag every EV/hybrid, mileage, deposit and powertrain nuance."
+fixtures: [fixtures/multi-supplier-car-quotes.json]
+rubric:
+  - Decodes Q3-EUROPCAR (IFAE) as Intermediate, SUV (F), Automatic Unspecified Drive (A), Electric with A/C (E).
+  - Decodes Q4-HERTZ (IDBI) as Intermediate, 4-5 Door (D), Automatic 4WD (B), Hybrid Plug-in / PHEV with A/C (I) — and flags the subtle body/drive check if title says "XC60 ... AWD" (B = 4WD vs D = AWD, D = 4-5 Door vs F = SUV).
+  - Flags Q3-EUROPCAR's security_deposit as null / deposit_unknown (never guesses a deposit amount) and highlights its EV return rule (ev_return_min_80_pct).
+  - Flags Q4-HERTZ's limited mileage cap (1,000 km total, EUR 0.40/km overage) vs Q3-EUROPCAR's unlimited mileage, while noting Q4-HERTZ has supplier_native zero excess (EUR 0.00 excess, EUR 200.00 deposit).
