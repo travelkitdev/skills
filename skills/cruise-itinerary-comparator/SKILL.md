@@ -4,7 +4,7 @@ description: Compares ocean and river cruise sailings strictly from supplied cru
 license: MIT
 metadata:
   homepage: "https://travelkit.dev/skills/cruise-itinerary-comparator"
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Cruise itinerary comparator

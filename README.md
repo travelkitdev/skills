@@ -2,7 +2,7 @@
 
 A curated collection of **50 open-source agent skills** for travel engineering and AI travel agents — maintained by [TravelKit.dev](https://travelkit.dev/skills).
 
-Every skill follows the [Agent Skills](https://agentskills.io) standard (`SKILL.md`, plus optional `references/`, `fixtures/`, and `evals/` where applicable), passes structural validation in CI, and ships YAML evaluation cases (`evals/*.yaml`) alongside recorded summary results (`evals/RESULTS.json`) from TravelKit's internal evaluation harness.
+Every skill follows the [Agent Skills](https://agentskills.io) standard (`SKILL.md`, plus optional `references/`, `fixtures/`, and `evals/` where applicable), passes structural validation in CI, and ships YAML evaluation cases (`skills/<slug>/evals/*.yaml`) alongside recorded summary results (`skills/<slug>/evals/RESULTS.json`, aggregated in `evals/summary.json`) from TravelKit's internal evaluation harness.
 
 ---
 
@@ -162,11 +162,15 @@ travelkitdev/skills/
 │   └── evals/             # YAML eval cases + recorded internal RESULTS.json summaries
 ├── packs/packs.json       # Curated skill pack definitions
 ├── evals/summary.json     # Aggregated summary of recorded internal eval runs
+├── scripts/validate.mjs   # Structural, frontmatter, eval-version & manifest CI validator
 ├── .claude-plugin/        # Claude Code plugin & marketplace manifests + icon
+├── .codex-plugin/         # OpenAI Codex / Agent Plugins portable manifest
+├── CHANGELOG.md           # Version history and skill revision notes
+├── SECURITY.md            # Security reporting policy
 └── install.sh             # Local shell installer (Bash for --skill/--all; Node.js for --pack)
 ```
 
-> **Note on Evals:** Every skill publishes its `evals/*.yaml` test cases and rubrics so you can inspect or run them with your own model/harness. The `Evals` column (`3/3`) reflects summary scores recorded in `evals/RESULTS.json` from TravelKit's internal LLM-as-judge runner (same-model judge, single run per case, skill injected directly); raw run transcripts are not bundled in this repository.
+> **Note on Evals:** Every first-party skill publishes its `skills/<slug>/evals/*.yaml` test cases and rubrics so you can inspect or run them with your own model/harness. The `Evals` column (`3/3`) reflects 150 recorded evaluation scenarios passing under TravelKit's documented internal evaluation configuration (`skills/<slug>/evals/RESULTS.json`: same-model LLM-as-judge, single run per case, skill injected directly — does not test automatic discovery/triggering across arbitrary clients; raw transcripts are not bundled in this repository).
 
 ## Contributing & Ecosystem
 

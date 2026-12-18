@@ -4,7 +4,7 @@ description: Plans a realistic multi-day trip itinerary from a traveller's const
 license: MIT
 metadata:
   homepage: "https://travelkit.dev/skills/trip-planner"
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Trip planner

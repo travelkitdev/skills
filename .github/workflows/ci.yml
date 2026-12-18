@@ -18,74 +18,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
 
-      - name: Validate JSON files, skill frontmatter, and pack members
-        run: |
-          node -e '
-            const fs = require("fs");
-            const path = require("path");
-            const skillsDir = "skills";
-            const slugs = new Set(
-              fs.readdirSync(skillsDir, { withFileTypes: true })
-                .filter((d) => d.isDirectory())
-                .map((d) => d.name),
-            );
-            for (const slug of slugs) {
-              const md = path.join(skillsDir, slug, "SKILL.md");
-              if (!fs.existsSync(md)) throw new Error(`Missing SKILL.md for ${slug}`);
-              const text = fs.readFileSync(md, "utf8");
-              if (!text.startsWith("---\n") || !text.includes(`name: ${slug}`)) {
-                throw new Error(`Invalid frontmatter in ${md}`);
-              }
-              const endFm = text.indexOf("\n---\n", 4);
-              if (endFm === -1) throw new Error(`Unterminated frontmatter in ${md}`);
-              const fm = text.slice(4, endFm);
-              const descMatch = fm.match(/^description:\s*(.+)$/m);
-              if (!descMatch) throw new Error(`Missing description in ${md}`);
-              const desc = descMatch[1].trim().replace(/^["']|["']$/g, "");
-              if (!desc || desc.length > 1024) {
-                throw new Error(`Invalid description length (${desc.length}) in ${md}`);
-              }
-              if (/[<>]/.test(desc)) {
-                throw new Error(`Description contains forbidden '<' or '>' character in ${md}`);
-              }
-              const resPath = path.join(skillsDir, slug, "evals", "RESULTS.json");
-              if (fs.existsSync(resPath)) {
-                const res = JSON.parse(fs.readFileSync(resPath, "utf8"));
-                if (typeof res.casesPassed !== "number" || typeof res.casesTotal !== "number") {
-                  throw new Error(`Invalid RESULTS.json for ${slug}`);
-                }
-              }
-            }
-            const evalSummary = JSON.parse(fs.readFileSync("evals/summary.json", "utf8"));
-            if (typeof evalSummary.totalSkills !== "number" || !Array.isArray(evalSummary.skills)) {
-              throw new Error("Invalid evals/summary.json");
-            }
-            const packs = JSON.parse(fs.readFileSync("packs/packs.json", "utf8"));
-            for (const pack of packs.packs) {
-              for (const m of pack.members) {
-                const s = m.skillId.replace(/^skill:/, "");
-                if (!slugs.has(s)) throw new Error(`Pack ${pack.slug} references missing skill: ${s}`);
-              }
-            }
-            const marketplace = JSON.parse(fs.readFileSync(".claude-plugin/marketplace.json", "utf8"));
-            if (!marketplace.name || !Array.isArray(marketplace.plugins)) {
-              throw new Error("Invalid .claude-plugin/marketplace.json");
-            }
-            const plugin = JSON.parse(fs.readFileSync(".claude-plugin/plugin.json", "utf8"));
-            if (!plugin.name || !plugin.version || !plugin.description) {
-              throw new Error("Invalid .claude-plugin/plugin.json: missing core fields");
-            }
-            if (plugin.icon && !fs.existsSync(plugin.icon)) {
-              throw new Error(`Plugin icon file does not exist: ${plugin.icon}`);
-            }
-            console.log(`OK: ${slugs.size} skills, ${packs.packs.length} packs, and plugin manifests validated.`);
-          '
+      - name: Validate JSON files, skill frontmatter, evals, and plugin manifests
+        run: node scripts/validate.mjs
 
-      - name: Verify install.sh rejects path traversal and preserves existing directories without --force
+      - name: Verify install.sh safety (traversal rejection, overwrite protection, atomic --all)
         run: |
           if bash ./install.sh --skill ../skills --target /tmp/tk-test-skills 2>/dev/null; then
             echo "ERROR: install.sh accepted traversal slug!"
@@ -95,6 +37,14 @@ jobs:
           bash ./install.sh --skill fare-rules-parser --target /tmp/tk-test-skills
           if bash ./install.sh --skill fare-rules-parser --target /tmp/tk-test-skills 2>/dev/null; then
             echo "ERROR: install.sh overwrote existing skill without --force!"
+            exit 1
+          fi
+          if bash ./install.sh --all --target /tmp/tk-test-skills 2>/dev/null; then
+            echo "ERROR: install.sh --all overwrote existing skill without --force!"
+            exit 1
+          fi
+          if [[ "$(find /tmp/tk-test-skills -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')" != "1" ]]; then
+            echo "ERROR: install.sh --all left partial installs after conflict!"
             exit 1
           fi
           bash ./install.sh --skill fare-rules-parser --target /tmp/tk-test-skills --force

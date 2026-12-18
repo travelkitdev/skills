@@ -80,6 +80,28 @@ validate_slug() {
   fi
 }
 
+precheck_targets() {
+  local slug
+  local conflicts=()
+  for slug in "$@"; do
+    validate_slug "skill" "$slug"
+    if [[ ! -d "${SKILLS_DIR}/${slug}" ]]; then
+      echo "Error: skill '${slug}' not found in ${SKILLS_DIR}" >&2
+      exit 1
+    fi
+    if [[ -e "${TARGET_DIR}/${slug}" && "$FORCE" != "true" ]]; then
+      conflicts+=("${TARGET_DIR}/${slug}")
+    fi
+  done
+  if [[ ${#conflicts[@]} -gt 0 ]]; then
+    echo "Error: destination already exists (no files were modified; re-run with --force to overwrite):" >&2
+    for c in "${conflicts[@]}"; do
+      echo "  - ${c}" >&2
+    done
+    exit 1
+  fi
+}
+
 install_one() {
   local slug="$1"
   validate_slug "skill" "$slug"
@@ -105,8 +127,13 @@ case "$MODE" in
     install_one "$NAME"
     ;;
   all)
+    ALL_SLUGS=()
     for d in "${SKILLS_DIR}"/*/; do
-      install_one "$(basename "$d")"
+      ALL_SLUGS+=("$(basename "$d")")
+    done
+    precheck_targets "${ALL_SLUGS[@]}"
+    for s in "${ALL_SLUGS[@]}"; do
+      install_one "$s"
     done
     ;;
   pack)
@@ -119,12 +146,19 @@ case "$MODE" in
       if (!pack) { console.error("Pack not found: " + process.argv[2]); process.exit(1); }
       for (const m of pack.members) console.log(m.skillId.replace(/^skill:/, ""));
     ' "$PACKS_FILE" "$NAME")
+    PACK_SLUGS=()
     for s in $SLUGS; do
       if [[ -d "${SKILLS_DIR}/${s}" ]]; then
-        install_one "$s"
+        PACK_SLUGS+=("$s")
       else
         echo "warning: skill '${s}' in pack '${NAME}' not found under ${SKILLS_DIR}" >&2
       fi
     done
+    if [[ ${#PACK_SLUGS[@]} -gt 0 ]]; then
+      precheck_targets "${PACK_SLUGS[@]}"
+      for s in "${PACK_SLUGS[@]}"; do
+        install_one "$s"
+      done
+    fi
     ;;
 esac

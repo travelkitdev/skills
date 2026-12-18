@@ -4,7 +4,7 @@ description: Architects production IATA NDC Offer and Order integrations across 
 license: MIT
 metadata:
   homepage: "https://travelkit.dev/skills/ndc-offer-order-designer"
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # NDC offer & order designer
@@ -33,7 +33,7 @@ Design resilient IATA NDC Offer/Order booking and servicing backends using [the 
 4. **Design `OrderCreate` idempotency and timeout recovery**:
    - Never blind-retry `OrderCreate` after a network timeout or `5xx`. Pass a client correlation/idempotency token where supported, and always call `OrderRetrieve` / `OrderList` by external reference or passenger+flight before re-attempting or failing closed.
 5. **Architect schedule-change & disruption webhooks**:
-   - Ingest aggregator/airline `order.airline_initiated_change` / `OrderChangeNotif` webhooks idempotently, persist the delta (old vs new segments, operating carrier, MCT impact), transition order state to `schedule_change_pending_action`, and surface explicit customer/agent acceptance (`accept_change` vs `rebook` vs `involuntary_refund`) — never auto-accept major schedule shifts silently.
+   - Ingest aggregator/airline `order.airline_initiated_change_detected` / `OrderChangeNotif` webhooks idempotently, persist the delta (old vs new segments, operating carrier, MCT impact), transition order state to `schedule_change_pending_action`, and surface explicit customer/agent acceptance (`accept_change` vs `rebook` vs `involuntary_refund`) — never auto-accept major schedule shifts silently.
 6. **Model the void-vs-refund cancellation state machine**:
    - Before cancelling, check whether the issued tickets are still inside the **carrier/BSP/ARC settlement void window** (as explicitly returned by the aggregator/airline conditions, e.g. `void_window_expires_at` — never guessed) vs post-void **refund/credit**. Keep settlement voids distinct from the **US DOT 24-hour reservation rule** (`14 CFR 259.5(b)(4)`), which requires a 24-hour fee-free hold or cancellation/refund on qualifying US-touching tickets booked **directly with the airline** at least 7 days before departure and does not automatically apply to agency/OTA orders unless the carrier or aggregator explicitly extends a matching policy.
    - Require a live **cancellation/refund quote** (`OrderCancel` preview / `order_cancellation` quote) before confirming cancellation, capturing exact `refund_amount`, `penalty_amount`, `refund_to` (`original_payment`, `airline_credit`, `voucher`), and expiry.

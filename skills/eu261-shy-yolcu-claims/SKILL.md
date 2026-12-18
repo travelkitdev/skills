@@ -1,10 +1,10 @@
 ---
 name: eu261-shy-yolcu-claims
-description: Evaluates flight disruption rights under EU Regulation 261/2004 (EU261), UK261, Turkey SHY-YOLCU (SHGM Air Passenger Rights Regulation) and US DOT refund/oversales rules strictly from supplied itinerary, carrier, distance, notice and delay facts plus the regulatory reference tables. Separates cash refunds, care/assistance and statutory compensation, flags extraordinary-circumstances disputes, and always includes an explicit non-legal-advice disclaimer. Use when assessing eligibility across EU, UK, Turkish or US flight disruptions. Never guarantees payouts or invents missing itinerary facts.
+description: Evaluates flight disruption rights under EU Regulation 261/2004 (EU261), UK261, Türkiye SHY-YOLCU (SHGM Air Passenger Rights Regulation) and US DOT refund/oversales rules strictly from supplied itinerary, carrier, distance, notice and delay facts plus the regulatory reference tables. Separates cash refunds, care/assistance and statutory compensation, flags extraordinary-circumstances disputes, and always includes an explicit non-legal-advice disclaimer. Use when assessing eligibility across EU, UK, Turkish or US flight disruptions. Never guarantees payouts or invents missing itinerary facts.
 license: MIT
 metadata:
   homepage: "https://travelkit.dev/skills/eu261-shy-yolcu-claims"
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # EU261, UK261, SHY-YOLCU & US DOT claims evaluator

@@ -4,7 +4,7 @@ description: Decodes and normalizes 4-letter ACRISS (SIPP) car rental codes acro
 license: MIT
 metadata:
   homepage: "https://travelkit.dev/skills/acriss-car-code-normalizer"
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # ACRISS car code normalizer
