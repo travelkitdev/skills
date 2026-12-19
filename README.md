@@ -10,6 +10,8 @@ Every skill follows the [Agent Skills](https://agentskills.io) standard (`SKILL.
 
 ### Using `npx skills` (Recommended — Claude Code, Cursor, Codex, Antigravity, Windsurf, OpenCode)
 
+> Requires **Node.js >= 22.0.0** for `npx` / CLI commands.
+
 Install the full travel skill set interactively:
 
 ```bash
@@ -42,13 +44,13 @@ npx skills add travelkitdev/skills -a codex
 You can also browse and load all 50 first-party `SKILL.md` instructions and 8 packs directly over MCP (tools, `travelkit://skills/<slug>` resources, and MCP prompts) with zero local installation:
 
 - **Streamable HTTP URL:** `https://mcp.travelkit.dev/skills`
-- **Local stdio:** `npx -y @travelkit/skills-mcp`
+- **Local stdio:** `npx -y @travelkit/skills-mcp` (requires **Node.js >= 22.0.0**)
 
 This repository also ships `.codex-plugin/plugin.json` for portable OpenAI Codex / Agent Plugins discovery.
 
 ### Using the Shell Installer (Local Clone)
 
-Clone this repository once, then run `install.sh` **from your own project directory** (the default `--target` is `./.agents/skills` relative to your current working directory — or pass `--target` explicitly). Existing skill folders are preserved unless you pass `--force`. Installing individual skills (`--skill`) or all skills (`--all`) uses Bash (zero external runtime dependencies); resolving curated packs (`--pack` and pack listings in `--list`) requires **Node.js (>= 18)**.
+Clone this repository once, then run `install.sh` **from your own project directory** (the default `--target` is `./.agents/skills` relative to your current working directory — or pass `--target` explicitly). Existing skill folders are preserved unless you pass `--force`. Installing individual skills (`--skill`) or all skills (`--all`) uses Bash (zero external runtime dependencies); resolving curated packs (`--pack` and pack listings in `--list`) requires **Node.js >= 22.0.0**.
 
 ```bash
 git clone https://github.com/travelkitdev/skills.git ~/travelkit-skills

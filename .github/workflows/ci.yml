@@ -25,10 +25,13 @@ jobs:
           node-version: 22
 
       - name: Validate JSON files, skill frontmatter, evals, and plugin manifests
-        run: node scripts/validate.mjs
-
-      - name: Verify install.sh safety (traversal rejection, overwrite protection, atomic --all)
         run: |
+          node --test scripts/validate.test.mjs
+          node scripts/validate.mjs
+
+      - name: Verify install.sh safety (syntax, traversal rejection, overwrite protection, atomic --all & --force)
+        run: |
+          bash -n ./install.sh
           if bash ./install.sh --skill ../skills --target /tmp/tk-test-skills 2>/dev/null; then
             echo "ERROR: install.sh accepted traversal slug!"
             exit 1
@@ -48,5 +51,22 @@ jobs:
             exit 1
           fi
           bash ./install.sh --skill fare-rules-parser --target /tmp/tk-test-skills --force
+          if [[ -n "$(find /tmp/tk-test-skills -mindepth 1 -maxdepth 1 -name '.*.tmp.*' -o -name '.*.bak.*')" ]]; then
+            echo "ERROR: install.sh --force left staging or backup temp directories behind!"
+            exit 1
+          fi
           rm -rf /tmp/tk-test-skills
           echo "OK: install.sh safety checks passed"
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: TruffleHog
+        uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # v3.100.1
+        with:
+          extra_args: --results=verified,unknown

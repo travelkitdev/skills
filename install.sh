@@ -89,7 +89,7 @@ precheck_targets() {
       echo "Error: skill '${slug}' not found in ${SKILLS_DIR}" >&2
       exit 1
     fi
-    if [[ -e "${TARGET_DIR}/${slug}" && "$FORCE" != "true" ]]; then
+    if [[ ( -e "${TARGET_DIR}/${slug}" || -L "${TARGET_DIR}/${slug}" ) && "$FORCE" != "true" ]]; then
       conflicts+=("${TARGET_DIR}/${slug}")
     fi
   done
@@ -102,6 +102,26 @@ precheck_targets() {
   fi
 }
 
+_ACTIVE_STAGE=""
+_ACTIVE_BACKUP_PARENT=""
+_ACTIVE_BACKUP=""
+_ACTIVE_DEST=""
+
+cleanup_active_install() {
+  if [[ -n "$_ACTIVE_BACKUP" && ( -e "$_ACTIVE_BACKUP" || -L "$_ACTIVE_BACKUP" ) && -n "$_ACTIVE_DEST" && ! -e "$_ACTIVE_DEST" && ! -L "$_ACTIVE_DEST" ]]; then
+    mv "$_ACTIVE_BACKUP" "$_ACTIVE_DEST" 2>/dev/null || true
+  fi
+  if [[ -n "$_ACTIVE_BACKUP_PARENT" && -d "$_ACTIVE_BACKUP_PARENT" ]]; then
+    if [[ -z "$_ACTIVE_BACKUP" || ( ! -e "$_ACTIVE_BACKUP" && ! -L "$_ACTIVE_BACKUP" ) || -e "$_ACTIVE_DEST" || -L "$_ACTIVE_DEST" ]]; then
+      rm -rf "$_ACTIVE_BACKUP_PARENT" 2>/dev/null || true
+    fi
+  fi
+  if [[ -n "$_ACTIVE_STAGE" && -d "$_ACTIVE_STAGE" ]]; then
+    rm -rf "$_ACTIVE_STAGE" 2>/dev/null || true
+  fi
+}
+trap cleanup_active_install EXIT INT TERM
+
 install_one() {
   local slug="$1"
   validate_slug "skill" "$slug"
@@ -110,14 +130,74 @@ install_one() {
     echo "Error: skill '${slug}' not found in ${SKILLS_DIR}" >&2
     exit 1
   fi
-  local dest="${TARGET_DIR}/${slug}"
-  if [[ -e "$dest" && "$FORCE" != "true" ]]; then
+  local target_base="${TARGET_DIR%/}"
+  [[ -n "$target_base" ]] || target_base="/"
+  local dest="${target_base}/${slug}"
+  if [[ ( -e "$dest" || -L "$dest" ) && "$FORCE" != "true" ]]; then
     echo "Error: destination '${dest}' already exists. Re-run with --force to overwrite." >&2
     exit 1
   fi
-  mkdir -p "${TARGET_DIR}"
-  rm -rf "${TARGET_DIR:?}/${slug}"
-  cp -R "${src}" "${dest}"
+  mkdir -p "${target_base}"
+
+  local stage_parent staged backup_parent="" backup=""
+  stage_parent="$(mktemp -d "${target_base}/.${slug}.tmp.XXXXXX")"
+  staged="${stage_parent}/${slug}"
+  _ACTIVE_STAGE="${stage_parent}"
+  _ACTIVE_BACKUP_PARENT=""
+  _ACTIVE_BACKUP=""
+  _ACTIVE_DEST="${dest}"
+
+  if ! cp -R "${src}" "${staged}"; then
+    rm -rf "${stage_parent}"
+    _ACTIVE_STAGE=""
+    _ACTIVE_DEST=""
+    echo "Error: failed to stage skill '${slug}'" >&2
+    exit 1
+  fi
+
+  if [[ -e "${dest}" || -L "${dest}" ]]; then
+    backup_parent="$(mktemp -d "${target_base}/.${slug}.bak.XXXXXX")"
+    backup="${backup_parent}/${slug}"
+    _ACTIVE_BACKUP_PARENT="${backup_parent}"
+    _ACTIVE_BACKUP="${backup}"
+
+    if ! mv "${dest}" "${backup}"; then
+      rm -rf "${backup_parent}" "${stage_parent}"
+      _ACTIVE_STAGE=""
+      _ACTIVE_BACKUP_PARENT=""
+      _ACTIVE_BACKUP=""
+      _ACTIVE_DEST=""
+      echo "Error: failed to back up existing destination '${dest}'" >&2
+      exit 1
+    fi
+
+    if ! mv "${staged}" "${dest}"; then
+      mv "${backup}" "${dest}" || true
+      rm -rf "${backup_parent}" "${stage_parent}"
+      _ACTIVE_STAGE=""
+      _ACTIVE_BACKUP_PARENT=""
+      _ACTIVE_BACKUP=""
+      _ACTIVE_DEST=""
+      echo "Error: failed to install staged skill '${slug}' into '${dest}'; restored previous installation" >&2
+      exit 1
+    fi
+
+    rm -rf "${backup_parent}"
+  else
+    if ! mv "${staged}" "${dest}"; then
+      rm -rf "${stage_parent}"
+      _ACTIVE_STAGE=""
+      _ACTIVE_DEST=""
+      echo "Error: failed to install staged skill '${slug}' into '${dest}'" >&2
+      exit 1
+    fi
+  fi
+
+  rm -rf "${stage_parent}"
+  _ACTIVE_STAGE=""
+  _ACTIVE_BACKUP_PARENT=""
+  _ACTIVE_BACKUP=""
+  _ACTIVE_DEST=""
   echo "Installed ${slug} -> ${dest}"
 }
 
