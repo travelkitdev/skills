@@ -1,0 +1,11 @@
+{
+  "name": "travelkit-skills",
+  "version": "0.1.0",
+  "description": "50 open-source MIT travel domain and engineering Agent Skills (SKILL.md) with YAML evals from TravelKit.dev.",
+  "mcpServers": {
+    "travelkit-skills": {
+      "description": "TravelKit Skills MCP serving all 50 first-party travel SKILL.md instructions and 8 curated packs (zero API keys)",
+      "httpUrl": "https://mcp.travelkit.dev/skills"
+    }
+  }
+}

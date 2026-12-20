@@ -38,6 +38,21 @@ Write tests that find the bugs travel code actually has. Happy-path tests rarely
 - **Every failure-path test** asserts on the error shape (type, code or message pattern), not only on "throws".
 - **No placeholder tests.** Never leave a failure-path test as `todo`, `skip`, `it.todo` or an empty body because the error shape is unspecified. Assert an explicitly labelled assumed shape instead (see step 5). An open question explains an assertion; it never replaces one.
 
+## Inline Example (Input → Generated Test → Bug Caught)
+
+- **Input rule:** Hotel stay in `Europe/Berlin` with free cancellation until `24 hours before 15:00 local check-in` on DST spring-forward weekend (`2027-03-28`, when clocks skip `02:00 → 03:00`).
+- **Generated deterministic test (Vitest / Node test):**
+  ```ts
+  it("computes free-cancellation cutoff across Europe/Berlin DST transition", () => {
+    // 2027-03-28 15:00 CEST (UTC+2) = 13:00Z; 24h earlier is 2027-03-27 14:00 CET (UTC+1) = 13:00Z
+    const checkInUtc = "2027-03-28T13:00:00Z";
+    const cutoff = computeCancellationCutoff({ checkInUtc, freeHoursBefore: 24, tz: "Europe/Berlin" });
+    expect(cutoff.utcIso).toBe("2027-03-27T13:00:00Z"); // 23 wall-clock hours = 24 real hours
+    expect(isRefundable(cutoff, "2027-03-27T13:30:00Z")).toBe(false);
+  });
+  ```
+- **Bug caught:** Naive code subtracting 1 calendar day in local wall time (`2027-03-27 15:00 CET = 14:00Z`) grants a free cancellation 1 hour after the supplier's actual penalty deadline, causing an unrecoverable chargeback.
+
 ## Output
 
 The test file(s), the fixture file(s), and a short table: case → category → rule. End with the open questions.

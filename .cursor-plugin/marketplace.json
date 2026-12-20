@@ -1,0 +1,15 @@
+{
+  "name": "travelkitdev-skills",
+  "owner": {
+    "name": "TravelKit.dev",
+    "url": "https://travelkit.dev"
+  },
+  "plugins": [
+    {
+      "name": "travelkit-skills",
+      "source": "./",
+      "description": "All 50 first-party MIT travel domain & engineering Agent Skills from TravelKit.dev.",
+      "version": "0.1.0"
+    }
+  ]
+}

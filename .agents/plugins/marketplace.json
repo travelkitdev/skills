@@ -1,0 +1,20 @@
+{
+  "name": "travelkitdev-skills",
+  "interface": {
+    "displayName": "TravelKit.dev Agent Skills",
+    "description": "50 open-source MIT travel domain and engineering skills (SKILL.md) from TravelKit.dev."
+  },
+  "plugins": [
+    {
+      "name": "travelkit-skills",
+      "source": "./",
+      "manifest": "./.codex-plugin/plugin.json",
+      "description": "All 50 first-party MIT travel domain and engineering Agent Skills and 8 curated skill packs.",
+      "version": "0.1.0",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "NONE"
+      }
+    }
+  ]
+}

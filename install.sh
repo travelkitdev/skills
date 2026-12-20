@@ -242,3 +242,5 @@ case "$MODE" in
     fi
     ;;
 esac
+
+echo "Docs: https://travelkit.dev/skills · Repo: https://github.com/travelkitdev/skills"

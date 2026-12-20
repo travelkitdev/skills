@@ -1,8 +1,20 @@
-# TravelKit Agent Skills
+# TravelKit.dev Agent Skills
 
-A curated collection of **50 open-source agent skills** for travel engineering and AI travel agents — maintained by [TravelKit.dev](https://travelkit.dev/skills).
+[![skills.sh](https://img.shields.io/badge/skills.sh-travelkitdev%2Fskills-0f766e.svg)](https://skills.sh/travelkitdev/skills)
+[![Glama MCP Connector](https://img.shields.io/badge/Glama-skills--mcp-0f766e.svg)](https://glama.ai/mcp/connectors/dev.travelkit/skills-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](./LICENSE)
+
+Open-source travel integration hub & curated collection of **50 MIT-licensed agent skills** for travel engineering and AI travel agents — maintained by **[TravelKit.dev](https://travelkit.dev/skills)** (**not a booking broker or OTA**).
+
+```bash
+# Install all 50 skills or a single skill in Claude Code, Cursor, Codex, Windsurf, or Antigravity:
+npx skills add travelkitdev/skills --skill=fare-rules-parser
+# -> Installed fare-rules-parser (SKILL.md + references + YAML evals)
+```
 
 Every skill follows the [Agent Skills](https://agentskills.io) standard (`SKILL.md`, plus optional `references/`, `fixtures/`, and `evals/` where applicable), passes structural validation in CI, and ships YAML evaluation cases (`skills/<slug>/evals/*.yaml`) alongside recorded summary results (`skills/<slug>/evals/RESULTS.json`, aggregated in `evals/summary.json`) from TravelKit's internal evaluation harness.
+
+> **Multi-client manifests included:** `.claude-plugin/`, `.cursor-plugin/`, `.codex-plugin/`, `.agents/plugins/`, and `gemini-extension.json` — plus hosted zero-install MCP access at `https://mcp.travelkit.dev/skills`.
 
 ---
 
@@ -150,6 +162,12 @@ Skills for software engineers integrating GDS, NDC, PMS, payments, OTA, OCTO, GT
 | [`travel-policy-checker`](./skills/travel-policy-checker/SKILL.md) | Checks travel offers against a written company travel policy, clause by clause: compliant, violation, needs approval, unknown or not covered. | engineering | 3/3 | [Page](https://travelkit.dev/skills/travel-policy-checker) |
 | [`travel-schema-designer`](./skills/travel-schema-designer/SKILL.md) | Designs and reviews travel data schemas with correct money, local dates vs instants, occupancy, provenance and unknown values. | engineering | 3/3 | [Page](https://travelkit.dev/skills/travel-schema-designer) |
 | [`travel-test-generator`](./skills/travel-test-generator/SKILL.md) | Generates edge-case tests and synthetic fixtures for travel code: currencies, DST deadlines, date line, occupancy, partial failures. | engineering | 3/3 | [Page](https://travelkit.dev/skills/travel-test-generator) |
+
+### Example in Action (`travel-test-generator`: Input → Generated Test → Bug Caught)
+
+- **Input:** Free cancellation until `24h before 15:00 local check-in` in `Europe/Berlin` on DST spring-forward day (`2027-03-28`).
+- **Generated Test:** Asserts `computeCancellationCutoff("2027-03-28T13:00:00Z", 24, "Europe/Berlin") === "2027-03-27T13:00:00Z"` (`14:00 CET`, 23 wall-clock hours = 24 real hours) and rejects cancellation at `13:30Z`.
+- **Bug Caught:** Naive local calendar subtraction (`2027-03-27 15:00 CET = 14:00Z`) grants a free cancellation 1 hour past the supplier's real penalty cutoff.
 
 ---
 
