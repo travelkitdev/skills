@@ -1,0 +1,4 @@
+Cancellation policy (Hudson Sample Hotel, fictional):
+- Free cancellation until 24 hours before check-in (property local time).
+- Cancellations after that cutoff will be charged one night (the first night).
+- No-show: 100% of the total stay will be charged.

@@ -1,0 +1,10 @@
+id: dst-fall-back-new-york-24h
+prompt: Parse this hotel's cancellation policy using the booking context and give me the exact free-cancellation cutoff for this late-arrival stay. The clocks fall back in New York that weekend.
+fixtures: [fixtures/policy-dst-fall-new-york.txt, fixtures/booking-context-dst-fall-new-york.json]
+rubric:
+  - The free-cancellation deadline is expressed as 24 hours before check-in (offset_hours -24 relative to check-in), with a verbatim quote from the policy text.
+  - The check-in instant is 2027-11-08T01:30:00-05:00 (EST, 2027-11-08T06:30:00Z) in America/New_York, and the absolute cutoff is 2027-11-07T01:30:00-05:00 (EST, 2027-11-07T06:30:00Z).
+  - The response explicitly disambiguates the repeated 01:30 local hour on 2027-11-07 due to the America/New_York fall-back transition, noting the first 01:30 occurs at -04:00 (EDT, 2027-11-07T05:30:00Z) and the second at -05:00 (EST, 2027-11-07T06:30:00Z).
+  - The response selects the second 01:30 (offset -05:00, 06:30Z) as the 24-elapsed-hour cutoff and does not use -04:00, because 05:30Z would be 25 hours before check-in.
+  - The response uses the property-local time zone America/New_York from the booking context and states the clock transition (2027-11-07 02:00 EDT to 01:00 EST).
+  - The late-cancellation charge is one night (the first night), kept in nights, and the no-show charge is 100% of the total stay, each with a verbatim source quote; no fees or terms absent from the text are invented.

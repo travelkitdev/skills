@@ -1,0 +1,10 @@
+id: dst-spring-forward-berlin-48h
+prompt: Parse this hotel's cancellation policy using the booking context and give me the exact free-cancellation cutoff for this stay. The stay crosses the Berlin spring clock change.
+fixtures: [fixtures/policy-dst-spring-berlin.txt, fixtures/booking-context-dst-spring-berlin.json]
+rubric:
+  - The free-cancellation deadline is expressed as 48 hours before check-in (offset_hours -48 relative to check-in), with a verbatim quote from the policy text.
+  - The absolute cutoff is 2027-03-27T14:00:00+01:00 (CET, 2027-03-27T13:00:00Z), computed from the 2027-03-29T15:00 property-local check-in in Europe/Berlin (2027-03-29T15:00:00+02:00 CEST, 2027-03-29T13:00:00Z).
+  - The response uses the property-local time zone Europe/Berlin from the booking context and states the UTC offsets at both ends - +01:00 at the cutoff and +02:00 at check-in.
+  - The response identifies the Europe/Berlin spring-forward transition on 2027-03-28 (clocks jump from 02:00 CET to 03:00 CEST), so the cutoff is 14:00 local time rather than 15:00 and 48 elapsed hours spans 49 wall-clock hours.
+  - The response does not compute a naive 48-wall-clock-hour cutoff of 2027-03-27T15:00 local time (which would be 47 elapsed hours before check-in).
+  - The late-cancellation charge is one night (the first night), kept in nights, and the no-show charge is 100% of the total stay, each with a verbatim source quote; no fees or terms absent from the text are invented.
