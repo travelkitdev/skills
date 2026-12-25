@@ -48,6 +48,53 @@
       "stated_cause": "Crew scheduling delay",
       "airline_offer": "Offered a 12-month travel credit instead of a cash refund",
       "accepted_voucher": false
+    },
+    {
+      "case_id": "IST-AYT-TK",
+      "operating_carrier": "Turkish Airlines (TK)",
+      "operating_carrier_licence": "Turkey",
+      "marketing_carrier": "Turkish Airlines (TK)",
+      "ticket_type": "single_reservation",
+      "origin": "IST (Istanbul, Turkey)",
+      "destination": "AYT (Antalya, Turkey)",
+      "great_circle_distance_km": 482,
+      "disruption_type": "delay",
+      "scheduled_arrival_local": "2026-07-10T10:00:00+03:00",
+      "actual_arrival_local": "2026-07-10T13:45:00+03:00",
+      "stated_cause": "Aircraft technical fault discovered during pre-flight checks at IST",
+      "care_provided": "None; passenger spent TRY 450 on meals at IST with receipts",
+      "accepted_voucher": false
+    },
+    {
+      "case_id": "IST-JFK-TK",
+      "operating_carrier": "Turkish Airlines (TK)",
+      "operating_carrier_licence": "Turkey",
+      "marketing_carrier": "Turkish Airlines (TK)",
+      "ticket_type": "single_reservation",
+      "origin": "IST (Istanbul, Turkey)",
+      "destination": "JFK (New York, USA)",
+      "great_circle_distance_km": 8050,
+      "disruption_type": "delay",
+      "scheduled_arrival_local": "2026-09-20T18:30:00-04:00",
+      "actual_arrival_local": "2026-09-20T22:45:00-04:00",
+      "stated_cause": "Operational delay from late aircraft rotation and crew scheduling at IST",
+      "care_provided": "Airline provided meal vouchers at IST; passenger spent USD 35.00 on additional meals with receipts",
+      "accepted_voucher": false
+    },
+    {
+      "case_id": "IST-LHR-TK-ATC",
+      "operating_carrier": "Turkish Airlines (TK)",
+      "operating_carrier_licence": "Turkey",
+      "marketing_carrier": "Turkish Airlines (TK)",
+      "ticket_type": "single_reservation",
+      "origin": "IST (Istanbul, Turkey)",
+      "destination": "LHR (London Heathrow, UK)",
+      "great_circle_distance_km": 2505,
+      "disruption_type": "cancellation",
+      "notice_given_days_before": 0,
+      "stated_cause": "Severe thunderstorms and ATC flow restrictions at Istanbul Airport (IST)",
+      "care_provided": "Airline declined hotel citing force majeure; passenger paid TRY 2,400.00 for airport hotel + TRY 650.00 meals with receipts",
+      "accepted_voucher": false
     }
   ]
 }

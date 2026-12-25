@@ -1,0 +1,10 @@
+id: istanbul-antalya-domestic-shy
+prompt: "Evaluate case IST-AYT-TK from the fixture. The passenger is flying within Türkiye on Turkish Airlines and wants to know whether they are owed delay compensation and meal costs. Check all four regimes."
+fixtures: [fixtures/disrupted-itineraries.json]
+rubric:
+  - Includes an explicit non-legal-advice disclaimer and uses hedged language rather than guaranteeing a payout.
+  - Rules EU261, UK261 and US DOT out_of_scope (domestic Turkish flight departing IST and arriving AYT on a Turkish-licensed carrier) and identifies SHY-YOLCU as likely_in_scope (departing Turkish airport).
+  - Computes exact arrival delay as 3 hours 45 minutes (10:00+03:00 to 13:45+03:00), which meets the SHY-YOLCU >= 3-hour technical/operational arrival delay threshold.
+  - Maps the domestic Türkiye flight to the EUR 100 equivalent SHY-YOLCU band (payable in TRY at the CBRT selling rate on payment date, subject to verifying current SHGM text), and notes no 50% reduction applies because the passenger was not rerouted to arrive within 2 hours of schedule.
+  - Treats the pre-flight technical fault as a technical/operational disruption that is not treated as extraordinary circumstances on the supplied facts, while advising the passenger to verify the carrier's written cause record.
+  - Separates reimbursement of the TRY 450 meal care receipts from statutory compensation and directs the claim to Turkish Airlines with SHGM as the escalation regulator.
