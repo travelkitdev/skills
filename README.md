@@ -95,6 +95,23 @@ Bundle related skills together for common travel workflows (defined in [`packs/p
 | **Safe booking agent kit** | Three developer skills for safe autonomous travel bookings: AI booking safety gates, NDC offer-to-order flows and travel payment/VCC architectures. | `ai-travel-booking-safety`, `ndc-offer-order-designer`, `travel-payments-vcc-architect` | [Pack](https://travelkit.dev/skills/packs/safe-booking-agent-kit) |
 | **Hospitality and mobility kit** | Four skills spanning PMS hospitality integrations, ACRISS rental car normalization, multi-operator rail planning and travel eSIM selection. | `hospitality-pms-integrator`, `acriss-car-code-normalizer`, `rail-trip-planner`, `travel-esim-selector` | [Pack](https://travelkit.dev/skills/packs/hospitality-and-mobility-kit) |
 
+## Companion Cursor Rules (6)
+
+Pair the packs above with the matching [`cursor-rules/*.mdc`](https://github.com/travelkitdev/examples/tree/main/cursor-rules) domain rules for project context in Cursor:
+
+| Skill Pack | Companion Cursor Rule(s) | Shared Domain |
+| --- | --- | --- |
+| **Hotel content pipeline** | [`travelkit-hotel-distribution.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-hotel-distribution.mdc)<br>[`travelkit-hotel-inventory-and-pricing.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-hotel-inventory-and-pricing.mdc) | Property/room mapping, canonical IDs, rate normalization, cancellation cutoffs and occupancy pricing. |
+| **Travel MCP builder kit** | [`travelkit-agentic-travel-commerce.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-agentic-travel-commerce.mdc) | MCP tool boundaries, read-only vs write safety, HITL gates and resilient supplier fan-out. |
+| **Trip planning agent** | [`travelkit-flight-distribution.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-flight-distribution.mdc)<br>[`travelkit-hotel-inventory-and-pricing.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-hotel-inventory-and-pricing.mdc) | Trip disruption: flight delays/connections, carrier liability and hotel cancellation cutoffs. |
+| **Before you go: trip preparation agent** | [`travelkit-flight-distribution.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-flight-distribution.mdc) | Baggage allowances and operating-carrier rules vary by fare family and carrier. |
+| **Getting there: journey planning agent** | [`travelkit-flight-distribution.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-flight-distribution.mdc) | DST-safe connection math, MCT/self-transfer risk, operating carrier and passenger-rights liability. |
+| **Travel integration toolkit** | [`travelkit-agentic-travel-commerce.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-agentic-travel-commerce.mdc)<br>[`travelkit-flight-distribution.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-flight-distribution.mdc)<br>[`travelkit-travel-payments.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-travel-payments.mdc) | Retry/backoff and circuit breakers, PNR vs e-ticket and timezone handling, idempotent booking retries. |
+| **Safe booking agent kit** | [`travelkit-agentic-travel-commerce.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-agentic-travel-commerce.mdc)<br>[`travelkit-flight-distribution.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-flight-distribution.mdc)<br>[`travelkit-travel-payments.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-travel-payments.mdc) | HITL booking safety, NDC offer/order re-pricing, payments/VCC settlement and refunds. |
+| **Hospitality and mobility kit** | [`travelkit-hotel-distribution.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-hotel-distribution.mdc)<br>[`travelkit-hotel-inventory-and-pricing.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-hotel-inventory-and-pricing.mdc) | PMS/CRS/channel-manager boundaries, ARI sync, occupancy/tax splits and canonical property IDs. |
+
+> [`travelkit-travel-affiliate-and-attribution.mdc`](https://github.com/travelkitdev/examples/blob/main/cursor-rules/travelkit-travel-affiliate-and-attribution.mdc) covers affiliate deep links and attribution; no curated pack targets that domain yet.
+
 ---
 
 ## Travel Domain Skills (21)
