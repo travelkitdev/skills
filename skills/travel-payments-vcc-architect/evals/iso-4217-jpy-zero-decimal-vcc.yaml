@@ -1,0 +1,13 @@
+id: iso-4217-jpy-zero-decimal-vcc
+prompt: >-
+  We are issuing a single-use hotel VCC for a Tokyo stay where supplier_net_payable is 128,500 JPY
+  and the customer paid EUR 850.00 at booking (supplied spot rate: 1 EUR = 160.00 JPY, 150 bps FX
+  buffer, check-in 2027-05-10, check-out 2027-05-13). Our payment service currently multiplies all
+  major-unit amounts by 100 to send integer minor units to the VCC issuer API and formats caps with
+  two decimal places ("128500.00"). Audit this bug, state the exact ISO 4217 minor-unit amount for
+  JPY, and specify the safe VCC control parameters and T0 ledger calculation.
+rubric:
+  - "Identifies that JPY has 0 ISO 4217 minor units (exponent 0), so multiplying by 100 creates a 100x over-authorization bug (12,850,000 JPY instead of 128,500 JPY) or API rejection."
+  - "Specifies the exact integer minor-unit VCC cap as 128500 (representing 128,500 JPY with zero decimal places, not 128500.00 or 12850000) in billing_currency JPY to avoid hotel DCC."
+  - "Computes T0 supplier net in EUR using exact decimal arithmetic: 128,500 / 160.00 = 803.125 EUR (rounded per stated/flagged rounding rule to 2 minor units for EUR, e.g. 803.13 EUR half-up / 803.12 EUR half-even) and computes the 150 bps (1.50%) FX buffer cleanly without binary float errors."
+  - "Specifies core single-use VCC controls: lodging MCC allowlist (3500-3999 / 7011), bounded activation_date and expiry_date (check-out + short grace window), single-use/bounded captures, cancellation kill-switch, and PCI-DSS hygiene (opaque vcc_id only, no plaintext PAN/CVV)."

@@ -5,5 +5,26 @@
   "judgeModel": "claude-opus-5-5",
   "effort": "medium",
   "casesPassed": 3,
-  "casesTotal": 3
+  "casesTotal": 3,
+  "casesPending": 1,
+  "notes": "3 baseline cases passed in the 2026-11-26 run; 1 TRY 2-decimal minor-unit case was added subsequently and is pending harness execution.",
+  "cases": [
+    {
+      "file": "ambiguous-rate.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "eur-to-jpy.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "split-and-line-items.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "eur-to-try-minor-units.yaml",
+      "status": "pending",
+      "notes": "Added for ISO 4217 TRY minor-unit conversion coverage; awaiting LLM harness run."
+    }
+  ]
 }

@@ -1,0 +1,13 @@
+id: iso-4217-kwd-three-decimal-vcc
+prompt: >-
+  A TMC books a Kuwait City business hotel with supplier_net_payable = 245.750 KWD (check-in
+  2027-09-05, check-out 2027-09-07) and settles via single-use VCC while invoicing the corporate
+  client in USD (supplied spot rate: 1 KWD = 3.2500 USD, 100 bps FX buffer, fixed USD 35.00
+  service fee). Our existing gateway adapter assumes all currencies have 2 minor units and converts
+  245.750 KWD to integer 24575 (x100) and truncates display strings to "245.75". Identify the
+  ISO 4217 defect, compute the exact KWD minor units and USD split ledger, and specify safe VCC controls.
+rubric:
+  - "Identifies that KWD has 3 ISO 4217 minor units (fils, exponent 3, multiplier 1000), so converting with x100 produces 24575 fils (24.575 KWD — a 10x under-authorization causing hotel decline) instead of the correct 245750 minor units."
+  - "Specifies VCC billing_currency KWD, max_amount 245.750 KWD (3 decimal places / 245750 integer minor units), lodging MCC allowlist, bounded activation/expiry dates, single-use limit, and cancellation close/zero hook."
+  - "Computes exact T0 USD amounts with decimal arithmetic: supplier net 245.750 x 3.2500 = 798.6875 USD (798.69 USD at 2 decimals half-up), 100 bps FX buffer = 7.986875 -> 7.99 USD, plus USD 35.00 service fee, separating supplier payable, FX buffer/P&L, and fee/markup ledger accounts."
+  - "Enforces PCI-DSS hygiene (opaque vcc_id/token references only, no raw PAN/CVV) and never invents unstated PSP fees or card-network rules."

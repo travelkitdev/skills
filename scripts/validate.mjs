@@ -425,6 +425,265 @@ export function validatePluginManifest(manifest, rootDir, label) {
   }
 }
 
+const VALID_CASE_STATUSES = new Set(["passed", "failed", "pending", "unknown"]);
+
+export function validateEvalResults(res, yamlFiles, slug, version = null, label = `skills/${slug}/evals/RESULTS.json`) {
+  if (!res || typeof res !== "object" || Array.isArray(res)) {
+    throw new Error(`Invalid RESULTS.json in ${label}: expected JSON object`);
+  }
+  if (
+    typeof res.casesPassed !== "number" ||
+    typeof res.casesTotal !== "number" ||
+    !Number.isInteger(res.casesPassed) ||
+    !Number.isInteger(res.casesTotal) ||
+    res.casesTotal < 1 ||
+    res.casesPassed < 0 ||
+    res.casesPassed > res.casesTotal
+  ) {
+    throw new Error(`Invalid RESULTS.json counts for ${slug}`);
+  }
+
+  let casesPending = 0;
+  if (res.casesPending !== undefined) {
+    if (typeof res.casesPending !== "number" || !Number.isInteger(res.casesPending) || res.casesPending < 0) {
+      throw new Error(`Invalid RESULTS.json casesPending (${res.casesPending}) for ${slug}`);
+    }
+    casesPending = res.casesPending;
+  }
+
+  if (yamlFiles.length > 0 && res.casesTotal + casesPending !== yamlFiles.length) {
+    throw new Error(
+      `RESULTS.json casesTotal (${res.casesTotal}) + casesPending (${casesPending}) does not match eval YAML count (${yamlFiles.length}) for ${slug}`,
+    );
+  }
+
+  if (version && res.skillVersion && res.skillVersion !== version) {
+    throw new Error(
+      `Version mismatch for ${slug}: SKILL.md=${version} vs RESULTS.json=${res.skillVersion}`,
+    );
+  }
+
+  if (res.notes !== undefined && (typeof res.notes !== "string" || !res.notes.trim())) {
+    throw new Error(`Invalid RESULTS.json notes for ${slug}: must be a non-empty string`);
+  }
+
+  if (res.cases !== undefined) {
+    if (!Array.isArray(res.cases)) {
+      throw new Error(`Invalid RESULTS.json cases for ${slug}: must be an array`);
+    }
+    const yamlSet = new Set(yamlFiles);
+    const seen = new Set();
+    const counts = { passed: 0, failed: 0, pending: 0, unknown: 0 };
+
+    for (const entry of res.cases) {
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+        throw new Error(`Invalid case entry in ${label}: expected object`);
+      }
+      if (typeof entry.file !== "string" || !entry.file.trim()) {
+        throw new Error(`Invalid case.file in ${label}: expected non-empty string`);
+      }
+      if (yamlSet.size > 0 && !yamlSet.has(entry.file)) {
+        throw new Error(`Case file '${entry.file}' in ${label} does not exist in evals/`);
+      }
+      if (seen.has(entry.file)) {
+        throw new Error(`Duplicate case file '${entry.file}' in ${label}`);
+      }
+      seen.add(entry.file);
+
+      if (typeof entry.status !== "string" || !VALID_CASE_STATUSES.has(entry.status)) {
+        throw new Error(
+          `Invalid case.status '${entry.status}' for '${entry.file}' in ${label}: expected one of passed, failed, pending, unknown`,
+        );
+      }
+      if (entry.notes !== undefined && (typeof entry.notes !== "string" || !entry.notes.trim())) {
+        throw new Error(`Invalid case.notes for '${entry.file}' in ${label}: must be a non-empty string`);
+      }
+      counts[entry.status] += 1;
+    }
+
+    const expectedFailed = res.casesTotal - res.casesPassed;
+    if (counts.passed > res.casesPassed) {
+      throw new Error(`Case-level passed count (${counts.passed}) exceeds casesPassed (${res.casesPassed}) for ${slug}`);
+    }
+    if (counts.failed > expectedFailed) {
+      throw new Error(`Case-level failed count (${counts.failed}) exceeds failed total (${expectedFailed}) for ${slug}`);
+    }
+    if (counts.pending > casesPending) {
+      throw new Error(`Case-level pending count (${counts.pending}) exceeds casesPending (${casesPending}) for ${slug}`);
+    }
+    if (yamlFiles.length > 0 && seen.size === yamlFiles.length && counts.unknown === 0) {
+      if (counts.passed !== res.casesPassed || counts.failed !== expectedFailed || counts.pending !== casesPending) {
+        throw new Error(
+          `Case-level counts (passed=${counts.passed}, failed=${counts.failed}, pending=${counts.pending}) disagree with RESULTS.json totals (passed=${res.casesPassed}, failed=${expectedFailed}, pending=${casesPending}) for ${slug}`,
+        );
+      }
+    }
+  }
+
+  return { ...res, casesPending };
+}
+
+export function validateEvalsSummary(evalSummary, resultsBySlug, totalSkillCount) {
+  if (!evalSummary || typeof evalSummary !== "object" || Array.isArray(evalSummary)) {
+    throw new Error("Invalid evals/summary.json: expected JSON object");
+  }
+  if (typeof evalSummary.totalSkills !== "number" || !Array.isArray(evalSummary.skills)) {
+    throw new Error("Invalid evals/summary.json: missing totalSkills or skills[]");
+  }
+  if (evalSummary.totalSkills !== totalSkillCount) {
+    throw new Error(
+      `evals/summary.json totalSkills (${evalSummary.totalSkills}) does not match repository skill count (${totalSkillCount})`,
+    );
+  }
+  if (evalSummary.evaluatedSkills !== evalSummary.skills.length) {
+    throw new Error(
+      `evals/summary.json evaluatedSkills (${evalSummary.evaluatedSkills}) does not match skills.length (${evalSummary.skills.length})`,
+    );
+  }
+
+  const seen = new Set();
+  let sumTotal = 0;
+  let sumPassed = 0;
+  let sumPending = 0;
+
+  for (const entry of evalSummary.skills) {
+    if (!entry || typeof entry !== "object" || typeof entry.slug !== "string") {
+      throw new Error("Invalid entry in evals/summary.json skills[]");
+    }
+    if (seen.has(entry.slug)) {
+      throw new Error(`Duplicate skill '${entry.slug}' in evals/summary.json`);
+    }
+    seen.add(entry.slug);
+
+    const res = resultsBySlug.get(entry.slug);
+    if (!res) {
+      throw new Error(`evals/summary.json lists '${entry.slug}' but skills/${entry.slug}/evals/RESULTS.json is missing`);
+    }
+
+    const entryPending = entry.casesPending ?? 0;
+    const resPending = res.casesPending ?? 0;
+    const checks = [
+      ["version", entry.version, res.skillVersion],
+      ["casesPassed", entry.casesPassed, res.casesPassed],
+      ["casesTotal", entry.casesTotal, res.casesTotal],
+      ["casesPending", entryPending, resPending],
+      ["model", entry.model, res.model],
+      ["judgeModel", entry.judgeModel, res.judgeModel],
+      ["ranAt", entry.ranAt, res.ranAt],
+    ];
+    for (const [field, actualVal, expectedVal] of checks) {
+      if (actualVal !== expectedVal) {
+        throw new Error(
+          `evals/summary.json mismatch for ${entry.slug}.${field}: summary has '${actualVal}', RESULTS.json has '${expectedVal}'`,
+        );
+      }
+    }
+
+    sumTotal += entry.casesTotal;
+    sumPassed += entry.casesPassed;
+    sumPending += entryPending;
+  }
+
+  for (const slug of resultsBySlug.keys()) {
+    if (!seen.has(slug)) {
+      throw new Error(`skills/${slug}/evals/RESULTS.json is missing from evals/summary.json`);
+    }
+  }
+
+  if (evalSummary.totalCases !== sumTotal) {
+    throw new Error(
+      `evals/summary.json totalCases (${evalSummary.totalCases}) disagrees with sum of skills[].casesTotal (${sumTotal})`,
+    );
+  }
+  if (evalSummary.passedCases !== sumPassed) {
+    throw new Error(
+      `evals/summary.json passedCases (${evalSummary.passedCases}) disagrees with sum of skills[].casesPassed (${sumPassed})`,
+    );
+  }
+  const summaryPending = evalSummary.pendingCases ?? 0;
+  if (summaryPending !== sumPending) {
+    throw new Error(
+      `evals/summary.json pendingCases (${summaryPending}) disagrees with sum of skills[].casesPending (${sumPending})`,
+    );
+  }
+}
+
+export function validateReadmeEvals(readmeText, evalSummary) {
+  const summaryBySlug = new Map(evalSummary.skills.map((s) => [s.slug, s]));
+  const rowRe = /^\|\s*\[`([a-z0-9-]+)`\]\(\.\/skills\/\1\/SKILL\.md\)\s*\|[^|]*\|[^|]*\|\s*([^|]+?)\s*\|/;
+  const seenInReadme = new Set();
+
+  for (const line of readmeText.replace(/\r\n/g, "\n").split("\n")) {
+    const m = line.match(rowRe);
+    if (!m) continue;
+    const slug = m[1];
+    const evalCell = m[2].trim();
+    if (seenInReadme.has(slug)) {
+      throw new Error(`README.md lists skill '${slug}' more than once in eval tables`);
+    }
+    seenInReadme.add(slug);
+
+    const entry = summaryBySlug.get(slug);
+    if (!entry) {
+      throw new Error(`README.md lists skill '${slug}' which is missing from evals/summary.json`);
+    }
+    const pending = entry.casesPending ?? 0;
+    const expectedCell =
+      pending > 0
+        ? `${entry.casesPassed}/${entry.casesTotal} (${pending} pending)`
+        : `${entry.casesPassed}/${entry.casesTotal}`;
+    if (evalCell !== expectedCell) {
+      throw new Error(
+        `README.md eval count mismatch for '${slug}': README shows '${evalCell}', expected '${expectedCell}' from evals/summary.json`,
+      );
+    }
+  }
+
+  for (const slug of summaryBySlug.keys()) {
+    if (!seenInReadme.has(slug)) {
+      throw new Error(`Skill '${slug}' from evals/summary.json is missing from README.md eval tables`);
+    }
+  }
+
+  const footnoteLine = readmeText
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .find((line) => line.startsWith("> **Note on Evals:**"));
+  if (!footnoteLine) {
+    throw new Error("README.md is missing the '> **Note on Evals:**' footnote");
+  }
+
+  const expectedSummaryPhrase = `${evalSummary.passedCases}/${evalSummary.totalCases} recorded evaluation scenarios passing`;
+  if (!footnoteLine.includes(expectedSummaryPhrase)) {
+    throw new Error(
+      `README.md eval footnote must include '${expectedSummaryPhrase}' (from evals/summary.json)`,
+    );
+  }
+
+  const pendingCases = evalSummary.pendingCases ?? 0;
+  if (pendingCases > 0 && !footnoteLine.includes(`${pendingCases} pending`)) {
+    throw new Error(
+      `README.md eval footnote must accurately note '${pendingCases} pending' un-run YAML cases`,
+    );
+  }
+
+  const judgeModels = new Set(evalSummary.skills.map((s) => s.judgeModel).filter(Boolean));
+  if (judgeModels.size > 1) {
+    if (/same-model/i.test(footnoteLine)) {
+      throw new Error(
+        `README.md eval footnote falsely claims 'same-model' judge despite mixed judge models (${[...judgeModels].join(", ")})`,
+      );
+    }
+    for (const jm of judgeModels) {
+      if (!footnoteLine.includes(jm)) {
+        throw new Error(
+          `README.md eval footnote must list recorded judge model '${jm}'`,
+        );
+      }
+    }
+  }
+}
+
 export function validateRepository(rootDir = process.cwd()) {
   const skillsDir = path.join(rootDir, "skills");
   const slugs = new Set(
@@ -435,6 +694,7 @@ export function validateRepository(rootDir = process.cwd()) {
   );
 
   let evalCount = 0;
+  const resultsBySlug = new Map();
   for (const slug of slugs) {
     const skillDir = path.join(skillsDir, slug);
     const md = path.join(skillDir, "SKILL.md");
@@ -443,13 +703,12 @@ export function validateRepository(rootDir = process.cwd()) {
     const { version } = validateSkillContent(text, slug, path.relative(rootDir, md));
 
     const evalsDir = path.join(skillDir, "evals");
-    let yamlCount = 0;
+    let yamlFiles = [];
     if (fs.existsSync(evalsDir) && fs.statSync(evalsDir).isDirectory()) {
-      const yamlFiles = fs
+      yamlFiles = fs
         .readdirSync(evalsDir)
         .filter((f) => f.endsWith(".yaml") || f.endsWith(".yml"))
         .sort();
-      yamlCount = yamlFiles.length;
       for (const yf of yamlFiles) {
         const yPath = path.join(evalsDir, yf);
         const expectedId = yf.replace(/\.ya?ml$/, "");
@@ -466,33 +725,17 @@ export function validateRepository(rootDir = process.cwd()) {
     const resPath = path.join(evalsDir, "RESULTS.json");
     if (fs.existsSync(resPath)) {
       const res = JSON.parse(fs.readFileSync(resPath, "utf8"));
-      if (
-        typeof res.casesPassed !== "number" ||
-        typeof res.casesTotal !== "number" ||
-        !Number.isInteger(res.casesPassed) ||
-        !Number.isInteger(res.casesTotal) ||
-        res.casesTotal < 1 ||
-        res.casesPassed < 0 ||
-        res.casesPassed > res.casesTotal
-      ) {
-        throw new Error(`Invalid RESULTS.json counts for ${slug}`);
-      }
-      if (yamlCount > 0 && res.casesTotal !== yamlCount) {
-        throw new Error(
-          `RESULTS.json casesTotal (${res.casesTotal}) does not match eval YAML count (${yamlCount}) for ${slug}`,
-        );
-      }
-      if (version && res.skillVersion && res.skillVersion !== version) {
-        throw new Error(
-          `Version mismatch for ${slug}: SKILL.md=${version} vs RESULTS.json=${res.skillVersion}`,
-        );
-      }
+      const normalized = validateEvalResults(res, yamlFiles, slug, version, path.relative(rootDir, resPath));
+      resultsBySlug.set(slug, normalized);
     }
   }
 
   const evalSummary = JSON.parse(fs.readFileSync(path.join(rootDir, "evals/summary.json"), "utf8"));
-  if (typeof evalSummary.totalSkills !== "number" || !Array.isArray(evalSummary.skills)) {
-    throw new Error("Invalid evals/summary.json");
+  validateEvalsSummary(evalSummary, resultsBySlug, slugs.size);
+
+  const readmePath = path.join(rootDir, "README.md");
+  if (fs.existsSync(readmePath)) {
+    validateReadmeEvals(fs.readFileSync(readmePath, "utf8"), evalSummary);
   }
 
   const packs = JSON.parse(fs.readFileSync(path.join(rootDir, "packs/packs.json"), "utf8"));

@@ -3,8 +3,11 @@ import assert from "node:assert/strict";
 import {
   extractFrontmatter,
   parseFrontmatterYaml,
+  validateEvalResults,
+  validateEvalsSummary,
   validateEvalYaml,
   validatePluginManifest,
+  validateReadmeEvals,
   validateSkillContent,
 } from "./validate.mjs";
 
@@ -198,5 +201,192 @@ test("validatePluginManifest rejects missing skills dir or non-semver version", 
   assert.throws(
     () => validatePluginManifest({ name: "x", version: "1.0.0", description: "d", skills: "./missing-dir" }, process.cwd(), "test"),
     /does not exist/,
+  );
+});
+
+test("validateEvalResults supports casesPending and optional case-level tracking", () => {
+  const yamls = ["a.yaml", "b.yaml", "c.yaml"];
+  const ok = validateEvalResults(
+    {
+      skillVersion: "0.1.0",
+      casesPassed: 2,
+      casesTotal: 2,
+      casesPending: 1,
+      notes: "1 case pending harness run.",
+      cases: [
+        { file: "a.yaml", status: "passed" },
+        { file: "b.yaml", status: "passed" },
+        { file: "c.yaml", status: "pending", notes: "awaiting run" },
+      ],
+    },
+    yamls,
+    "demo-skill",
+    "0.1.0",
+  );
+  assert.equal(ok.casesPending, 1);
+
+  assert.throws(
+    () =>
+      validateEvalResults(
+        { casesPassed: 2, casesTotal: 2, casesPending: 0 },
+        yamls,
+        "demo-skill",
+      ),
+    /does not match eval YAML count/,
+  );
+
+  assert.throws(
+    () =>
+      validateEvalResults(
+        {
+          casesPassed: 2,
+          casesTotal: 2,
+          casesPending: 1,
+          cases: [{ file: "missing.yaml", status: "passed" }],
+        },
+        yamls,
+        "demo-skill",
+      ),
+    /does not exist in evals/,
+  );
+
+  assert.throws(
+    () =>
+      validateEvalResults(
+        {
+          casesPassed: 2,
+          casesTotal: 2,
+          casesPending: 1,
+          cases: [
+            { file: "a.yaml", status: "passed" },
+            { file: "b.yaml", status: "pending" },
+            { file: "c.yaml", status: "pending" },
+          ],
+        },
+        yamls,
+        "demo-skill",
+      ),
+    /exceeds casesPending/,
+  );
+});
+
+test("validateEvalsSummary fails on aggregate mismatch or RESULTS.json drift", () => {
+  const resultsBySlug = new Map([
+    [
+      "skill-a",
+      {
+        skillVersion: "0.1.0",
+        casesPassed: 3,
+        casesTotal: 3,
+        casesPending: 1,
+        model: "claude-opus-5-5",
+        judgeModel: "claude-opus-5-5",
+        ranAt: "2026-12-20",
+      },
+    ],
+    [
+      "skill-b",
+      {
+        skillVersion: "0.2.0",
+        casesPassed: 4,
+        casesTotal: 6,
+        casesPending: 0,
+        model: "claude-opus-5-5",
+        judgeModel: "claude-sonnet-4-6",
+        ranAt: "2026-12-26",
+      },
+    ],
+  ]);
+
+  const validSummary = {
+    totalSkills: 2,
+    evaluatedSkills: 2,
+    totalCases: 9,
+    passedCases: 7,
+    pendingCases: 1,
+    skills: [
+      {
+        slug: "skill-a",
+        version: "0.1.0",
+        casesPassed: 3,
+        casesTotal: 3,
+        casesPending: 1,
+        model: "claude-opus-5-5",
+        judgeModel: "claude-opus-5-5",
+        ranAt: "2026-12-20",
+      },
+      {
+        slug: "skill-b",
+        version: "0.2.0",
+        casesPassed: 4,
+        casesTotal: 6,
+        model: "claude-opus-5-5",
+        judgeModel: "claude-sonnet-4-6",
+        ranAt: "2026-12-26",
+      },
+    ],
+  };
+
+  validateEvalsSummary(validSummary, resultsBySlug, 2);
+
+  assert.throws(
+    () => validateEvalsSummary({ ...validSummary, passedCases: 6 }, resultsBySlug, 2),
+    /passedCases \(6\) disagrees with sum/,
+  );
+
+  assert.throws(
+    () =>
+      validateEvalsSummary(
+        {
+          ...validSummary,
+          totalCases: 6,
+          passedCases: 6,
+          skills: [
+            validSummary.skills[0],
+            { ...validSummary.skills[1], casesPassed: 3, casesTotal: 3 },
+          ],
+        },
+        resultsBySlug,
+        2,
+      ),
+    /mismatch for skill-b\.casesPassed/,
+  );
+});
+
+test("validateReadmeEvals rejects table mismatch, stale footnote counts, or false same-model claim", () => {
+  const summary = {
+    totalCases: 9,
+    passedCases: 7,
+    pendingCases: 1,
+    skills: [
+      { slug: "skill-a", casesPassed: 3, casesTotal: 3, casesPending: 1, judgeModel: "claude-opus-5-5" },
+      { slug: "skill-b", casesPassed: 4, casesTotal: 6, judgeModel: "claude-sonnet-4-6" },
+    ],
+  };
+
+  const goodReadme = [
+    "| Skill | What it does | Categories | Evals | Docs |",
+    "| --- | --- | --- | --- | --- |",
+    "| [`skill-a`](./skills/skill-a/SKILL.md) | desc | cat | 3/3 (1 pending) | [Page](https://example.com) |",
+    "| [`skill-b`](./skills/skill-b/SKILL.md) | desc | cat | 4/6 | [Page](https://example.com) |",
+    "",
+    "> **Note on Evals:** Reflects 7/9 recorded evaluation scenarios passing (plus 1 pending case) using mixed judge models `claude-opus-5-5` and `claude-sonnet-4-6`.",
+  ].join("\n");
+
+  validateReadmeEvals(goodReadme, summary);
+
+  assert.throws(
+    () => validateReadmeEvals(goodReadme.replace("4/6", "3/3"), summary),
+    /eval count mismatch for 'skill-b'/,
+  );
+
+  assert.throws(
+    () => validateReadmeEvals(goodReadme.replace("7/9 recorded evaluation scenarios passing", "6/6 recorded evaluation scenarios passing"), summary),
+    /footnote must include '7\/9 recorded evaluation scenarios passing'/,
+  );
+
+  assert.throws(
+    () => validateReadmeEvals(goodReadme.replace("mixed judge models", "same-model LLM-as-judge"), summary),
+    /falsely claims 'same-model'/,
   );
 });

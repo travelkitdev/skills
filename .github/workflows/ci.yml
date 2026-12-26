@@ -27,6 +27,7 @@ jobs:
       - name: Validate JSON files, skill frontmatter, evals, and plugin manifests
         run: |
           node --test scripts/validate.test.mjs
+          node scripts/sync-evals-summary.mjs --check
           node scripts/validate.mjs
 
       - name: Verify install.sh safety (syntax, traversal rejection, overwrite protection, atomic --all & --force)

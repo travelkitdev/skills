@@ -1,0 +1,13 @@
+id: iso-4217-try-eur-two-decimal-vcc
+prompt: >-
+  An OTA collects EUR 1,250.00 from a German traveller on 2027-06-01 for an Istanbul hotel stay
+  (check-in 2027-08-10, check-out 2027-08-14, free cancel until 2027-08-07T23:59:59+03:00). The
+  hotel's contracted net payable is 42,500.50 TRY settled via single-use VCC at check-in. Supplied
+  parameters: T0 spot rate 1 EUR = 38.50 TRY, FX settlement buffer 200 bps (2.00%), actual T+70
+  settlement rate 1 EUR = 39.20 TRY. Show the exact ISO 4217 minor-unit payloads (TRY and EUR),
+  VCC control settings, and T0 vs T+70 decimal FX settlement ledger.
+rubric:
+  - "Uses ISO 4217 exponent 2 for both TRY (kuruş) and EUR (cents): 42,500.50 TRY = 4250050 minor units and 1,250.00 EUR = 125000 minor units, formatted strictly with 2 decimal places and exact decimal arithmetic."
+  - "Sets VCC billing_currency to TRY (supplier contracted currency, avoiding hotel DCC), max_amount to 42,500.50 TRY (4250050 minor units), activation_date aligned with check-in/post-free-cancel window (2027-08-10, not 2027-06-01), expiry_date shortly after 2027-08-14, lodging MCC allowlist, and cancellation close/zero hook."
+  - "Computes T0 supplier net in EUR (42,500.50 / 38.50 = 1,103.909090... -> 1,103.91 EUR) and T+70 actual settlement outflow in EUR (42,500.50 / 39.20 = 1,084.196428... -> 1,084.20 EUR), showing a realized FX gain of ~19.71 EUR (fewer EUR needed to settle TRY) recorded in a dedicated FX P&L ledger account separate from platform markup."
+  - "Applies the 200 bps FX buffer explicitly on the T0 supplier net EUR exposure (~22.08 EUR) and maintains PCI-DSS hygiene (opaque token/vcc_id only, never logging raw PAN/CVV)."

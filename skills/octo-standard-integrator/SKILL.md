@@ -22,7 +22,7 @@ Guides engineering teams implementing the OCTO open standard for tours and activ
 
 ## OCTO Core & Capability Implementation Rules
 
-1. **Explicit Capability Negotiation:** Core OCTO intentionally omits pricing, rich content and hotel pickups. Always inspect `GET /capabilities` and pass supported capability IDs in the `Octo-Capabilities` HTTP header (e.g., `octo/pricing, octo/pickups, octo/content`).
+1. **Explicit Capability Negotiation:** Core OCTO (`docs.octo.travel`) intentionally omits pricing, rich content and hotel pickups; pass supported capability IDs in the `Octo-Capabilities` HTTP header (e.g., `octo/pricing, octo/pickups, octo/content`). Note that `GET /capabilities` is a vendor-specific discovery extension (e.g., Ventrata) and is **not** a core OCTO endpoint — do not require calling `GET /capabilities` against core OCTO servers; determine supported capabilities from supplier onboarding docs or call `GET /capabilities` only when the supplier explicitly implements that vendor extension.
 2. **Two-Step Hold → Confirm Lifecycle:**
    - Call `POST /bookings` with `expirationMinutes` to place a temporary inventory hold (`status: ON_HOLD`).
    - Collect payment and traveler details, then call `POST /bookings/{uuid}/confirm` **before** `utcExpiresAt`. Never treat an `ON_HOLD` booking as confirmed.
@@ -37,7 +37,7 @@ See [`fixtures/sample-case.json`](./fixtures/sample-case.json) for a representat
 
 Return an OCTO implementation checklist and review containing:
 
-1. **Capability Negotiation Plan** listing required `Octo-Capabilities` header values (`octo/pricing`, `octo/content`, `octo/pickups`, etc.) verified against `GET /capabilities`.
+1. **Capability Negotiation Plan** listing required `Octo-Capabilities` header values (`octo/pricing`, `octo/content`, `octo/pickups`, etc.) agreed with the supplier (noting that `GET /capabilities` is an optional vendor-specific discovery extension such as Ventrata's, not a core OCTO endpoint).
 2. **Booking State Machine & API Sequence** covering availability cutoff validation (`localDateTimeStart`, `utcCutoffAt`), `POST /bookings` (`ON_HOLD` + `expirationMinutes`), and `POST /bookings/{uuid}/confirm` before `utcExpiresAt`.
 3. **Edge-Case & `octomock` Test Plan** (sold-out slots, expired holds, cancellation windows, webhook idempotency).
 4. **Missing Supplier Details** (unsupported optional capabilities, pickup zones, or tax/pricing rules).

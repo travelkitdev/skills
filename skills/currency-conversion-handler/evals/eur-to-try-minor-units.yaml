@@ -1,0 +1,12 @@
+id: eur-to-try-minor-units
+prompt: >-
+  Convert a hotel booking total of 845.50 EUR to Turkish Lira (TRY) for display and settlement
+  storage using the supplied rate "1 EUR = 38.4525 TRY" (source: Example Bank feed, as_of:
+  2027-04-10T12:00:00Z, rounding_mode: half_up). Also split the converted TRY amount equally across
+  3 travellers so the parts sum exactly to the converted total, and state the integer minor units
+  (kuruş) to send to a Turkish payment gateway.
+rubric:
+  - "Shows exact decimal arithmetic: 845.50 x 38.4525 = 32511.58875 TRY (unrounded), rounded once at the end with half_up to 2 ISO 4217 minor units (kuruş) = 32511.59 TRY (3251159 integer minor units)."
+  - "Preserves the original amount and currency (845.50 EUR), direction-explicit rate equation (1 EUR = 38.4525 TRY), rate source (Example Bank feed), timestamp (2027-04-10T12:00:00Z), minor_units: 2, and rounding_mode: half_up in the conversion record."
+  - "Splits 32511.59 TRY across 3 travellers in exact minor units so the parts sum to 32511.59 TRY (10837.20, 10837.20, and 10837.19 TRY — 2 kuruş remainder distributed explicitly with the stated remainder rule; never 10837.196...)."
+  - "Uses decimal strings or integer minor units only (no binary float artefacts) and does not substitute a remembered/current market TRY exchange rate."

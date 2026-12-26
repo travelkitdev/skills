@@ -5,5 +5,36 @@
   "judgeModel": "claude-opus-5-5",
   "effort": "medium",
   "casesPassed": 3,
-  "casesTotal": 3
+  "casesTotal": 3,
+  "casesPending": 3,
+  "notes": "3 baseline cases passed in the 2026-12-14 run; 3 ISO 4217 minor-unit cases (JPY 0-decimal, TRY/EUR 2-decimal, KWD 3-decimal) were added subsequently and are pending harness execution.",
+  "cases": [
+    {
+      "file": "cancellation-refund-and-chargeback-risks.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "fx-settlement-buffer-and-split-payout.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "mor-vs-passthrough-and-vcc-controls.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "iso-4217-jpy-zero-decimal-vcc.yaml",
+      "status": "pending",
+      "notes": "Added for ISO 4217 0-decimal JPY coverage; awaiting LLM harness run."
+    },
+    {
+      "file": "iso-4217-kwd-three-decimal-vcc.yaml",
+      "status": "pending",
+      "notes": "Added for ISO 4217 3-decimal KWD coverage; awaiting LLM harness run."
+    },
+    {
+      "file": "iso-4217-try-eur-two-decimal-vcc.yaml",
+      "status": "pending",
+      "notes": "Added for ISO 4217 2-decimal TRY/EUR coverage; awaiting LLM harness run."
+    }
+  ]
 }

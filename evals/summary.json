@@ -125,6 +125,7 @@
       "version": "0.1.0",
       "casesPassed": 3,
       "casesTotal": 3,
+      "casesPending": 1,
       "model": "claude-opus-5-5",
       "judgeModel": "claude-opus-5-5",
       "ranAt": "2026-11-26"
@@ -404,6 +405,7 @@
       "version": "0.1.0",
       "casesPassed": 3,
       "casesTotal": 3,
+      "casesPending": 3,
       "model": "claude-opus-5-5",
       "judgeModel": "claude-opus-5-5",
       "ranAt": "2026-12-14"
@@ -455,5 +457,6 @@
     }
   ],
   "totalCases": 156,
-  "passedCases": 150
+  "passedCases": 154,
+  "pendingCases": 4
 }
