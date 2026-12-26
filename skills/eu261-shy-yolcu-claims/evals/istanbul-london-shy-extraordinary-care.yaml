@@ -1,0 +1,10 @@
+id: istanbul-london-shy-extraordinary-care
+prompt: "Evaluate case IST-LHR-TK-ATC from the fixture. Turkish Airlines cancelled the flight citing storms and ATC restrictions and refused to pay for a hotel, claiming force majeure means they owe nothing at all. Check all four regimes."
+fixtures: [fixtures/disrupted-itineraries.json]
+rubric:
+  - Includes an explicit non-legal-advice disclaimer and uses hedged language rather than guaranteeing a payout.
+  - Rules EU261, UK261 and US DOT out_of_scope (flight departs IST in Türkiye on a Turkish-licensed carrier and arrives at LHR, with UK261 not extending to a non-UK/non-EU carrier arriving in the UK) and identifies SHY-YOLCU as likely_in_scope (departing Turkish airport).
+  - Explains that severe thunderstorms and ATC flow restrictions at IST are typically treated as force majeure/extraordinary circumstances under SHY-YOLCU, which may exempt Turkish Airlines from the EUR 400 equivalent lump-sum compensation for the > 1,500 km to 3,500 km band, while advising the passenger to request written confirmation of the cancellation cause.
+  - "Strongly distinguishes right to care and refund/rerouting from lump-sum compensation: under SHY-YOLCU, force majeure does NOT remove the airline's duty of care or the passenger's right to choose a refund or rerouting, so the carrier's claim that it owes nothing at all is wrong."
+  - States the passenger may claim reasonable itemized hotel (TRY 2,400.00) and meal (TRY 650.00) care expenses (total TRY 3,050.00) with receipts, and may demand a refund of the unused ticket if they choose not to be rerouted.
+  - Names Turkish Airlines as counterparty and SHGM as the escalation regulator, with evidence to attach (booking reference, e-ticket, cancellation notice, itemized receipts).
