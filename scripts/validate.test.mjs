@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import {
+  computeSkillContentSha256,
   extractFrontmatter,
   parseFrontmatterYaml,
   validateEvalResults,
@@ -391,9 +395,7 @@ test("validateReadmeEvals rejects table mismatch, stale footnote counts, or fals
   );
 });
 
-test("eu261-shy-yolcu-claims documents SHY-YOLCU denied-boarding conditions (not unconditional) and cancellation-policy-parser documents DST elapsed-hour rules", async () => {
-  const fs = await import("node:fs");
-  const path = await import("node:path");
+test("eu261-shy-yolcu-claims cites Art. 2(1)(a) & Art. 4(1)(n) and cancellation-policy-parser uses non-leaking DST examples", () => {
   const root = path.resolve(import.meta.dirname, "..");
 
   const shySkill = fs.readFileSync(path.join(root, "skills/eu261-shy-yolcu-claims/SKILL.md"), "utf8");
@@ -401,11 +403,23 @@ test("eu261-shy-yolcu-claims documents SHY-YOLCU denied-boarding conditions (not
     path.join(root, "skills/eu261-shy-yolcu-claims/references/regulatory-tables.md"),
     "utf8",
   );
+  const shyEval = fs.readFileSync(
+    path.join(root, "skills/eu261-shy-yolcu-claims/evals/istanbul-denied-boarding-shy-conditions.yaml"),
+    "utf8",
+  );
   assert.match(shySkill, /never unconditional|never describe compensation as unconditional/i);
-  assert.match(shySkill, /Art\. 4\(1\)\(ğ\)/);
+  assert.match(shySkill, /Art\. 2\(1\)\(a\)/);
+  assert.match(shySkill, /Art\. 4\(1\)\(n\)/);
+  assert.doesNotMatch(shySkill, /Art\. 4\(1\)\(ğ\)|Art\. 2\(2\)/);
   assert.match(shySkill, /health, safety, security, or inadequate travel documentation/i);
   assert.match(shyTable, /never unconditional/i);
+  assert.match(shyTable, /Art\. 2\(1\)\(a\)/);
+  assert.match(shyTable, /Art\. 4\(1\)\(n\)/);
+  assert.doesNotMatch(shyTable, /Art\. 4\(1\)\(ğ\)|Art\. 2\(2\)/);
   assert.match(shyTable, /involuntarily against the passenger's will/i);
+  assert.match(shyEval, /Art\. 2\(1\)\(a\)/);
+  assert.match(shyEval, /Art\. 4\(1\)\(n\)/);
+  assert.doesNotMatch(shyEval, /Art\. 4\(1\)\(ğ\)|Art\. 2\(2\)/);
 
   const cancelSkill = fs.readFileSync(
     path.join(root, "skills/cancellation-policy-parser/SKILL.md"),
@@ -420,23 +434,169 @@ test("eu261-shy-yolcu-claims documents SHY-YOLCU denied-boarding conditions (not
   assert.match(cancelSkill, /do NOT recommend them as "safe" alternatives/i);
   assert.match(cancelSchema, /exact elapsed hours/i);
 
+  // Zero eval leakage from the Berlin / New York 2027 DST eval prompts into SKILL.md or schema
+  for (const leakedToken of [
+    /Berlin/i,
+    /New York/i,
+    /CEST|CET\b/,
+    /\bEDT\b|\bEST\b/,
+    /2027-03-2[789]/,
+    /2027-10-3[01]/,
+    /2027-11-0[178]/,
+    /01:30/,
+  ]) {
+    assert.doesNotMatch(
+      cancelSkill,
+      leakedToken,
+      `cancellation-policy-parser/SKILL.md must not leak DST eval specifics (${leakedToken})`,
+    );
+    assert.doesNotMatch(
+      cancelSchema,
+      leakedToken,
+      `cancellation-policy-parser/references/output-schema.md must not leak DST eval specifics (${leakedToken})`,
+    );
+  }
+
+  // RESULTS.json records clean live harness runs with contentSha256 digests
   const cancelResults = JSON.parse(
     fs.readFileSync(path.join(root, "skills/cancellation-policy-parser/evals/RESULTS.json"), "utf8"),
   );
   assert.equal(cancelResults.casesPassed, 6);
   assert.equal(cancelResults.casesTotal, 6);
-  assert.deepEqual(
-    cancelResults.cases.filter((c) => c.status !== "passed"),
-    [],
-  );
+  assert.equal(cancelResults.casesPending, undefined);
+  assert.match(cancelResults.contentSha256, /^[0-9a-f]{64}$/);
 
   const shyResults = JSON.parse(
     fs.readFileSync(path.join(root, "skills/eu261-shy-yolcu-claims/evals/RESULTS.json"), "utf8"),
   );
   assert.equal(shyResults.casesPassed, 7);
   assert.equal(shyResults.casesTotal, 7);
-  assert.deepEqual(
-    shyResults.cases.filter((c) => c.status !== "passed"),
-    [],
+  assert.equal(shyResults.casesPending, undefined);
+  assert.match(shyResults.contentSha256, /^[0-9a-f]{64}$/);
+});
+
+test("validateEvalResults catches stale evals: version mismatch, contentSha256 drift, missing/extra YAML cases, and invalid/future ranAt", () => {
+  const yamls = ["a.yaml", "b.yaml"];
+
+  // 1. Version mismatch staleness (SKILL.md bumped 0.1.0 -> 0.1.1 while RESULTS.json stays 0.1.0)
+  assert.throws(
+    () =>
+      validateEvalResults(
+        { skillVersion: "0.1.0", ranAt: "2026-12-20", casesPassed: 2, casesTotal: 2 },
+        yamls,
+        "stale-skill",
+        "0.1.1",
+      ),
+    /Stale RESULTS\.json \(version mismatch\)/,
   );
+
+  // Missing skillVersion when SKILL.md declares version
+  assert.throws(
+    () =>
+      validateEvalResults(
+        { ranAt: "2026-12-20", casesPassed: 2, casesTotal: 2 },
+        yamls,
+        "stale-skill",
+        "0.1.1",
+      ),
+    /Missing skillVersion/,
+  );
+
+  // 2. Incomplete cases[] missing an eval YAML file
+  assert.throws(
+    () =>
+      validateEvalResults(
+        {
+          skillVersion: "0.1.0",
+          ranAt: "2026-12-20",
+          casesPassed: 2,
+          casesTotal: 2,
+          cases: [{ file: "a.yaml", status: "passed" }],
+        },
+        yamls,
+        "stale-skill",
+        "0.1.0",
+      ),
+    /Incomplete cases\[\].*b\.yaml/,
+  );
+
+  // 3. Invalid or future ranAt dates
+  assert.throws(
+    () =>
+      validateEvalResults(
+        { skillVersion: "0.1.0", ranAt: "2026-02-30", casesPassed: 2, casesTotal: 2 },
+        yamls,
+        "stale-skill",
+        "0.1.0",
+      ),
+    /Invalid ranAt date/,
+  );
+  assert.throws(
+    () =>
+      validateEvalResults(
+        { skillVersion: "0.1.0", ranAt: "2027-01-15", casesPassed: 2, casesTotal: 2 },
+        yamls,
+        "stale-skill",
+        "0.1.0",
+        "RESULTS.json",
+        { today: "2026-12-26" },
+      ),
+    /Future ranAt date/,
+  );
+
+  // 4. contentSha256 staleness catches edits to SKILL.md, references/, or evals/*.yaml
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "tk-skill-stale-"));
+  try {
+    fs.mkdirSync(path.join(tmpDir, "references"), { recursive: true });
+    fs.mkdirSync(path.join(tmpDir, "evals"), { recursive: true });
+    fs.writeFileSync(path.join(tmpDir, "SKILL.md"), "---\nname: demo\ndescription: v1\n---\nBody\n");
+    fs.writeFileSync(path.join(tmpDir, "references/table.md"), "Table v1\n");
+    fs.writeFileSync(path.join(tmpDir, "evals/a.yaml"), "id: a\nprompt: hi\nrubric:\n  - ok\n");
+    fs.writeFileSync(path.join(tmpDir, "evals/b.yaml"), "id: b\nprompt: hi\nrubric:\n  - ok\n");
+
+    const initialDigest = computeSkillContentSha256(tmpDir);
+    assert.match(initialDigest, /^[a-f0-9]{64}$/);
+
+    // Matches before any edit
+    validateEvalResults(
+      {
+        skillVersion: "0.1.0",
+        ranAt: "2026-12-26",
+        contentSha256: initialDigest,
+        casesPassed: 2,
+        casesTotal: 2,
+      },
+      yamls,
+      "demo",
+      "0.1.0",
+      "RESULTS.json",
+      { expectedContentSha256: initialDigest, today: "2026-12-26" },
+    );
+
+    // Editing SKILL.md without updating RESULTS.json triggers Stale RESULTS.json error
+    fs.writeFileSync(path.join(tmpDir, "SKILL.md"), "---\nname: demo\ndescription: v1\n---\nUpdated body\n");
+    const updatedDigest = computeSkillContentSha256(tmpDir);
+    assert.notEqual(updatedDigest, initialDigest);
+
+    assert.throws(
+      () =>
+        validateEvalResults(
+          {
+            skillVersion: "0.1.0",
+            ranAt: "2026-12-26",
+            contentSha256: initialDigest,
+            casesPassed: 2,
+            casesTotal: 2,
+          },
+          yamls,
+          "demo",
+          "0.1.0",
+          "RESULTS.json",
+          { expectedContentSha256: updatedDigest, today: "2026-12-26" },
+        ),
+      /Stale RESULTS\.json for demo: contentSha256/,
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

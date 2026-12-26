@@ -6,7 +6,8 @@
   "effort": "medium",
   "casesPassed": 6,
   "casesTotal": 6,
-  "notes": "All 6 recorded evaluation cases passed (33/33 criteria) in the 2026-12-26 live LLM harness run after adding explicit elapsed-UTC-hour DST transition rules to SKILL.md and references/output-schema.md.",
+  "contentSha256": "8a8597ab72b627afa910d98070ed84a99ce54a42c9c87fed974a99cea072b226",
+  "notes": "All 6 recorded evaluation cases passed (33/33 criteria) in the 2026-12-26 clean live LLM harness run using general DST elapsed-hour rules and unrelated London/Sydney 2028 synthetic examples (zero eval leakage).",
   "cases": [
     {
       "file": "clear-48h.yaml",

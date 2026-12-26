@@ -6,7 +6,8 @@
   "effort": "medium",
   "casesPassed": 7,
   "casesTotal": 7,
-  "notes": "All 7 recorded evaluation cases passed (38/38 criteria) in the 2026-12-26 live LLM harness run, including SHY-YOLCU Art. 2(2)/4(1)(ğ)/5/8 conditional denied-boarding coverage.",
+  "contentSha256": "f12ed28b5e5dc94dfb938fc75ed66efa4cb2e8bd287a7d44a435c8d06582afaf",
+  "notes": "All 7 recorded evaluation cases passed (38/38 criteria) in the 2026-12-26 live LLM harness run with verified SHY-YOLCU Art. 2(1)(a), Art. 4(1)(n), Art. 5 & Art. 8 conditional denied-boarding citations.",
   "cases": [
     {
       "file": "istanbul-antalya-domestic-shy.yaml",

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -426,8 +427,81 @@ export function validatePluginManifest(manifest, rootDir, label) {
 }
 
 const VALID_CASE_STATUSES = new Set(["passed", "failed", "pending", "unknown"]);
+const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const SHA256_HEX_RE = /^[a-f0-9]{64}$/;
 
-export function validateEvalResults(res, yamlFiles, slug, version = null, label = `skills/${slug}/evals/RESULTS.json`) {
+function isValidIsoCalendarDate(dateStr) {
+  const m = ISO_DATE_RE.exec(dateStr);
+  if (!m) return false;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  return (
+    dt.getUTCFullYear() === year &&
+    dt.getUTCMonth() === month - 1 &&
+    dt.getUTCDate() === day
+  );
+}
+
+function collectFilesRecursive(dir, baseDir, out) {
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      collectFilesRecursive(full, baseDir, out);
+    } else if (entry.isFile()) {
+      out.push(path.relative(baseDir, full).split(path.sep).join("/"));
+    }
+  }
+}
+
+/**
+ * Compute a deterministic SHA-256 hex digest over a skill's executable prompt,
+ * references, fixtures, and eval YAML files (excluding evals/RESULTS.json) so
+ * stale eval results are detected whenever instructions or rubrics change.
+ */
+export function computeSkillContentSha256(skillDir) {
+  const relPaths = [];
+  const skillMd = path.join(skillDir, "SKILL.md");
+  if (fs.existsSync(skillMd) && fs.statSync(skillMd).isFile()) {
+    relPaths.push("SKILL.md");
+  }
+  collectFilesRecursive(path.join(skillDir, "references"), skillDir, relPaths);
+  collectFilesRecursive(path.join(skillDir, "fixtures"), skillDir, relPaths);
+
+  const evalsDir = path.join(skillDir, "evals");
+  if (fs.existsSync(evalsDir) && fs.statSync(evalsDir).isDirectory()) {
+    for (const entry of fs.readdirSync(evalsDir, { withFileTypes: true })) {
+      if (entry.isFile() && (entry.name.endsWith(".yaml") || entry.name.endsWith(".yml"))) {
+        relPaths.push(`evals/${entry.name}`);
+      }
+    }
+  }
+
+  relPaths.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+
+  const hash = createHash("sha256");
+  for (const rel of relPaths) {
+    const full = path.join(skillDir, ...rel.split("/"));
+    const content = fs.readFileSync(full, "utf8").replace(/\r\n/g, "\n");
+    hash.update(rel, "utf8");
+    hash.update("\0", "utf8");
+    hash.update(content, "utf8");
+    hash.update("\0", "utf8");
+  }
+  return hash.digest("hex");
+}
+
+export function validateEvalResults(
+  res,
+  yamlFiles,
+  slug,
+  version = null,
+  label = `skills/${slug}/evals/RESULTS.json`,
+  options = {},
+) {
   if (!res || typeof res !== "object" || Array.isArray(res)) {
     throw new Error(`Invalid RESULTS.json in ${label}: expected JSON object`);
   }
@@ -457,10 +531,47 @@ export function validateEvalResults(res, yamlFiles, slug, version = null, label 
     );
   }
 
-  if (version && res.skillVersion && res.skillVersion !== version) {
-    throw new Error(
-      `Version mismatch for ${slug}: SKILL.md=${version} vs RESULTS.json=${res.skillVersion}`,
-    );
+  if (version) {
+    if (typeof res.skillVersion !== "string" || !res.skillVersion.trim()) {
+      throw new Error(
+        `Missing skillVersion in ${label}: SKILL.md declares version '${version}'`,
+      );
+    }
+    if (res.skillVersion !== version) {
+      throw new Error(
+        `Stale RESULTS.json (version mismatch) for ${slug}: SKILL.md=${version} vs RESULTS.json=${res.skillVersion}`,
+      );
+    }
+  }
+
+  if (options.requireRanAt && (typeof res.ranAt !== "string" || !res.ranAt.trim())) {
+    throw new Error(`Missing ranAt date in ${label}`);
+  }
+  if (res.ranAt !== undefined) {
+    if (typeof res.ranAt !== "string" || !isValidIsoCalendarDate(res.ranAt.trim())) {
+      throw new Error(`Invalid ranAt date '${res.ranAt}' in ${label}: expected valid YYYY-MM-DD`);
+    }
+    const maxDate =
+      options.today ??
+      new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+    if (res.ranAt.trim() > maxDate) {
+      throw new Error(
+        `Future ranAt date '${res.ranAt}' in ${label} exceeds current date (${maxDate})`,
+      );
+    }
+  }
+
+  if (res.contentSha256 !== undefined) {
+    if (typeof res.contentSha256 !== "string" || !SHA256_HEX_RE.test(res.contentSha256)) {
+      throw new Error(
+        `Invalid contentSha256 '${res.contentSha256}' in ${label}: expected 64-character lowercase hex SHA-256`,
+      );
+    }
+    if (options.expectedContentSha256 && res.contentSha256 !== options.expectedContentSha256) {
+      throw new Error(
+        `Stale RESULTS.json for ${slug}: contentSha256 (${res.contentSha256}) does not match current skill/eval content digest (${options.expectedContentSha256}). Re-run evals and update RESULTS.json.`,
+      );
+    }
   }
 
   if (res.notes !== undefined && (typeof res.notes !== "string" || !res.notes.trim())) {
@@ -499,6 +610,13 @@ export function validateEvalResults(res, yamlFiles, slug, version = null, label 
         throw new Error(`Invalid case.notes for '${entry.file}' in ${label}: must be a non-empty string`);
       }
       counts[entry.status] += 1;
+    }
+
+    if (yamlFiles.length > 0 && seen.size !== yamlFiles.length) {
+      const missing = yamlFiles.filter((f) => !seen.has(f));
+      throw new Error(
+        `Incomplete cases[] in ${label}: missing eval YAML file(s): ${missing.join(", ")}`,
+      );
     }
 
     const expectedFailed = res.casesTotal - res.casesPassed;
@@ -725,7 +843,15 @@ export function validateRepository(rootDir = process.cwd()) {
     const resPath = path.join(evalsDir, "RESULTS.json");
     if (fs.existsSync(resPath)) {
       const res = JSON.parse(fs.readFileSync(resPath, "utf8"));
-      const normalized = validateEvalResults(res, yamlFiles, slug, version, path.relative(rootDir, resPath));
+      const expectedContentSha256 = computeSkillContentSha256(skillDir);
+      const normalized = validateEvalResults(
+        res,
+        yamlFiles,
+        slug,
+        version,
+        path.relative(rootDir, resPath),
+        { expectedContentSha256, requireRanAt: true },
+      );
       resultsBySlug.set(slug, normalized);
     }
   }
