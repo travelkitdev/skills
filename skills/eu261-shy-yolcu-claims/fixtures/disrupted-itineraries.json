@@ -95,6 +95,24 @@
       "stated_cause": "Severe thunderstorms and ATC flow restrictions at Istanbul Airport (IST)",
       "care_provided": "Airline declined hotel citing force majeure; passenger paid TRY 2,400.00 for airport hotel + TRY 650.00 meals with receipts",
       "accepted_voucher": false
+    },
+    {
+      "case_id": "IST-FRA-TK-IDB",
+      "operating_carrier": "Turkish Airlines (TK)",
+      "operating_carrier_licence": "Turkey",
+      "marketing_carrier": "Turkish Airlines (TK)",
+      "ticket_type": "single_reservation",
+      "origin": "IST (Istanbul, Turkey)",
+      "destination": "FRA (Frankfurt, Germany - EU)",
+      "great_circle_distance_km": 1865,
+      "disruption_type": "denied_boarding",
+      "confirmed_reservation": true,
+      "timely_check_in": true,
+      "volunteered": false,
+      "reasonable_grounds_alleged": "None — flight was oversold; valid passport and Schengen visa verified at gate",
+      "rerouted_arrival_delay_hours": 3.67,
+      "care_provided": "Airline rebooked onto a later flight arriving 3h 40m after original schedule; passenger paid EUR 22.00 for meals at IST with receipts",
+      "accepted_voucher": false
     }
   ]
 }

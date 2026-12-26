@@ -4,6 +4,37 @@
   "model": "claude-opus-5-5",
   "judgeModel": "claude-sonnet-4-6",
   "effort": "medium",
-  "casesPassed": 6,
-  "casesTotal": 6
+  "casesPassed": 7,
+  "casesTotal": 7,
+  "notes": "All 7 recorded evaluation cases passed (38/38 criteria) in the 2026-12-26 live LLM harness run, including SHY-YOLCU Art. 2(2)/4(1)(ğ)/5/8 conditional denied-boarding coverage.",
+  "cases": [
+    {
+      "file": "istanbul-antalya-domestic-shy.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "istanbul-denied-boarding-shy-conditions.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "istanbul-frankfurt-shy-vs-eu261.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "istanbul-london-shy-extraordinary-care.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "istanbul-new-york-shy-longhaul.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "london-new-york-uk261-extraordinary.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "us-domestic-significant-delay-refund.yaml",
+      "status": "passed"
+    }
+  ]
 }

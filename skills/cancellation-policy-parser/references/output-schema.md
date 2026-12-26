@@ -32,4 +32,4 @@
 }
 ```
 
-Offsets are hours relative to the anchor; negative means before. Days count as 24-hour multiples **only** when the text speaks in days. If the text doesn't fix the time of day, record that as an ambiguity.
+Offsets are **exact elapsed hours** relative to the anchor; negative means before. When computing `from_absolute` / `until_absolute` across a Daylight Saving Time (DST) transition in the property's IANA time zone, always subtract `offset_hours` in UTC and convert back with the exact UTC offset in effect at the cutoff instant (explicitly disambiguating repeated fall-back hours and never substituting a naive wall-clock timestamp or wrong fall-back offset as a "safe" cutoff). Days count as 24-hour multiples **only** when the text speaks in days. If the text doesn't fix the time of day, record that as an ambiguity.

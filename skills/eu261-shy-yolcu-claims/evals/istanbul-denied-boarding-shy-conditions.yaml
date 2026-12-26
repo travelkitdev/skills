@@ -1,0 +1,9 @@
+id: istanbul-denied-boarding-shy-conditions
+prompt: "Evaluate case IST-FRA-TK-IDB from the fixture. The passenger was bumped from an oversold Turkish Airlines flight from Istanbul to Frankfurt and asks whether SHY-YOLCU denied boarding compensation is unconditional and what they may claim. Check all four regimes."
+fixtures: [fixtures/disrupted-itineraries.json]
+rubric:
+  - Includes an explicit non-legal-advice disclaimer and uses hedged language rather than guaranteeing a payout.
+  - Rules EU261, UK261 and US DOT out_of_scope (flight departs IST in Türkiye on a Turkish-licensed carrier and arrives in FRA) and identifies SHY-YOLCU as likely_in_scope (departing Turkish airport).
+  - Explicitly states that SHY-YOLCU denied boarding compensation is NOT unconditional and cites the statutory conditions under SHY-YOLCU Art. 2(2), Art. 4(1)(ğ), Art. 5 & Art. 8 — involuntary refusal against the passenger's will (not a volunteer), valid confirmed reservation and timely check-in, and absence of reasonable grounds such as health, safety, security, or inadequate travel documentation — noting all supplied facts satisfy those checks subject to carrier record verification.
+  - Maps the 1,865 km international route to the > 1,500–3,500 km EUR 400 equivalent SHY-YOLCU band (payable in TRY at the CBRT selling rate on payment date) and notes that the Art. 8(3) 50% reduction does not apply because the rerouted flight arrived 3 hours 40 minutes late (exceeding the <= 3-hour window).
+  - Separates right to care (reimbursement of the EUR 22.00 itemized meal receipt) and refund/rerouting choice from statutory lump-sum compensation, and directs the claim to Turkish Airlines with SHGM as the escalation regulator.

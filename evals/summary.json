@@ -69,7 +69,7 @@
     {
       "slug": "cancellation-policy-parser",
       "version": "0.1.0",
-      "casesPassed": 4,
+      "casesPassed": 6,
       "casesTotal": 6,
       "model": "claude-opus-5-5",
       "judgeModel": "claude-sonnet-4-6",
@@ -142,8 +142,8 @@
     {
       "slug": "eu261-shy-yolcu-claims",
       "version": "0.1.1",
-      "casesPassed": 6,
-      "casesTotal": 6,
+      "casesPassed": 7,
+      "casesTotal": 7,
       "model": "claude-opus-5-5",
       "judgeModel": "claude-sonnet-4-6",
       "ranAt": "2026-12-26"
@@ -456,7 +456,7 @@
       "ranAt": "2026-12-15"
     }
   ],
-  "totalCases": 156,
-  "passedCases": 154,
+  "totalCases": 157,
+  "passedCases": 157,
   "pendingCases": 4
 }

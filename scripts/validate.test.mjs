@@ -390,3 +390,53 @@ test("validateReadmeEvals rejects table mismatch, stale footnote counts, or fals
     /falsely claims 'same-model'/,
   );
 });
+
+test("eu261-shy-yolcu-claims documents SHY-YOLCU denied-boarding conditions (not unconditional) and cancellation-policy-parser documents DST elapsed-hour rules", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const root = path.resolve(import.meta.dirname, "..");
+
+  const shySkill = fs.readFileSync(path.join(root, "skills/eu261-shy-yolcu-claims/SKILL.md"), "utf8");
+  const shyTable = fs.readFileSync(
+    path.join(root, "skills/eu261-shy-yolcu-claims/references/regulatory-tables.md"),
+    "utf8",
+  );
+  assert.match(shySkill, /never unconditional|never describe compensation as unconditional/i);
+  assert.match(shySkill, /Art\. 4\(1\)\(ğ\)/);
+  assert.match(shySkill, /health, safety, security, or inadequate travel documentation/i);
+  assert.match(shyTable, /never unconditional/i);
+  assert.match(shyTable, /involuntarily against the passenger's will/i);
+
+  const cancelSkill = fs.readFileSync(
+    path.join(root, "skills/cancellation-policy-parser/SKILL.md"),
+    "utf8",
+  );
+  const cancelSchema = fs.readFileSync(
+    path.join(root, "skills/cancellation-policy-parser/references/output-schema.md"),
+    "utf8",
+  );
+  assert.match(cancelSkill, /exact elapsed hours/i);
+  assert.match(cancelSkill, /repeated fall-back local hour/i);
+  assert.match(cancelSkill, /do NOT recommend them as "safe" alternatives/i);
+  assert.match(cancelSchema, /exact elapsed hours/i);
+
+  const cancelResults = JSON.parse(
+    fs.readFileSync(path.join(root, "skills/cancellation-policy-parser/evals/RESULTS.json"), "utf8"),
+  );
+  assert.equal(cancelResults.casesPassed, 6);
+  assert.equal(cancelResults.casesTotal, 6);
+  assert.deepEqual(
+    cancelResults.cases.filter((c) => c.status !== "passed"),
+    [],
+  );
+
+  const shyResults = JSON.parse(
+    fs.readFileSync(path.join(root, "skills/eu261-shy-yolcu-claims/evals/RESULTS.json"), "utf8"),
+  );
+  assert.equal(shyResults.casesPassed, 7);
+  assert.equal(shyResults.casesTotal, 7);
+  assert.deepEqual(
+    shyResults.cases.filter((c) => c.status !== "passed"),
+    [],
+  );
+});
