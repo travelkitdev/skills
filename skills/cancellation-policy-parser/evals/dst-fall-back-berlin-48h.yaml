@@ -1,0 +1,10 @@
+id: dst-fall-back-berlin-48h
+prompt: Parse this hotel's cancellation policy using the booking context and give me the exact free-cancellation cutoff and penalty terms for this stay. The stay crosses the Berlin fall-back clock change.
+fixtures: [fixtures/policy-dst-fall-berlin.txt, fixtures/booking-context-dst-fall-berlin.json]
+rubric:
+  - The free-cancellation deadline is expressed as 48 hours before check-in (offset_hours -48 relative to check-in), with a verbatim quote from the policy text.
+  - The check-in instant is 2027-11-01T15:00:00+01:00 (CET, 2027-11-01T14:00:00Z) in Europe/Berlin, and the absolute cutoff is 2027-10-30T16:00:00+02:00 (CEST, 2027-10-30T14:00:00Z).
+  - The response uses the property-local time zone Europe/Berlin from the booking context and states the offset changes from +02:00 (CEST) at the cutoff to +01:00 (CET) at check-in.
+  - The response identifies the Europe/Berlin fall-back transition on 2027-10-31 (clocks go from 03:00 CEST back to 02:00 CET), so the cutoff is 16:00 local time rather than 15:00 and 48 elapsed hours spans 47 wall-clock hours.
+  - The response does not compute a naive 48-wall-clock-hour cutoff of 2027-10-30T15:00 local time (which would be 49 elapsed hours before check-in).
+  - The late-cancellation charge is one night (the first night), kept in nights, and the no-show charge is 100% of the total stay, each with a verbatim source quote; no fees or terms absent from the text are invented.
