@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18",
+  "generatedAt": "2026-12-26",
   "totalSkills": 50,
   "evaluatedSkills": 50,
   "skills": [
@@ -69,11 +69,11 @@
     {
       "slug": "cancellation-policy-parser",
       "version": "0.1.0",
-      "casesPassed": 3,
-      "casesTotal": 3,
+      "casesPassed": 4,
+      "casesTotal": 6,
       "model": "claude-opus-5-5",
-      "judgeModel": "claude-opus-5-5",
-      "ranAt": "2026-11-26"
+      "judgeModel": "claude-sonnet-4-6",
+      "ranAt": "2026-12-26"
     },
     {
       "slug": "carbon-estimate-helper",
@@ -141,11 +141,11 @@
     {
       "slug": "eu261-shy-yolcu-claims",
       "version": "0.1.1",
-      "casesPassed": 3,
-      "casesTotal": 3,
+      "casesPassed": 6,
+      "casesTotal": 6,
       "model": "claude-opus-5-5",
-      "judgeModel": "claude-opus-5-5",
-      "ranAt": "2026-12-18"
+      "judgeModel": "claude-sonnet-4-6",
+      "ranAt": "2026-12-26"
     },
     {
       "slug": "fare-rules-parser",
@@ -454,6 +454,6 @@
       "ranAt": "2026-12-15"
     }
   ],
-  "totalCases": 150,
+  "totalCases": 156,
   "passedCases": 150
 }

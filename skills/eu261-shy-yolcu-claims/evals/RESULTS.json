@@ -1,9 +1,9 @@
 {
   "skillVersion": "0.1.1",
-  "ranAt": "2026-12-18",
+  "ranAt": "2026-12-26",
   "model": "claude-opus-5-5",
-  "judgeModel": "claude-opus-5-5",
+  "judgeModel": "claude-sonnet-4-6",
   "effort": "medium",
-  "casesPassed": 3,
-  "casesTotal": 3
+  "casesPassed": 6,
+  "casesTotal": 6
 }

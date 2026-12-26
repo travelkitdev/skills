@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   extractFrontmatter,
   parseFrontmatterYaml,
+  validateEvalYaml,
+  validatePluginManifest,
   validateSkillContent,
 } from "./validate.mjs";
 
@@ -165,5 +167,36 @@ test("parses quoted scalars with escapes, colons, hashes, and rejects duplicate 
   assert.throws(
     () => parseFrontmatterYaml("name: foo-bar\nname: foo\ndescription: dup"),
     /Duplicate YAML key 'name'/,
+  );
+});
+
+test("validateEvalYaml rejects missing rubric, mismatched id, or missing fixture", () => {
+  assert.throws(
+    () => validateEvalYaml("id: wrong-id\nprompt: hello\nrubric:\n  - check", "right-id", process.cwd()),
+    /Invalid eval id/,
+  );
+  assert.throws(
+    () => validateEvalYaml("id: ok-id\nprompt: hello\n", "ok-id", process.cwd()),
+    /Missing non-empty rubric/,
+  );
+  assert.throws(
+    () =>
+      validateEvalYaml(
+        "id: ok-id\nprompt: hello\nfixtures: [fixtures/nonexistent.txt]\nrubric:\n  - check",
+        "ok-id",
+        process.cwd(),
+      ),
+    /does not exist/,
+  );
+});
+
+test("validatePluginManifest rejects missing skills dir or non-semver version", () => {
+  assert.throws(
+    () => validatePluginManifest({ name: "x", version: "bad", description: "d", skills: "./skills" }, process.cwd(), "test"),
+    /not semver/,
+  );
+  assert.throws(
+    () => validatePluginManifest({ name: "x", version: "1.0.0", description: "d", skills: "./missing-dir" }, process.cwd(), "test"),
+    /does not exist/,
   );
 });
