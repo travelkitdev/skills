@@ -1,9 +1,25 @@
 {
   "skillVersion": "0.2.0",
-  "ranAt": "2026-12-15",
+  "ranAt": "2026-12-27",
   "model": "claude-opus-5-5",
-  "judgeModel": "claude-opus-5-5",
+  "judgeModel": "claude-sonnet-4-6",
   "effort": "medium",
   "casesPassed": 3,
-  "casesTotal": 3
+  "casesTotal": 3,
+  "contentSha256": "fcd018f9001fa54aa4dd6072278b8d2155a11caebd1496a358312101b208dff9",
+  "notes": "All 3 recorded evaluation cases passed (14/14 criteria) in the 2026-12-27 live LLM harness run.",
+  "cases": [
+    {
+      "file": "date-line.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "dst-deadline.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "stay-total.yaml",
+      "status": "passed"
+    }
+  ]
 }

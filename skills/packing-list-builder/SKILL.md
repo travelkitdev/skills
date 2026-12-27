@@ -29,13 +29,13 @@ Give the traveller a checklist that fits their trip and their bags: nothing impo
 3. **Quantities** with [quantity rules](references/quantity-rules.md): clothing for the days until the next laundry plus a spare, never one per day for long trips with laundry; show the reasoning.
 4. **Build the list** in the [list template](references/list-template.md) order: documents and money, medicines and health, electronics, clothing by layer, footwear, toiletries, activity gear, children's items, comfort items. Mark each item `cabin` or `checked`; anything essential (documents, medicines, valuables, spare batteries) goes in the cabin.
 5. **Fit the allowance**: compare the list with the supplied allowance (size and weight). If no allowance is given, say it must be checked on the booking or the carrier's page, and do not assume one.
-6. **Flag regulated items** with [rules and sources](references/rules-and-sources.md): spare lithium batteries and power banks (compute watt-hours if mAh and voltage are given), liquids, medicines, sharp items, aerosols. Point to the official source and the carrier; do not state limits as current fact beyond the quoted rule and its scope.
+6. **Flag regulated items** with [rules and sources](references/rules-and-sources.md): spare lithium batteries and power banks (compute watt-hours if mAh and voltage are given, and flag ICAO Doc 9284 Addendum No. 1 limits of max 2 power banks per passenger and no recharging power banks on board), liquids, medicines, sharp items, aerosols. Point to the official source and the carrier; do not state limits as current fact beyond the quoted rule and its scope.
 7. **Finish** with what to check before leaving: allowance, weather close to departure, liquids rules for each departure airport, medicine rules for the destination.
 
 ## Rules
 
 - **No invented weather, allowances or carriage rules.** Temperatures, rain, allowances, liquid limits and battery limits come from a supplied source or a cited official page.
-- **Essentials in the cabin**: documents, medicines, valuables, keys, chargers you need on arrival, spare batteries and power banks.
+- **Essentials in the cabin**: documents, medicines, valuables, keys, chargers you need on arrival, spare batteries and power banks (carry-on only; max 2 power banks per passenger and no recharging power banks on board under ICAO Doc 9284 Addendum No. 1).
 - **Medicines**: suggest carrying them in the cabin with prescriptions or a doctor's letter where available, and checking the destination's official rules for that medicine; never say a medicine is allowed or banned from memory, and never advise on dosage.
 - **Fit the traveller, not a stereotype**: build from their stated activities and needs; ask rather than assume.
 - **Show quantities and why**, so the traveller can adjust.

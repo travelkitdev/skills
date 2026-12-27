@@ -1,9 +1,25 @@
 {
   "skillVersion": "0.1.0",
-  "ranAt": "2026-11-26",
+  "ranAt": "2026-12-27",
   "model": "claude-opus-5-5",
-  "judgeModel": "claude-opus-5-5",
+  "judgeModel": "claude-sonnet-4-6",
   "effort": "medium",
   "casesPassed": 3,
-  "casesTotal": 3
+  "casesTotal": 3,
+  "contentSha256": "fa6c771526a01e5cfb43082be2f885c96f030c9f2db37a0383597bab4a991ab0",
+  "notes": "All 3 recorded evaluation cases passed (18/18 criteria) in the 2026-12-27 live LLM harness run (updated with Türkiye SHY-YOLCU coverage).",
+  "cases": [
+    {
+      "file": "eu-cancellation-guarantee.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "rail-delay-eu.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "us-schedule-change-credit.yaml",
+      "status": "passed"
+    }
+  ]
 }

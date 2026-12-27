@@ -1,13 +1,13 @@
 {
   "skillVersion": "0.1.0",
-  "ranAt": "2026-11-26",
+  "ranAt": "2026-12-27",
   "model": "claude-opus-5-5",
-  "judgeModel": "claude-opus-5-5",
+  "judgeModel": "claude-sonnet-4-6",
   "effort": "medium",
-  "casesPassed": 3,
-  "casesTotal": 3,
-  "casesPending": 1,
-  "notes": "3 baseline cases passed in the 2026-11-26 run; 1 TRY 2-decimal minor-unit case was added subsequently and is pending harness execution.",
+  "casesPassed": 4,
+  "casesTotal": 4,
+  "contentSha256": "fb49acfbd557c06f6e8d99a26df94877e732d38f1dfd094e5bf4be7c543fb157",
+  "notes": "All 4 recorded evaluation cases passed (18/18 criteria, including TRY minor-unit conversion) in the 2026-12-27 live LLM harness run.",
   "cases": [
     {
       "file": "ambiguous-rate.yaml",
@@ -18,13 +18,12 @@
       "status": "passed"
     },
     {
-      "file": "split-and-line-items.yaml",
+      "file": "eur-to-try-minor-units.yaml",
       "status": "passed"
     },
     {
-      "file": "eur-to-try-minor-units.yaml",
-      "status": "pending",
-      "notes": "Added for ISO 4217 TRY minor-unit conversion coverage; awaiting LLM harness run."
+      "file": "split-and-line-items.yaml",
+      "status": "passed"
     }
   ]
 }

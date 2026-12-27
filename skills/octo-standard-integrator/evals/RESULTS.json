@@ -1,9 +1,25 @@
 {
   "skillVersion": "0.2.0",
-  "ranAt": "2026-12-15",
+  "ranAt": "2026-12-27",
   "model": "claude-opus-5-5",
-  "judgeModel": "claude-opus-5-5",
+  "judgeModel": "claude-sonnet-4-6",
   "effort": "medium",
   "casesPassed": 3,
-  "casesTotal": 3
+  "casesTotal": 3,
+  "contentSha256": "acb850e50929e07bd5e9910a11bcc56b5b2fe1e2430fc5ecdd1177e777359ab2",
+  "notes": "All 3 recorded evaluation cases passed (6/6 criteria) in the 2026-12-27 live LLM harness run.",
+  "cases": [
+    {
+      "file": "capability-header-negotiation.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "expired-cutoff-slot.yaml",
+      "status": "passed"
+    },
+    {
+      "file": "on-hold-vs-confirmed.yaml",
+      "status": "passed"
+    }
+  ]
 }

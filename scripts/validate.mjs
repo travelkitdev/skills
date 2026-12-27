@@ -561,7 +561,16 @@ export function validateEvalResults(
     }
   }
 
-  if (res.contentSha256 !== undefined) {
+  if (res.contentSha256 === undefined) {
+    if (options.requireContentSha256) {
+      const hint = options.expectedContentSha256
+        ? ` (current digest: ${options.expectedContentSha256})`
+        : "";
+      throw new Error(
+        `Missing contentSha256 in ${label}: expected 64-character lowercase hex SHA-256${hint}. Re-run evals and record contentSha256.`,
+      );
+    }
+  } else {
     if (typeof res.contentSha256 !== "string" || !SHA256_HEX_RE.test(res.contentSha256)) {
       throw new Error(
         `Invalid contentSha256 '${res.contentSha256}' in ${label}: expected 64-character lowercase hex SHA-256`,
@@ -802,7 +811,99 @@ export function validateReadmeEvals(readmeText, evalSummary) {
   }
 }
 
-export function validateRepository(rootDir = process.cwd()) {
+export function auditSkillEvalFreshness(rootDir = process.cwd()) {
+  const skillsDir = path.join(rootDir, "skills");
+  const slugs = fs
+    .readdirSync(skillsDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort((a, b) => a.localeCompare(b));
+
+  const skills = [];
+  const staleDigestSlugs = [];
+  const staleVersionSlugs = [];
+  const pendingCaseSlugs = [];
+  const missingSha256Slugs = [];
+  const missingResultsSlugs = [];
+  let freshCount = 0;
+
+  for (const slug of slugs) {
+    const skillDir = path.join(skillsDir, slug);
+    const mdPath = path.join(skillDir, "SKILL.md");
+    const { version } = validateSkillContent(
+      fs.readFileSync(mdPath, "utf8"),
+      slug,
+      path.relative(rootDir, mdPath),
+    );
+    const currentContentSha256 = computeSkillContentSha256(skillDir);
+    const resPath = path.join(skillDir, "evals", "RESULTS.json");
+
+    if (!fs.existsSync(resPath)) {
+      missingResultsSlugs.push(slug);
+      skills.push({
+        slug,
+        skillVersion: version,
+        recordedVersion: null,
+        ranAt: null,
+        casesPassed: 0,
+        casesTotal: 0,
+        casesPending: 0,
+        recordedContentSha256: null,
+        currentContentSha256,
+        freshness: "missing_results",
+      });
+      continue;
+    }
+
+    const res = JSON.parse(fs.readFileSync(resPath, "utf8"));
+    const recordedContentSha256 = typeof res.contentSha256 === "string" ? res.contentSha256 : null;
+    const casesPending = typeof res.casesPending === "number" ? res.casesPending : 0;
+
+    let freshness = "fresh";
+    if (version && res.skillVersion !== version) {
+      freshness = "stale_version";
+      staleVersionSlugs.push(slug);
+    } else if (recordedContentSha256 && recordedContentSha256 !== currentContentSha256) {
+      freshness = "stale_digest";
+      staleDigestSlugs.push(slug);
+    } else if (casesPending > 0) {
+      freshness = "pending_cases";
+      pendingCaseSlugs.push(slug);
+    } else if (!recordedContentSha256) {
+      freshness = "missing_sha256";
+      missingSha256Slugs.push(slug);
+    } else {
+      freshCount += 1;
+    }
+
+    skills.push({
+      slug,
+      skillVersion: version,
+      recordedVersion: res.skillVersion ?? null,
+      ranAt: res.ranAt ?? null,
+      casesPassed: res.casesPassed ?? 0,
+      casesTotal: res.casesTotal ?? 0,
+      casesPending,
+      recordedContentSha256,
+      currentContentSha256,
+      freshness,
+    });
+  }
+
+  return {
+    totalSkills: slugs.length,
+    freshCount,
+    staleDigestSlugs,
+    staleVersionSlugs,
+    pendingCaseSlugs,
+    missingSha256Slugs,
+    missingResultsSlugs,
+    skills,
+  };
+}
+
+export function validateRepository(rootDir = process.cwd(), options = {}) {
+  const requireContentSha256 = Boolean(options.requireContentSha256);
   const skillsDir = path.join(rootDir, "skills");
   const slugs = new Set(
     fs
@@ -812,6 +913,8 @@ export function validateRepository(rootDir = process.cwd()) {
   );
 
   let evalCount = 0;
+  let sha256VerifiedCount = 0;
+  const missingSha256Slugs = [];
   const resultsBySlug = new Map();
   for (const slug of slugs) {
     const skillDir = path.join(skillsDir, slug);
@@ -850,8 +953,13 @@ export function validateRepository(rootDir = process.cwd()) {
         slug,
         version,
         path.relative(rootDir, resPath),
-        { expectedContentSha256, requireRanAt: true },
+        { expectedContentSha256, requireRanAt: true, requireContentSha256 },
       );
+      if (normalized.contentSha256 === expectedContentSha256) {
+        sha256VerifiedCount += 1;
+      } else {
+        missingSha256Slugs.push(slug);
+      }
       resultsBySlug.set(slug, normalized);
     }
   }
@@ -901,10 +1009,61 @@ export function validateRepository(rootDir = process.cwd()) {
   );
   validatePluginManifest(codexPlugin, rootDir, ".codex-plugin/plugin.json");
 
-  return { skillCount: slugs.size, packCount: packs.packs.length, evalCount };
+  return {
+    skillCount: slugs.size,
+    packCount: packs.packs.length,
+    evalCount,
+    sha256VerifiedCount,
+    missingSha256Slugs: missingSha256Slugs.sort((a, b) => a.localeCompare(b)),
+  };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  const { skillCount, packCount, evalCount } = validateRepository();
-  console.log(`OK: ${skillCount} skills, ${evalCount} eval cases, ${packCount} packs, and plugin manifests validated.`);
+  const args = new Set(process.argv.slice(2));
+  if (args.has("--check-freshness")) {
+    const audit = auditSkillEvalFreshness(process.cwd());
+    if (args.has("--json")) {
+      console.log(JSON.stringify(audit, null, 2));
+    } else {
+      console.log(
+        `Eval freshness audit (${audit.totalSkills} skills): ${audit.freshCount} sha256-verified, ` +
+          `${audit.staleDigestSlugs.length} stale digest, ${audit.staleVersionSlugs.length} stale version, ` +
+          `${audit.pendingCaseSlugs.length} pending cases, ${audit.missingSha256Slugs.length} missing contentSha256.`,
+      );
+      if (audit.staleDigestSlugs.length > 0) {
+        console.log(`  stale_digest:   ${audit.staleDigestSlugs.join(", ")}`);
+      }
+      if (audit.staleVersionSlugs.length > 0) {
+        console.log(`  stale_version:  ${audit.staleVersionSlugs.join(", ")}`);
+      }
+      if (audit.pendingCaseSlugs.length > 0) {
+        console.log(`  pending_cases:  ${audit.pendingCaseSlugs.join(", ")}`);
+      }
+      if (audit.missingSha256Slugs.length > 0) {
+        console.log(`  missing_sha256: ${audit.missingSha256Slugs.length} legacy skills`);
+      }
+    }
+    if (
+      audit.staleDigestSlugs.length > 0 ||
+      audit.staleVersionSlugs.length > 0 ||
+      audit.missingResultsSlugs.length > 0 ||
+      (args.has("--require-sha256") && audit.missingSha256Slugs.length > 0)
+    ) {
+      process.exit(1);
+    }
+  } else {
+    const requireContentSha256 = args.has("--require-sha256");
+    const { skillCount, packCount, evalCount, sha256VerifiedCount, missingSha256Slugs } =
+      validateRepository(process.cwd(), { requireContentSha256 });
+    console.log(
+      `OK: ${skillCount} skills, ${evalCount} eval cases, ${packCount} packs, and plugin manifests validated ` +
+        `(${sha256VerifiedCount}/${skillCount} with verified contentSha256).`,
+    );
+    if (missingSha256Slugs.length > 0) {
+      console.warn(
+        `WARN: ${missingSha256Slugs.length} skill(s) do not yet record contentSha256 in evals/RESULTS.json. ` +
+          `Run \`node scripts/validate.mjs --check-freshness\` to inspect or \`--require-sha256\` to enforce.`,
+      );
+    }
+  }
 }

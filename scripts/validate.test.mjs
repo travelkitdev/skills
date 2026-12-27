@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
+  auditSkillEvalFreshness,
   computeSkillContentSha256,
   extractFrontmatter,
   parseFrontmatterYaml,
@@ -596,7 +597,71 @@ test("validateEvalResults catches stale evals: version mismatch, contentSha256 d
         ),
       /Stale RESULTS\.json for demo: contentSha256/,
     );
+
+    // requireContentSha256 rejects missing contentSha256 cleanly
+    assert.throws(
+      () =>
+        validateEvalResults(
+          {
+            skillVersion: "0.1.0",
+            ranAt: "2026-12-26",
+            casesPassed: 2,
+            casesTotal: 2,
+          },
+          yamls,
+          "demo",
+          "0.1.0",
+          "RESULTS.json",
+          { expectedContentSha256: updatedDigest, requireContentSha256: true, today: "2026-12-26" },
+        ),
+      /Missing contentSha256 in RESULTS\.json/,
+    );
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test("ICAO 2026 Addendum No. 1 power bank limits and passenger-rights-advisor SHY-YOLCU coverage are present", () => {
+  const root = path.resolve(import.meta.dirname, "..");
+
+  for (const rel of [
+    "skills/baggage-rules-checker/SKILL.md",
+    "skills/baggage-rules-checker/references/safety-rules.md",
+    "skills/packing-list-builder/SKILL.md",
+    "skills/packing-list-builder/references/rules-and-sources.md",
+  ]) {
+    const content = fs.readFileSync(path.join(root, rel), "utf8");
+    assert.match(content, /Doc 9284/i, `${rel} must cite ICAO Doc 9284`);
+    assert.match(content, /Addendum No\. 1/i, `${rel} must cite ICAO Addendum No. 1`);
+    assert.match(content, /2 power banks/i, `${rel} must state the 2 power bank per passenger limit`);
+    assert.match(content, /recharging.*power bank.*on board/i, `${rel} must state the prohibition on recharging power banks on board`);
+  }
+
+  const praSkill = fs.readFileSync(path.join(root, "skills/passenger-rights-advisor/SKILL.md"), "utf8");
+  const praRegimes = fs.readFileSync(path.join(root, "skills/passenger-rights-advisor/references/regimes.md"), "utf8");
+  const praFacts = fs.readFileSync(path.join(root, "skills/passenger-rights-advisor/references/fact-checklist.md"), "utf8");
+
+  for (const [label, text] of [
+    ["passenger-rights-advisor/SKILL.md", praSkill],
+    ["passenger-rights-advisor/references/regimes.md", praRegimes],
+    ["passenger-rights-advisor/references/fact-checklist.md", praFacts],
+  ]) {
+    assert.match(text, /SHY-YOLCU/, `${label} must cover SHY-YOLCU`);
+    assert.match(text, /ECN/, `${label} must cover Ercan (ECN) Protocol No. 10 boundary`);
+    assert.match(text, /Protocol No\. 10/, `${label} must cite Protocol No. 10`);
+    assert.match(text, /Art\. 2\(1\)\(a\)/, `${label} must cite SHY-YOLCU Art. 2(1)(a)`);
+    assert.match(text, /Art\. 4\(1\)\(n\)/, `${label} must cite SHY-YOLCU Art. 4(1)(n)`);
+    assert.match(text, /eu261-shy-yolcu-claims/, `${label} must cross-reference sibling skill eu261-shy-yolcu-claims`);
+  }
+  assert.match(praRegimes, /EUR 100/);
+  assert.match(praRegimes, /EUR 250/);
+  assert.match(praRegimes, /EUR 400/);
+  assert.match(praRegimes, /EUR 600/);
+
+  const audit = auditSkillEvalFreshness(root);
+  assert.equal(audit.totalSkills, 50);
+  assert.equal(audit.staleDigestSlugs.length, 0);
+  assert.equal(audit.staleVersionSlugs.length, 0);
+  assert.equal(audit.missingResultsSlugs.length, 0);
+  assert.ok(audit.freshCount >= 2, "Expected at least 2 sha256-verified skills");
 });

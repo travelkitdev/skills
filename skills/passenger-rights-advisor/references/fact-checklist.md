@@ -1,17 +1,19 @@
 # Fact checklist
 
-| Fact                                                         | Why it matters                                                               |
-| ------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| Mode (air, rail, bus, ship) and every segment of the journey | Each mode has its own rules; scope is often decided per departure point      |
-| Departure and arrival countries per segment                  | Most regimes are triggered by where the journey starts or ends               |
-| Operating carrier and where it is licensed                   | Some regimes apply to flights into a region only for carriers licensed there |
-| One ticket / through-ticket or separate tickets              | Missed connections across separate tickets are usually outside protection    |
-| Scheduled and actual departure and **arrival** times         | Delay rights often depend on arrival delay at the final destination          |
-| When and how the traveller was told                          | Notice periods decide some cancellation and schedule-change rights           |
-| Stated cause, in writing                                     | Exceptions for circumstances outside the carrier's control                   |
-| What was offered and what was accepted                       | Accepting a refund, voucher or alternative can change remaining options      |
-| Booking channel, price paid, payment method                  | Who must refund; card issuer as a fallback                                   |
-| Expenses with receipts                                       | Reimbursement of care or expenses is a separate claim                        |
-| Package (flight + hotel sold together)                       | Package travel rules may add an organiser's obligations                      |
+| Fact                                                         | Why it matters                                                                                                                                                            |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mode (air, rail, bus, ship) and every segment of the journey | Each mode has its own rules; scope is often decided per departure point                                                                                                   |
+| Departure and arrival airports/countries per segment         | Most regimes are triggered by where the journey starts or ends (for example EU/UK/Türkiye departures; note Ercan `ECN` / northern Cyprus is outside EU261 under Protocol No. 10, so Türkiye–`ECN` flights are assessed under SHY-YOLCU) |
+| Operating carrier and where it is licensed                   | Operating carrier governs EU261, UK261 and SHY-YOLCU on codeshares; inbound flights to a region often apply only to carriers licensed there (e.g. Turkish-licensed carriers flying into Türkiye under SHY-YOLCU) |
+| Domestic vs international route and great-circle distance    | Determines statutory compensation tiers (e.g. SHY-YOLCU domestic EUR 100 vs international EUR 250/400/600; EU261/UK261 distance bands)                                    |
+| One ticket / through-ticket or separate tickets              | Missed connections across separate tickets are usually outside protection                                                                                                 |
+| Scheduled and actual departure and **arrival** times         | Delay rights often depend on arrival delay at the final destination                                                                                                       |
+| When and how the traveller was told                          | Notice periods decide some cancellation and schedule-change rights                                                                                                        |
+| Stated cause, in writing                                     | Exceptions for circumstances outside the carrier's control                                                                                                                |
+| Denied-boarding circumstances (if applicable)                | Compensation is conditional: confirm involuntary refusal against the passenger's will (not a volunteer), confirmed reservation & timely check-in (SHY-YOLCU Art. 2(1)(a)), and no reasonable grounds such as health, safety, security, or inadequate travel documentation (SHY-YOLCU Art. 4(1)(n)) |
+| What was offered and what was accepted                       | Accepting a refund, voucher or alternative can change remaining options (and rerouting arrival windows can trigger 50% reductions, e.g. SHY-YOLCU Art. 8(3))              |
+| Booking channel, price paid, payment method                  | Who must refund; card issuer as a fallback                                                                                                                                |
+| Expenses with receipts                                       | Reimbursement of care or expenses is a separate claim                                                                                                                     |
+| Package (flight + hotel sold together)                       | Package travel rules may add an organiser's obligations                                                                                                                   |
 
-Ask only for facts that change the answer. Mark the rest unknown.
+Ask only for facts that change the answer. Mark the rest unknown. For deep multi-regime flight disruption assessments across EU261, UK261, Türkiye SHY-YOLCU and US DOT, also consult sibling skill `eu261-shy-yolcu-claims`.
